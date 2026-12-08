@@ -45,16 +45,12 @@ export default async function HomePage() {
         <WholesaleAndroidAppDownload />
       </Suspense>
 
-      <AnimatedSection>
-        <CarModelsSlider spareBrands={spareBrands} carModels={carModels} />
+      <AnimatedSection delay={40}>
+        <NewArrivalsSlider />
       </AnimatedSection>
 
       <AnimatedSection delay={60}>
         <BrandsSlider brands={partsBrands} />
-      </AnimatedSection>
-
-      <AnimatedSection delay={40}>
-        <NewArrivalsSlider />
       </AnimatedSection>
 
       <AnimatedSection delay={40}>
@@ -63,6 +59,10 @@ export default async function HomePage() {
 
       <AnimatedSection delay={60}>
         <CategoriesSlider />
+      </AnimatedSection>
+
+      <AnimatedSection>
+        <CarModelsSlider spareBrands={spareBrands} carModels={carModels} />
       </AnimatedSection>
     </>
   );
