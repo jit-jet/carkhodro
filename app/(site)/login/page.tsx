@@ -16,7 +16,11 @@ import { getPublicSiteSettings } from '@/actions/site-settings';
 import { getCurrentUser, SESSION_COOKIE } from '@/src/lib/session';
 import { safeInternalPath } from '@/src/lib/safe-internal-path';
 import { resolvedLogoUrl, resolvedSiteName } from '@/src/lib/site-branding';
-import { isAndroidAppUserAgent } from '@/src/lib/native-app';
+import {
+  APP_PARTNER_ONLY_MESSAGE,
+  APP_PARTNER_PENDING_MESSAGE,
+  isMobileAppUserAgent,
+} from '@/src/lib/native-app';
 
 interface Props {
   searchParams: Promise<{ redirect?: string }>;
@@ -50,23 +54,21 @@ async function LoginGate({ searchParams }: Props) {
     getPublicSiteSettings(),
     headers(),
   ]);
-  const androidApp = isAndroidAppUserAgent(requestHeaders.get('user-agent'));
+  const mobileApp = isMobileAppUserAgent(requestHeaders.get('user-agent'));
   if (user) {
-    if (androidApp && user.role !== 'WHOLESALE') {
+    if (mobileApp && user.role !== 'WHOLESALE') {
       return (
         <AuthCard title="دسترسی به اپلیکیشن فعال نیست">
           <p className="mb-6 text-center text-sm leading-7 text-gray-600">
-            به اپلیکیشن کارخودرو خوش آمدید
-            <br />
-            این اپلیکیشن ویژه همکاران گرامی طراحی شده است.
-            <br />
-            برای فعال‌سازی دسترسی و مشاهده قیمت‌های همکاری، با شماره 09152051425 تماس بگیرید.
+            {user.role === 'WHOLESALE_PENDING'
+              ? APP_PARTNER_PENDING_MESSAGE
+              : APP_PARTNER_ONLY_MESSAGE}
           </p>
           <AppUnavailableLogout />
         </AuthCard>
       );
     }
-    redirect(androidApp ? '/dashboard' : redirectTo);
+    redirect(mobileApp ? '/dashboard' : redirectTo);
   }
 
   // Session row gone / user inactive, but httpOnly cookie still present.
@@ -80,7 +82,7 @@ async function LoginGate({ searchParams }: Props) {
     <LoginFlow
       logoUrl={resolvedLogoUrl(settings)}
       siteName={resolvedSiteName(settings)}
-      androidApp={androidApp}
+      mobileApp={mobileApp}
     />
   );
 }

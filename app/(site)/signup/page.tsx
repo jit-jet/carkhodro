@@ -10,6 +10,7 @@
  */
 
 import { Suspense } from 'react';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import AuthCard from '@/src/components/auth/AuthCard';
 import SignupForm from '@/src/components/auth/SignupForm';
@@ -18,6 +19,7 @@ import { getPublicSiteSettings } from '@/actions/site-settings';
 import { getCurrentUser } from '@/src/lib/session';
 import { safeInternalPath } from '@/src/lib/safe-internal-path';
 import { resolvedLogoUrl, resolvedSiteName } from '@/src/lib/site-branding';
+import { isMobileAppUserAgent } from '@/src/lib/native-app';
 
 interface Props {
   searchParams: Promise<{ phone?: string; redirect?: string }>;
@@ -38,7 +40,7 @@ export default async function SignupPage({ searchParams }: Props) {
       logoUrl={logoUrl}
       siteName={siteName}
     >
-      <Suspense fallback={<SignupForm phoneNumber="" redirectTo="/dashboard" provinces={provinces} />}>
+      <Suspense fallback={<div className="h-40" />}>
         <SignupGate searchParams={searchParams} provinces={provinces} />
       </Suspense>
     </AuthCard>
@@ -52,8 +54,17 @@ async function SignupGate({
   const { phone = '', redirect: redirectParam = '/dashboard' } = await searchParams;
   const redirectTo = safeInternalPath(redirectParam, '/dashboard');
 
-  const user = await getCurrentUser();
-  if (user) redirect(redirectTo);
+  const [user, requestHeaders] = await Promise.all([getCurrentUser(), headers()]);
+  const mobileApp = isMobileAppUserAgent(requestHeaders.get('user-agent'));
+  if (user) redirect(mobileApp ? '/login' : redirectTo);
+  if (mobileApp && !phone) redirect('/login');
 
-  return <SignupForm phoneNumber={phone} redirectTo={redirectTo} provinces={provinces} />;
+  return (
+    <SignupForm
+      phoneNumber={phone}
+      redirectTo={mobileApp ? '/dashboard' : redirectTo}
+      provinces={provinces}
+      mobileApp={mobileApp}
+    />
+  );
 }

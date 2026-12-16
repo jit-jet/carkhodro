@@ -41,7 +41,11 @@ import { signToken, verifyToken } from '@/src/lib/auth-tokens';
 import { mergeGuestCartIntoUser } from '@/src/lib/guest-cart';
 import { resolveLocation } from '@/src/lib/resolve-location';
 import { sendOtpSms } from '@/src/lib/sms-gateway';
-import { isAndroidAppUserAgent } from '@/src/lib/native-app';
+import {
+  APP_PARTNER_ONLY_MESSAGE,
+  APP_PARTNER_PENDING_MESSAGE,
+  isMobileAppUserAgent,
+} from '@/src/lib/native-app';
 import { queuePartnerRegistrationNotification } from '@/src/lib/partner-notification';
 
 const PHONE_RE = /^09\d{9}$/;
@@ -78,11 +82,8 @@ export interface RegisterInput {
 
 const ACCOUNT_DEACTIVATED_MESSAGE =
   'حساب کاربری شما غیرفعال شده است. لطفاً با ادمین در ارتباط باشید.';
-const APP_PARTNER_ONLY_MESSAGE =
-  'این اپلیکیشن ویژه همکاران است. برای فعال‌سازی دسترسی با پشتیبانی تماس بگیرید.';
-
-async function isAndroidAppRequest(): Promise<boolean> {
-  return isAndroidAppUserAgent((await headers()).get('user-agent'));
+async function isMobileAppRequest(): Promise<boolean> {
+  return isMobileAppUserAgent((await headers()).get('user-agent'));
 }
 
 export async function requestOtp(
@@ -101,8 +102,10 @@ export async function requestOtp(
     if (existingUser && !existingUser.isActive) {
       return fail(ACCOUNT_DEACTIVATED_MESSAGE);
     }
-    if (await isAndroidAppRequest() && existingUser?.role !== 'WHOLESALE') {
-      return fail(APP_PARTNER_ONLY_MESSAGE);
+    if (existingUser && existingUser.role !== 'WHOLESALE' && await isMobileAppRequest()) {
+      return fail(existingUser.role === 'WHOLESALE_PENDING'
+        ? APP_PARTNER_PENDING_MESSAGE
+        : APP_PARTNER_ONLY_MESSAGE);
     }
 
     // Rate-limit: block a resend that arrives inside the cooldown window.
@@ -178,13 +181,14 @@ export async function verifyOtp(
 
     const user = await prisma.user.findUnique({ where: { phoneNumber: phone } });
 
-    if (await isAndroidAppRequest() && user?.role !== 'WHOLESALE') {
-      return fail(APP_PARTNER_ONLY_MESSAGE);
-    }
-
     if (user) {
       if (!user.isActive) {
         return fail(ACCOUNT_DEACTIVATED_MESSAGE);
+      }
+      if (user.role !== 'WHOLESALE' && await isMobileAppRequest()) {
+        return fail(user.role === 'WHOLESALE_PENDING'
+          ? APP_PARTNER_PENDING_MESSAGE
+          : APP_PARTNER_ONLY_MESSAGE);
       }
       // Existing account → log in immediately and absorb any guest cart.
       if (!user.isVerified) {
@@ -215,9 +219,10 @@ export async function verifyOtp(
 
 export async function registerUser(
   input: RegisterInput,
-): Promise<ActionResult<{ id: string }>> {
+): Promise<ActionResult<{ id: string; pendingApproval?: true }>> {
   return runMutation('registerUser', async () => {
-    if (await isAndroidAppRequest()) return fail(APP_PARTNER_ONLY_MESSAGE);
+    const mobileApp = await isMobileAppRequest();
+    const registerAsPartner = mobileApp || input.registerAsPartner === true;
     const phone = input.phoneNumber.trim();
 
     // The phone must have been OTP-verified within the last 15 minutes.
@@ -244,6 +249,11 @@ export async function registerUser(
       if (!existing.isActive) {
         return fail(ACCOUNT_DEACTIVATED_MESSAGE);
       }
+      if (mobileApp && existing.role !== 'WHOLESALE') {
+        if (existing.role !== 'WHOLESALE_PENDING') return fail(APP_PARTNER_ONLY_MESSAGE);
+        (await cookies()).delete(VERIFIED_PHONE_COOKIE);
+        return ok({ id: existing.id, pendingApproval: true as const });
+      }
       await createSession(existing.id);
       (await cookies()).delete(VERIFIED_PHONE_COOKIE);
       await mergeGuestCartIntoUser(existing.id);
@@ -258,7 +268,7 @@ export async function registerUser(
     const user = await prisma.$transaction(async (tx) => {
       const created = await tx.user.create({
         data: { phoneNumber: phone, firstName, lastName, isVerified: true,
-          role: input.registerAsPartner === true ? 'WHOLESALE_PENDING' : 'RETAIL' },
+          role: registerAsPartner ? 'WHOLESALE_PENDING' : 'RETAIL' },
         select: { id: true },
       });
       await tx.address.create({
@@ -273,7 +283,11 @@ export async function registerUser(
       return created;
     });
 
-    if (input.registerAsPartner === true) queuePartnerRegistrationNotification(user.id);
+    if (registerAsPartner) queuePartnerRegistrationNotification(user.id);
+    if (mobileApp) {
+      (await cookies()).delete(VERIFIED_PHONE_COOKIE);
+      return ok({ id: user.id, pendingApproval: true as const });
+    }
     await createSession(user.id);
     (await cookies()).delete(VERIFIED_PHONE_COOKIE);
     await mergeGuestCartIntoUser(user.id);

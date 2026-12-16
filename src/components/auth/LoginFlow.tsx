@@ -20,15 +20,15 @@ type Step = 'phone' | 'otp';
 export default function LoginFlow({
   logoUrl,
   siteName,
-  androidApp = false,
+  mobileApp = false,
 }: {
   logoUrl?: string;
   siteName?: string;
-  androidApp?: boolean;
+  mobileApp?: boolean;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = androidApp
+  const redirectTo = mobileApp
     ? '/dashboard'
     : safeInternalPath(searchParams.get('redirect'), '/dashboard');
 
@@ -111,11 +111,10 @@ export default function LoginFlow({
 
   return (
     <AuthCard {...cardProps} logoUrl={logoUrl} siteName={siteName}>
-      {androidApp && (
+      {mobileApp && (
         <div className="mb-6 rounded-2xl bg-amber-50 px-4 py-4 text-center text-sm leading-7 text-charcoal">
           <p className="font-bold">به اپلیکیشن کارخودرو خوش آمدید</p>
           <p className="mt-3">این اپلیکیشن ویژه همکاران گرامی طراحی شده است.</p>
-          <p>برای فعال‌سازی دسترسی و مشاهده قیمت‌های همکاری، با شماره 09152051425 تماس بگیرید.</p>
         </div>
       )}
       {step === 'phone' ? (

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { registerUser } from '@/actions/auth';
+import { APP_PARTNER_PENDING_MESSAGE } from '@/src/lib/native-app';
 import { refreshClientUI } from '@/src/store/refresh-client-ui';
 import type { ProvinceVM } from '@/src/lib/serializers';
 
@@ -54,14 +55,18 @@ interface Props {
   redirectTo?: string;
   /** Seeded province/city reference data for the cascading address selects. */
   provinces: ProvinceVM[];
+  mobileApp?: boolean;
 }
 
-export default function SignupForm({ phoneNumber, redirectTo = '/dashboard', provinces }: Props) {
+export default function SignupForm({
+  phoneNumber, redirectTo = '/dashboard', provinces, mobileApp = false,
+}: Props) {
   const router = useRouter();
   const [form, setForm] = useState<FormState>(INITIAL);
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState('');
+  const [pendingApproval, setPendingApproval] = useState(false);
 
   const errors = validate(form);
   const isValid = Object.values(errors).every((e) => !e);
@@ -109,6 +114,10 @@ export default function SignupForm({ phoneNumber, redirectTo = '/dashboard', pro
         setServerError(res.error);
         return;
       }
+      if (res.data.pendingApproval) {
+        setPendingApproval(true);
+        return;
+      }
       // Registration complete (session set, guest cart merged) → continue.
       await refreshClientUI();
       router.push(redirectTo);
@@ -118,6 +127,19 @@ export default function SignupForm({ phoneNumber, redirectTo = '/dashboard', pro
     } finally {
       setLoading(false);
     }
+  }
+
+  if (pendingApproval) {
+    return (
+      <div className="space-y-4 text-center">
+        <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm leading-7 text-charcoal">
+          {APP_PARTNER_PENDING_MESSAGE}
+        </p>
+        <Link href="/login" replace className="text-sm font-semibold text-accent-dark">
+          بازگشت به صفحه ورود
+        </Link>
+      </div>
+    );
   }
 
   // ── Render ─────────────────────────────────────────────────────────────────
@@ -238,13 +260,15 @@ export default function SignupForm({ phoneNumber, redirectTo = '/dashboard', pro
         error={fieldError('postalCode')}
       />
 
+      {!mobileApp && (
+        <label className="flex items-center gap-3 cursor-pointer text-sm text-charcoal">
+          <input type="checkbox" checked={form.registerAsPartner}
+            onChange={(e) => set('registerAsPartner', e.target.checked)}
+            className="w-4 h-4 accent-[#F4C232]" />
+          ثبت نام به عنوان همکار
+        </label>
+      )}
       {/* Rules checkbox */}
-      <label className="flex items-center gap-3 cursor-pointer text-sm text-charcoal">
-        <input type="checkbox" checked={form.registerAsPartner}
-          onChange={(e) => set('registerAsPartner', e.target.checked)}
-          className="w-4 h-4 accent-[#F4C232]" />
-        ثبت نام به عنوان همکار
-      </label>
       <div className="pt-1">
         <label className="flex items-start gap-3 cursor-pointer">
           <input
@@ -281,7 +305,7 @@ export default function SignupForm({ phoneNumber, redirectTo = '/dashboard', pro
         className="w-full bg-accent hover:bg-accent-dark active:scale-[0.98] text-charcoal font-bold py-3.5 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
       >
         {loading && <Spinner />}
-        {loading ? 'در حال ثبت‌نام...' : 'ثبت‌نام و ورود'}
+        {loading ? 'در حال ثبت‌نام...' : mobileApp ? 'ثبت درخواست همکاری' : 'ثبت‌نام و ورود'}
       </button>
     </form>
   );
