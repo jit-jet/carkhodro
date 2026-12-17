@@ -52,6 +52,34 @@ WebView; `native-shell/` is only the offline/configuration fallback.
    همه کاربران بدون نیاز به ورود می‌توانند همین خروجی را از مسیر عمومی
    `/downloads/android` دریافت کنند؛ با هر ساخت جدید APK، لینک ثابت سایت نیز فایل جدید را تحویل می‌دهد.
 
+### Mandatory Android updates
+
+The mobile app checks `/api/native/release` at startup, on resume, and every
+minute while visible. An older Android build is blocked by a Persian update
+screen; its download button opens `/downloads/android` in the system browser.
+Website visitors and iOS are unaffected. A failed version check offers a retry
+instead of allowing access; a previously required update stays blocked offline.
+
+For every Android release:
+
+1. Increase `versionCode` in `android/app/build.gradle` (currently `2`) and set
+   the visible `versionName` (currently `1.1`). Never reuse a build code.
+2. Sync native projects, then build a signed release with
+   `cd android` followed by `./gradlew assembleRelease` (Windows: `./gradlew.bat assembleRelease`).
+   Keep the same application ID and signing key as the installed production app.
+3. Publish `app-release.apk` **and** its matching `output-metadata.json` from
+   `android/app/build/outputs/apk/release/` together, to that same directory on
+   the web server. Switch the pair atomically, after the APK is ready. Do not
+   publish metadata for a newer version while still serving an older APK.
+4. Deploy the website changes. Check `/api/native/release`, download the APK,
+   and test both an older installation (blocked) and the new one (allowed) on
+   an Android device. The release API is public even before login.
+
+The release API uses Gradle's APK metadata, never a manually configured web
+version. No release APK means no required update; a debug APK is never announced
+as a mandatory release. Existing remote-loading Android installations receive
+this check after loading the deployed website, without first installing a new shell.
+
 4. Build iOS on macOS with current Xcode:
 
    ```bash

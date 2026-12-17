@@ -7,6 +7,7 @@ import { buildRootMetadata } from "@/src/lib/site-branding";
 import JsonLd from "@/src/components/seo/JsonLd";
 import { siteUrl } from "@/src/lib/seo";
 import NativeRuntime from "@/src/components/native/NativeRuntime";
+import NativeUpdateGate from "@/src/components/native/NativeUpdateGate";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -39,7 +40,7 @@ export default async function RootLayout({
           { '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName, url: siteUrl('/'), logo: settings.logoUrl ? siteUrl(settings.logoUrl) : undefined },
           { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.siteName, url: siteUrl('/'), potentialAction: { '@type': 'SearchAction', target: `${siteUrl('/products')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
         ]} />
-        {children}
+        <NativeUpdateGate>{children}</NativeUpdateGate>
         <NativeRuntime />
         {/* Global toast viewport — driven by the cart UI store. */}
         <Toaster />

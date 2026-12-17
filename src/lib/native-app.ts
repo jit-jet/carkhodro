@@ -17,7 +17,7 @@ export function isAndroidAppUserAgent(userAgent: string | null): boolean {
 
 /** Return a route only when the mobile app must leave the requested page. */
 export function mobileAppRedirect(pathname: string, role: UserRole | null): string | null {
-  if (pathname === '/downloads/android') return null;
+  if (pathname === '/downloads/android' || pathname === '/api/native/release') return null;
 
   if (role === 'WHOLESALE') {
     return ['/login', '/signup'].includes(pathname)

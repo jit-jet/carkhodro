@@ -15,9 +15,10 @@ export type StorageFolder =
   | 'settings'
   | 'banners';
 
+// Managed storage is read and written at runtime. Skip build-time file tracing.
 const STORAGE_ROOT = path.resolve(
   /* turbopackIgnore: true */
-  process.env.STORAGE_ROOT ?? path.join(process.cwd(), 'public', 'storage'),
+  process.env.STORAGE_ROOT ?? path.join(/* turbopackIgnore: true */ process.cwd(), 'public', 'storage'),
 );
 
 const STORAGE_FOLDERS: readonly StorageFolder[] = [
@@ -36,7 +37,7 @@ function isSafeFilename(name: string): boolean {
 
 /** Absolute disk path for a storage subfolder. */
 function folderPath(folder: StorageFolder): string {
-  return path.join(STORAGE_ROOT, folder);
+  return path.join(/* turbopackIgnore: true */ STORAGE_ROOT, folder);
 }
 
 /** Resolves a managed public URL to its absolute file path. */
@@ -46,7 +47,7 @@ export function storedFilePath(
 ): string | null {
   if (!STORAGE_FOLDERS.includes(folder as StorageFolder)) return null;
   if (!isSafeFilename(filename)) return null;
-  return path.join(folderPath(folder as StorageFolder), filename);
+  return path.join(/* turbopackIgnore: true */ folderPath(folder as StorageFolder), filename);
 }
 
 /**
@@ -63,8 +64,9 @@ export async function saveFile(
   }
 
   const dir = folderPath(folder);
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, filename), buffer);
+  await mkdir(/* turbopackIgnore: true */ dir, { recursive: true });
+  const filePath = path.join(/* turbopackIgnore: true */ dir, filename);
+  await writeFile(/* turbopackIgnore: true */ filePath, buffer);
   return `/storage/${folder}/${filename}`;
 }
 
@@ -80,12 +82,11 @@ export async function deleteFile(urlPath: string | null | undefined): Promise<vo
   if (segments.length !== 2) return;
 
   const [folder, filename] = segments;
-  if (!isSafeFilename(filename)) return;
-
-  if (!STORAGE_FOLDERS.includes(folder as StorageFolder)) return;
+  const filePath = storedFilePath(folder, filename);
+  if (!filePath) return;
 
   try {
-    await unlink(path.join(folderPath(folder as StorageFolder), filename));
+    await unlink(/* turbopackIgnore: true */ filePath);
   } catch (err) {
     // Already gone — fine.
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;

@@ -24,7 +24,7 @@ export async function GET(
   if (!contentType) return new Response('Not found', { status: 404 });
 
   try {
-    const file = await readFile(filePath);
+    const file = await readFile(/* turbopackIgnore: true */ filePath);
     return new Response(file, {
       headers: {
         'Cache-Control': 'public, max-age=0, must-revalidate',

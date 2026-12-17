@@ -40,7 +40,9 @@ test('keeps non-partner accounts off app pages', () => {
 test('allows public Android downloads without opening other download paths', () => {
   for (const role of [null, 'WHOLESALE', 'WHOLESALE_PENDING', 'RETAIL', 'ADMIN', 'SUPPORT'] as const) {
     assert.equal(mobileAppRedirect('/downloads/android', role), null);
+    assert.equal(mobileAppRedirect('/api/native/release', role), null);
   }
   assert.equal(mobileAppRedirect('/downloads/android/private', null), '/login');
   assert.equal(mobileAppRedirect('/downloads/other', null), '/login');
+  assert.equal(mobileAppRedirect('/api/native/release/private', null), '/login');
 });
