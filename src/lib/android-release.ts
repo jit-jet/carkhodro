@@ -6,7 +6,7 @@ export const RELEASE_DIRECTORY = path.join(process.cwd(), 'android/app/build/out
 export function parseAndroidRelease(metadata: unknown): { build: number; version: string } {
   const data = metadata as { elements?: { outputFile?: string; versionCode?: number; versionName?: string }[] };
   const entry = data?.elements?.find((item) => item.outputFile === 'app-release.apk');
-  if (!entry || !Number.isSafeInteger(entry.versionCode) || entry.versionCode! < 1 || !entry.versionName) {
+  if (!entry || !Number.isSafeInteger(entry.versionCode) || entry.versionCode! < 1 || typeof entry.versionName !== 'string' || !entry.versionName.trim()) {
     throw new Error('Invalid Android release metadata');
   }
   return { build: entry.versionCode!, version: entry.versionName };

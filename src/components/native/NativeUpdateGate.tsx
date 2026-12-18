@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { AppLauncher } from '@capacitor/app-launcher';
+import { requiredAndroidUpdate } from '@/src/lib/native-update';
 
 type Status = 'ready' | 'checking' | 'error' | 'required';
 
@@ -28,12 +29,9 @@ export default function NativeUpdateGate({ children }: { children: ReactNode }) 
           fetch('/api/native/release', { cache: 'no-store', signal: AbortSignal.timeout(15000) }),
         ]);
         if (!response.ok) throw new Error('Version check failed');
-        const release = await response.json() as { build: number; version: string } | null;
-        const installed = Number(info.build);
-        if (!Number.isSafeInteger(installed) || installed < 1) throw new Error('Invalid installed build');
-        if (release && (!Number.isSafeInteger(release.build) || release.build < 1 || typeof release.version !== 'string')) throw new Error('Invalid release');
+        const release = requiredAndroidUpdate(info.build, await response.json());
         if (disposed) return;
-        required = Boolean(release && installed < release.build);
+        required = release !== null;
         if (release) setVersion(release.version);
         setStatus(required ? 'required' : 'ready');
       } catch {
