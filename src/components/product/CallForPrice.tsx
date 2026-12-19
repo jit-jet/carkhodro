@@ -4,10 +4,11 @@
  * «تماس برای قیمت» CTA — loads shop phone once and caches it for sibling cards.
  */
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CALL_FOR_PRICE_LABEL } from '@/src/lib/call-for-price';
 import { getShopContactPhone } from '@/actions/shop-phone';
-import { WHOLESALE_PENDING_MESSAGE } from '@/src/lib/user-role';
+import { WHOLESALE_LOGIN_MESSAGE } from '@/src/lib/user-role';
 
 /** In-flight dedupe for sibling cards on the same page (role-aware server action). */
 let phonePromise: Promise<string> | null = null;
@@ -32,7 +33,7 @@ function toTelHref(phone: string): string {
 }
 
 interface Props {
-  pendingApproval?: boolean;
+  requiresLogin?: boolean;
   /** Preloaded phone from a server parent — skips the client fetch when set. */
   phone?: string;
   className?: string;
@@ -49,7 +50,7 @@ interface Props {
 }
 
 export default function CallForPrice({
-  pendingApproval = false,
+  requiresLogin = false,
   phone: phoneProp,
   className = '',
   variant,
@@ -61,7 +62,7 @@ export default function CallForPrice({
   const phone = phoneProp?.trim() || loadedPhone;
 
   useEffect(() => {
-    if (pendingApproval) return;
+    if (requiresLogin) return;
     if (phoneProp?.trim()) return;
     let cancelled = false;
     loadPhone().then((value) => {
@@ -70,9 +71,9 @@ export default function CallForPrice({
     return () => {
       cancelled = true;
     };
-  }, [phoneProp, pendingApproval]);
+  }, [phoneProp, requiresLogin]);
 
-  if (pendingApproval) return <p className={`rounded-xl bg-amber-50 p-3 text-sm leading-6 text-amber-800 ${className}`}>{WHOLESALE_PENDING_MESSAGE}</p>;
+  if (requiresLogin) return <Link href="/login?redirect=/products" className={`rounded-xl bg-amber-50 p-3 text-sm leading-6 text-amber-800 ${className}`}>{WHOLESALE_LOGIN_MESSAGE}</Link>;
 
   if (mode === 'card') {
     return (

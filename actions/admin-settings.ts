@@ -2,7 +2,7 @@
 
 /**
  * Site settings Server Actions — dynamic contact/social info shown on the
- * storefront (footer, contact page, etc). Always a single row (`id = 1`),
+ * storefront (footer, contact page, etc). One row per domain,
  * upserted from the admin panel.
  *
  * Whole file is `use server` (not `use cache`) — it's imported directly by
@@ -11,6 +11,8 @@
  * `actions/products.ts`). Storefront reads use `actions/site-settings.ts`.
  */
 
+import { brandText, stores, type Store } from '@/src/lib/storefront';
+import { getCurrentAdmin } from '@/src/lib/admin-session';
 import { updateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { ok, fail, safeQuery, runMutation, type ActionResult } from '@/src/lib/result';
@@ -47,13 +49,18 @@ function trimOrNull(value: string | undefined): string | null | undefined {
   return value.trim() || null;
 }
 
-export async function getSiteSettings(): Promise<SiteSettingVM> {
+export async function getSiteSettings(store: Store = 'WHOLESALE'): Promise<SiteSettingVM> {
+  if (!await getCurrentAdmin()) throw new Error('Forbidden');
+  const id = stores[store].id;
   return safeQuery(
     'getSiteSettings',
     async () => {
-      const row = await prisma.siteSetting.findUnique({ where: { id: 1 } });
+      const row = await prisma.siteSetting.findUnique({ where: { id } });
       return {
         ...toPublicSiteSettingsVM(row),
+        siteName: store === 'WHOLESALE'
+          ? brandText(row?.siteName || stores[store].name, stores[store].name)
+          : row?.siteName || stores[store].name,
         adminSmsNotificationPhone: row?.adminSmsNotificationPhone ?? '',
       };
     },
@@ -63,8 +70,12 @@ export async function getSiteSettings(): Promise<SiteSettingVM> {
 
 export async function updateSiteSettings(
   input: Partial<SiteSettingVM>,
+  store: Store = 'WHOLESALE',
 ): Promise<ActionResult> {
   return runMutation('updateSiteSettings', async () => {
+    if (!await getCurrentAdmin()) return fail('دسترسی مجاز نیست.');
+    if (store !== 'WHOLESALE' && store !== 'RETAIL') return fail('دامنه معتبر نیست.');
+    const id = stores[store].id;
     if (input.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) {
       return fail('ایمیل معتبر نیست.');
     }
@@ -173,7 +184,7 @@ export async function updateSiteSettings(
     if (input.robotsFollow !== undefined) data.robotsFollow = input.robotsFollow;
 
     const previous = await prisma.siteSetting.findUnique({
-      where: { id: 1 },
+      where: { id },
       select: {
         headerPromo1Icon: true,
         headerPromo2Icon: true,
@@ -190,8 +201,8 @@ export async function updateSiteSettings(
     });
 
     await prisma.siteSetting.upsert({
-      where: { id: 1 },
-      create: { id: 1, ...data },
+      where: { id },
+      create: { id, ...data },
       update: data,
     });
 

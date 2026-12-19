@@ -1,3 +1,4 @@
+import { getPublicSiteSettings } from '@/actions/site-settings';
 import { Suspense } from 'react';
 import SliderWrapper from '@/src/components/ui/SliderWrapper';
 import SectionTitle from '@/src/components/ui/SectionTitle';
@@ -26,7 +27,7 @@ async function NewArrivalsSliderContent() {
       <div className="max-w-7xl mx-auto px-4">
         <SectionTitle
           title="جدیدترین محصولات"
-          subtitle="تازه‌وارد‌های فروشگاه کارخودرو"
+          subtitle={'تازه‌وارد‌های فروشگاه ' + (await getPublicSiteSettings()).siteName}
           linkHref="/products?sort=newest"
           linkLabel="همه محصولات جدید"
         />

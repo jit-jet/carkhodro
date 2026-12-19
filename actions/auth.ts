@@ -25,6 +25,8 @@
  * wrong guesses before the code is burned.
  */
 
+import { issueTransfer } from '@/src/lib/login-transfer';
+import { requestStore } from '@/src/lib/request-store';
 import { cookies, headers } from 'next/headers';
 import { prisma } from '@/src/lib/prisma';
 import { ok, fail, runMutation, type ActionResult } from '@/src/lib/result';
@@ -65,10 +67,10 @@ export interface RequestOtpData {
 export interface VerifyOtpData {
   /** true → phone already has an account (logged in now); false → go to signup. */
   userExists: boolean;
+  transfer?: { action: string; code: string };
 }
 
 export interface RegisterInput {
-  registerAsPartner?: boolean;
   phoneNumber: string;
   firstName: string;
   lastName: string;
@@ -194,6 +196,8 @@ export async function verifyOtp(
       if (!user.isVerified) {
         await prisma.user.update({ where: { id: user.id }, data: { isVerified: true } });
       }
+      const transfer = await issueTransfer(user);
+      if (transfer) return ok<VerifyOtpData>({ userExists: true, transfer });
       await createSession(user.id);
       await mergeGuestCartIntoUser(user.id);
       return ok<VerifyOtpData>({ userExists: true });
@@ -205,7 +209,7 @@ export async function verifyOtp(
       signToken(phone, VERIFIED_PHONE_TTL_MS),
       {
         httpOnly: true,
-        // secure: process.env.NODE_ENV === 'production', //uncomment later
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         maxAge: VERIFIED_PHONE_TTL_MS / 1000,
         path: '/',
@@ -219,10 +223,10 @@ export async function verifyOtp(
 
 export async function registerUser(
   input: RegisterInput,
-): Promise<ActionResult<{ id: string; pendingApproval?: true }>> {
+): Promise<ActionResult<{ id: string; pendingApproval?: true; transfer?: VerifyOtpData['transfer'] }>> {
   return runMutation('registerUser', async () => {
     const mobileApp = await isMobileAppRequest();
-    const registerAsPartner = mobileApp || input.registerAsPartner === true;
+    const registerAsPartner = await requestStore() === 'WHOLESALE';
     const phone = input.phoneNumber.trim();
 
     // The phone must have been OTP-verified within the last 15 minutes.
@@ -254,6 +258,11 @@ export async function registerUser(
         (await cookies()).delete(VERIFIED_PHONE_COOKIE);
         return ok({ id: existing.id, pendingApproval: true as const });
       }
+      const transfer = await issueTransfer(existing);
+      if (transfer) {
+        (await cookies()).delete(VERIFIED_PHONE_COOKIE);
+        return ok({ id: existing.id, transfer });
+      }
       await createSession(existing.id);
       (await cookies()).delete(VERIFIED_PHONE_COOKIE);
       await mergeGuestCartIntoUser(existing.id);
@@ -284,7 +293,7 @@ export async function registerUser(
     });
 
     if (registerAsPartner) queuePartnerRegistrationNotification(user.id);
-    if (mobileApp) {
+    if (mobileApp && registerAsPartner) {
       (await cookies()).delete(VERIFIED_PHONE_COOKIE);
       return ok({ id: user.id, pendingApproval: true as const });
     }

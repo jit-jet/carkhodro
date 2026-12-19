@@ -18,7 +18,7 @@ import { formatInvoiceNumber } from '@/src/lib/invoice-number';
 import type { DashboardStatsVM } from '@/src/lib/dashboard-types';
 
 export const metadata: Metadata = {
-  title: 'داشبورد | پنل کاربری کارخودرو',
+  title: 'داشبورد',
 };
 
 export default function DashboardHomePage() {
@@ -60,11 +60,11 @@ async function StatsGrid() {
         subtitle="سفارشات در حال پردازش"
       />
       <StatCard
-        href="/dashboard/cart"
+        href={stats.isWholesale ? "/dashboard/cart" : "/cart"}
         icon="cart"
         title="سبد خرید"
         value={`${formatNumberFa(stats.cartItemCount)} قلم`}
-        subtitle="مشاهده و تکمیل فاکتور"
+        subtitle={stats.isWholesale ? "مشاهده و تکمیل فاکتور" : "مشاهده سبد خرید"}
       />
       <StatCard
         href="/dashboard/favorites"

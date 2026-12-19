@@ -15,7 +15,7 @@ import { getCurrentUser } from '@/src/lib/session';
 import { canUseDashboardCart } from '@/src/lib/user-role';
 
 export const metadata: Metadata = {
-  title: 'سبد خرید | پنل کاربری کارخودرو',
+  title: 'سبد خرید',
 };
 
 export default function CartPage() {
@@ -28,7 +28,10 @@ export default function CartPage() {
 
 async function CartContent() {
   const user = await getCurrentUser();
-  if (!user || !canUseDashboardCart(user.role)) redirect('/cart');
+  if (!user) redirect('/login');
+  if (!canUseDashboardCart(user.role)) {
+    return <p className="p-6">برای ثبت فاکتور، تأیید مدیریت لازم است. قیمت‌های همکاری در فهرست محصولات در دسترس شماست.</p>;
+  }
 
   const [cart, previousPurchases] = await Promise.all([
     getDashboardCart(),

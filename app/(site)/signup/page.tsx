@@ -10,6 +10,7 @@
  */
 
 import { Suspense } from 'react';
+import { requestStore } from '@/src/lib/request-store';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import AuthCard from '@/src/components/auth/AuthCard';
@@ -65,6 +66,7 @@ async function SignupGate({
       redirectTo={mobileApp ? '/dashboard' : redirectTo}
       provinces={provinces}
       mobileApp={mobileApp}
+      wholesale={await requestStore() === 'WHOLESALE'}
     />
   );
 }

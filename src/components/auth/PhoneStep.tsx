@@ -1,5 +1,6 @@
 'use client';
 
+import { StoreName } from '@/src/components/StoreBrand';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -73,7 +74,7 @@ export default function PhoneStep({ onSubmit, loading, error }: Props) {
 
       {/* Rules reminder */}
       <p className="text-center text-xs text-gray-400 leading-5">
-        با ورود، <Link href="/rules" className="text-accent-dark hover:underline font-medium">قوانین و مقررات</Link> کارخودرو را می‌پذیرید.
+        با ورود، <Link href="/rules" className="text-accent-dark hover:underline font-medium">قوانین و مقررات</Link> <StoreName /> را می‌پذیرید.
       </p>
     </form>
   );

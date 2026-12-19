@@ -25,7 +25,7 @@ export function resolvedCopyrightText(
 }
 
 /** Build root Metadata from admin-managed site settings (with hardcoded fallbacks). */
-export function buildRootMetadata(settings: PublicSiteSettingsVM): Metadata {
+export function buildRootMetadata(settings: PublicSiteSettingsVM, appUrl: string): Metadata {
   const siteName = resolvedSiteName(settings);
   const title = settings.metaTitle.trim() || SITE_SETTING_DEFAULTS.metaTitle;
   const description =
@@ -33,10 +33,9 @@ export function buildRootMetadata(settings: PublicSiteSettingsVM): Metadata {
   const favicon = settings.faviconUrl.trim();
   const apple = settings.appleTouchIconUrl.trim();
   const ogImage = settings.ogImageUrl.trim();
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '');
 
   const metadata: Metadata = {
-    title,
+    title: { default: title, template: '%s | ' + siteName },
     description,
     robots: {
       index: settings.robotsIndex,
@@ -62,9 +61,7 @@ export function buildRootMetadata(settings: PublicSiteSettingsVM): Metadata {
     },
   };
 
-  if (appUrl) {
-    metadata.metadataBase = new URL(appUrl);
-  }
+  metadata.metadataBase = new URL(appUrl);
 
   if (favicon || apple) {
     metadata.icons = {

@@ -1,5 +1,6 @@
 'use server';
 
+import { requestStore } from '@/src/lib/request-store';
 import { prisma } from '@/src/lib/prisma';
 import { normalizeIranMobile } from '@/src/lib/hesabfa/phone';
 import { dispatchStockNotificationsForProducts } from '@/src/lib/stock-notification';
@@ -24,12 +25,14 @@ export async function subscribeToStockNotification(
       return fail('این کالا همین حالا موجود است؛ صفحه را تازه‌سازی کنید.');
     }
 
+    const storefront = await requestStore();
     await prisma.stockNotification.upsert({
       where: {
         productId_phoneNumber: { productId: product.id, phoneNumber },
       },
-      create: { productId: product.id, phoneNumber },
+      create: { productId: product.id, phoneNumber, storefront },
       update: {
+        storefront,
         requestedAt: new Date(),
         processingAt: null,
         sentAt: null,

@@ -6,6 +6,8 @@
  * Linked from PhoneStep ("ورود → قوانین") and SignupForm checkbox.
  */
 
+import { getPublicSiteSettings } from '@/actions/site-settings';
+import { brandText } from '@/src/lib/storefront';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getPublicRulesContent } from '@/actions/rules';
@@ -16,6 +18,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RulesPage() {
+  const { siteName } = await getPublicSiteSettings();
   const content = await getPublicRulesContent();
 
   return (
@@ -29,20 +32,20 @@ export default async function RulesPage() {
       <div className="mb-10">
         <h1 className="text-3xl font-extrabold text-charcoal mb-3">قوانین و مقررات</h1>
         {content.updatedLabel ? (
-          <p className="text-sm text-gray-500 leading-6">{content.updatedLabel}</p>
+          <p className="text-sm text-gray-500 leading-6">{brandText(content.updatedLabel, siteName)}</p>
         ) : null}
         <div className="mt-4 h-1 w-16 bg-accent rounded-full" />
       </div>
 
       {content.intro ? (
         <div className="bg-amber-50 border border-amber-200 rounded-2xl px-6 py-5 mb-8 text-sm text-amber-900 leading-7">
-          {content.intro}
+          {brandText(content.intro, siteName)}
         </div>
       ) : null}
 
       <div
         className="blog-body"
-        dangerouslySetInnerHTML={{ __html: content.body }}
+        dangerouslySetInnerHTML={{ __html: brandText(content.body, siteName.replace(/[<>&"']/g, '')) }}
       />
 
       <div className="mt-12 bg-charcoal text-white rounded-2xl px-6 py-6 text-sm leading-7">

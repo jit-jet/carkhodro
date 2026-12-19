@@ -11,6 +11,7 @@
  * clear a stale cookie via `/api/auth/clear-session`.
  */
 
+import { storeForHost, storeOrigin } from '@/src/lib/storefront';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
@@ -35,8 +36,32 @@ const AUTH_PAGES = ['/login', '/signup'];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get('host');
+  const store = storeForHost(host);
+  if (!store) return new NextResponse(null, { status: 421 });
+  const origin = host && /^(?:localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
+    ? 'http://' + host : storeOrigin(store, host);
+  if (host?.startsWith('www.')) {
+    return NextResponse.redirect(origin + pathname + request.nextUrl.search, 308);
+  }
+  const localUrl = (path: string) => new URL(path, origin);
+  if (store === 'WHOLESALE' && pathname.startsWith('/payment/')) {
+    return NextResponse.redirect(storeOrigin('RETAIL', host) + pathname + request.nextUrl.search, 303);
+  }
+  if (pathname === '/api/auth/transfer') return NextResponse.next();
+  if (store === 'RETAIL' && ['/downloads/android', '/api/native/release', '/dashboard/suggest-product'].includes(pathname)) {
+    return new NextResponse(null, { status: 404 });
+  }
+  if (store === 'RETAIL' && pathname === '/dashboard/cart') {
+    if (request.method === 'POST') return new NextResponse(null, { status: 403 });
+    return NextResponse.redirect(localUrl('/cart'), 303);
+  }
+  if (store === 'WHOLESALE' && ['/cart', '/checkout'].includes(pathname)) {
+    if (request.method === 'POST') return new NextResponse(null, { status: 403 });
+    return NextResponse.redirect(localUrl('/dashboard/cart'), 303);
+  }
 
-  if (isMobileAppUserAgent(request.headers.get('user-agent'))) {
+  if (store === 'WHOLESALE' && isMobileAppUserAgent(request.headers.get('user-agent'))) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     let role: 'WHOLESALE' | 'WHOLESALE_PENDING' | 'RETAIL' | 'ADMIN' | 'SUPPORT' | null = null;
     if (token) {
@@ -53,7 +78,7 @@ export async function proxy(request: NextRequest) {
       }
     }
     const destination = mobileAppRedirect(pathname, role);
-    if (destination) return NextResponse.redirect(new URL(destination, request.url));
+    if (destination) return NextResponse.redirect(localUrl(destination));
   }
 
   // Deliberately public Hesabfa test receiver/page. It must accept server-to-
@@ -65,7 +90,7 @@ export async function proxy(request: NextRequest) {
     try {
       const redirect = await prisma.seoRedirect.findUnique({ where: { source }, select: { destination: true, statusCode: true } });
       if (redirect && redirect.destination !== source) {
-        return NextResponse.redirect(new URL(redirect.destination, request.url), redirect.statusCode === 302 ? 302 : 301);
+        return NextResponse.redirect(localUrl(redirect.destination), redirect.statusCode === 302 ? 302 : 301);
       }
     } catch (error) {
       console.error('[seo-redirect]', error);
@@ -84,7 +109,7 @@ export async function proxy(request: NextRequest) {
     const hasAdminSession = Boolean(request.cookies.get(ADMIN_SESSION_COOKIE)?.value);
     if (hasAdminSession) return NextResponse.next();
 
-    const loginUrl = new URL(ADMIN_LOGIN_PATH, request.url);
+    const loginUrl = localUrl(ADMIN_LOGIN_PATH);
     loginUrl.searchParams.set('redirect', pathname);
     return NextResponse.redirect(loginUrl);
   }
@@ -108,7 +133,7 @@ export async function proxy(request: NextRequest) {
   if (hasSession) return NextResponse.next();
 
   // Send to login and come back to the originally requested page afterwards.
-  const loginUrl = new URL('/login', request.url);
+  const loginUrl = localUrl('/login');
   loginUrl.searchParams.set('redirect', pathname);
   return NextResponse.redirect(loginUrl);
 }

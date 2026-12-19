@@ -1,8 +1,10 @@
+import { requestSiteUrl } from '@/src/lib/request-store';
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/src/lib/prisma';
-import { siteUrl } from '@/src/lib/seo';
+
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteUrl = await requestSiteUrl();
   const [products, categories, posts] = await Promise.all([
     prisma.product.findMany({ where: { isActive: true }, select: { id: true, updatedAt: true } }),
     prisma.category.findMany({ where: { isActive: true }, select: { key: true, updatedAt: true } }),

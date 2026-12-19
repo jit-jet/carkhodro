@@ -1,3 +1,4 @@
+import { requestSiteUrl } from '@/src/lib/request-store';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Suspense } from 'react';
@@ -6,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { getPostBySlug } from '@/actions/posts';
 import type { PostDetailVM } from '@/src/lib/serializers';
 import JsonLd from '@/src/components/seo/JsonLd';
-import { siteUrl } from '@/src/lib/seo';
+
 import { prisma } from '@/src/lib/prisma';
 
 const TAG_COLORS: Record<string, string> = {
@@ -45,6 +46,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  const siteUrl = await requestSiteUrl();
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: 'مقاله یافت نشد' };
@@ -78,6 +80,7 @@ export async function generateMetadata({
 // ── Inner component (suspendable) ───────────────────────────────────────────
 
 async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
+  const siteUrl = await requestSiteUrl();
   const { slug } = await params;
   const post: PostDetailVM | null = await getPostBySlug(slug);
   if (!post) notFound();

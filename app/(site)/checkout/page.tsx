@@ -12,7 +12,7 @@ import { getCurrentUser } from '@/src/lib/session';
 import { canUseRetailCheckout } from '@/src/lib/user-role';
 
 export const metadata: Metadata = {
-  title: 'تسویه حساب | کارخودرو',
+  title: 'تسویه حساب',
 };
 
 export default function CheckoutPage() {

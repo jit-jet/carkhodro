@@ -1,11 +1,12 @@
 "use client";
 
+import type { Store } from '@/src/lib/storefront';
 import { useState, useTransition } from "react";
 import { updateSiteSettings, type SiteSettingVM } from "@/actions/admin-settings";
 import { Button, Card, CardHeader, FormError, FormSuccess, Input, Label, Textarea } from "@/src/components/admin/AdminUI";
 import ImageUploadField from "@/src/components/admin/ImageUploadField";
 
-export default function GlobalSeoForm({ initial }: { initial: SiteSettingVM }) {
+export default function GlobalSeoForm({ initial, store }: { initial: SiteSettingVM; store: Store }) {
   const [form, setForm] = useState(initial);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -24,7 +25,7 @@ export default function GlobalSeoForm({ initial }: { initial: SiteSettingVM }) {
           googleAnalyticsId: form.googleAnalyticsId,
           googleTagManagerId: form.googleTagManagerId,
           searchConsoleVerification: form.searchConsoleVerification,
-        });
+        }, store);
         if (!result.ok) return setError(result.error);
         setSaved(true);
       });

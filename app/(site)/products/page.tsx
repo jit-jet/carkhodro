@@ -1,3 +1,6 @@
+import { brandText } from '@/src/lib/storefront';
+import { getPublicSiteSettings } from '@/actions/site-settings';
+import { requestSiteUrl } from '@/src/lib/request-store';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import ProductsBrowser from '@/src/components/plp/ProductsBrowser';
@@ -6,7 +9,7 @@ import { getProductBrowsePage } from '@/actions/product-browser';
 import { productBrowseInputFromParams, productBrowseKey } from '@/src/lib/product-browse';
 import type { Metadata } from 'next';
 import { prisma } from '@/src/lib/prisma';
-import { siteUrl } from '@/src/lib/seo';
+
 import JsonLd from '@/src/components/seo/JsonLd';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
@@ -22,12 +25,14 @@ async function taxonomySeo(params: Record<string, string | string[] | undefined>
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const siteUrl = await requestSiteUrl();
   const params = await searchParams; const entity = await taxonomySeo(params);
   if (!entity) {
     return buildStaticPageMetadata('/products', { title: 'محصولات | کارخودرو', description: 'فهرست قطعات یدکی خودرو در فروشگاه کارخودرو' });
   }
-  const title = entity?.metaTitle || (entity ? `${entity.name} | کارخودرو` : 'محصولات | کارخودرو');
-  const description = entity?.metaDescription || undefined;
+  const { siteName } = await getPublicSiteSettings();
+  const title = brandText(entity.metaTitle || entity.name, siteName);
+  const description = entity.metaDescription ? brandText(entity.metaDescription, siteName) : undefined;
   const query = new URLSearchParams();
   for (const key of ['category', 'brand', 'car']) { const value = params[key]; if (typeof value === 'string') query.set(key, value); }
   const canonical = siteUrl(`/products${query.size ? `?${query}` : ''}`);
@@ -76,6 +81,7 @@ async function FilteredBrowser({
   filters: Filters;
   searchParams: Props['searchParams'];
 }) {
+  const siteUrl = await requestSiteUrl();
   const params = await searchParams;
   const browseInput = productBrowseInputFromParams(params);
   const [entity, initialPage] = await Promise.all([

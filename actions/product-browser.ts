@@ -10,7 +10,7 @@ import {
   type ProductWithRelations,
 } from '@/src/lib/serializers';
 import { getCurrentUser } from '@/src/lib/session';
-import { pricingRoleFromUser } from '@/src/lib/user-role';
+import { viewerPricing } from '@/src/lib/request-store';
 import { getDefaultImageUrl } from '@/src/lib/default-image';
 import { safeQuery } from '@/src/lib/result';
 import { searchProductBrowsePage } from '@/actions/search';
@@ -161,7 +161,7 @@ async function browsePage(input: ProductBrowseInput, perPage: number): Promise<P
     getCurrentUser(),
     getDefaultImageUrl(),
   ]);
-  const role = pricingRoleFromUser(user?.role);
+  const role = await viewerPricing(user?.role);
   const items = rows.map((row) => toProductVM(row, role, fallbackImage));
   return {
     items,
@@ -203,7 +203,7 @@ export async function getProductsForExport(input: ProductBrowseInput): Promise<P
     ]);
     return applyRoleToProducts(
       rows.map((row) => toProductVM(row, null, fallbackImage)),
-      pricingRoleFromUser(user?.role),
+      await viewerPricing(user?.role),
     );
   }, []);
 }

@@ -7,6 +7,8 @@
  * other in a refresh loop.
  */
 
+import { requestStore } from '@/src/lib/request-store';
+import { storeOrigin } from '@/src/lib/storefront';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { SESSION_COOKIE } from '@/src/lib/session';
@@ -18,7 +20,7 @@ export async function GET(request: NextRequest) {
   const fallback = kind === 'admin' ? '/admin/login' : '/login';
   const next = safeInternalPath(request.nextUrl.searchParams.get('next'), fallback);
 
-  const response = NextResponse.redirect(new URL(next, request.url));
+  const response = NextResponse.redirect(new URL(next, storeOrigin(await requestStore(), request.headers.get('host'))));
   const cookie = kind === 'admin' ? ADMIN_SESSION_COOKIE : SESSION_COOKIE;
   response.cookies.set(cookie, '', {
     httpOnly: true,

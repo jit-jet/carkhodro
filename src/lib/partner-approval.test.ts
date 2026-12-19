@@ -12,23 +12,25 @@ test('pending applicants cannot purchase in either checkout', () => {
   assert.equal(canUseDashboardCart('WHOLESALE'), true);
 });
 
-test('pending prices and raw pricing fields are removed without modifying the shared catalogue', () => {
+test('only signed-in partners see wholesale prices, including pending applicants', () => {
   const product = {
     wholesalePrice: 100_000, cashDiscountPct: 5, retailPriceDiffPct: 25,
     retailDiscountPct: 10, callForPriceRetail: false, callForPriceWholesale: false,
     stock: 2, price: 113_000, oldPrice: 125_000, discount: 10,
   } as ProductVM;
-  const pending = applyRoleToProduct(product, 'WHOLESALE_PENDING');
-  assert.equal(pending.pendingApproval, true);
-  assert.equal(pending.callForPrice, true);
+  assert.equal(applyRoleToProduct(product, 'WHOLESALE_PENDING').price, 100_000);
+  assert.equal(applyRoleToProduct(product, 'RETAIL').wholesalePrice, 0);
+  const guest = applyRoleToProduct(product, 'WHOLESALE_GUEST');
+  assert.equal(guest.requiresLogin, true);
+  assert.equal(guest.callForPrice, true);
   for (const key of ['price', 'wholesalePrice', 'cashDiscountPct', 'retailPriceDiffPct', 'retailDiscountPct'] as const) {
-    assert.equal(pending[key], 0);
+    assert.equal(guest[key], 0);
   }
-  assert.equal(pending.oldPrice, undefined);
-  assert.equal(pending.discount, undefined);
-  assert.equal(pending.cashDiscount, undefined);
+  assert.equal(guest.oldPrice, undefined);
+  assert.equal(guest.discount, undefined);
+  assert.equal(guest.cashDiscount, undefined);
   assert.equal(product.wholesalePrice, 100_000);
   assert.equal(applyRoleToProduct(product, 'WHOLESALE').price, 100_000);
   assert.equal(applyRoleToProduct(product, 'RETAIL').price, 113_000);
-  assert.equal(isCallForPriceForRole(product, 'WHOLESALE_PENDING'), true);
+  assert.equal(isCallForPriceForRole(product, 'WHOLESALE_PENDING'), false);
 });

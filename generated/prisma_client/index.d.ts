@@ -44,6 +44,11 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  */
 export type OtpSession = $Result.DefaultSelection<Prisma.$OtpSessionPayload>
 /**
+ * Model LoginTransfer
+ * 
+ */
+export type LoginTransfer = $Result.DefaultSelection<Prisma.$LoginTransferPayload>
+/**
  * Model Session
  * Server-issued session token — created after OTP is consumed.
  */
@@ -150,8 +155,7 @@ export type Post = $Result.DefaultSelection<Prisma.$PostPayload>
 export type Faq = $Result.DefaultSelection<Prisma.$FaqPayload>
 /**
  * Model SiteSetting
- * Dynamic site info shown across the storefront (footer/contact/etc). Always a
- * single row — the app upserts `id = 1`.
+ * Site settings keyed by storefront (1 wholesale, 2 retail).
  */
 export type SiteSetting = $Result.DefaultSelection<Prisma.$SiteSettingPayload>
 /**
@@ -259,7 +263,15 @@ export type DiscountCode = $Result.DefaultSelection<Prisma.$DiscountCodePayload>
  * Enums
  */
 export namespace $Enums {
-  export const UserRole: {
+  export const Storefront: {
+  RETAIL: 'RETAIL',
+  WHOLESALE: 'WHOLESALE'
+};
+
+export type Storefront = (typeof Storefront)[keyof typeof Storefront]
+
+
+export const UserRole: {
   RETAIL: 'RETAIL',
   WHOLESALE_PENDING: 'WHOLESALE_PENDING',
   WHOLESALE: 'WHOLESALE',
@@ -385,6 +397,10 @@ export const FooterLinkGroup: {
 export type FooterLinkGroup = (typeof FooterLinkGroup)[keyof typeof FooterLinkGroup]
 
 }
+
+export type Storefront = $Enums.Storefront
+
+export const Storefront: typeof $Enums.Storefront
 
 export type UserRole = $Enums.UserRole
 
@@ -618,6 +634,16 @@ export class PrismaClient<
     * ```
     */
   get otpSession(): Prisma.OtpSessionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.loginTransfer`: Exposes CRUD operations for the **LoginTransfer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LoginTransfers
+    * const loginTransfers = await prisma.loginTransfer.findMany()
+    * ```
+    */
+  get loginTransfer(): Prisma.LoginTransferDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.session`: Exposes CRUD operations for the **Session** model.
@@ -1451,6 +1477,7 @@ export namespace Prisma {
     FooterLink: 'FooterLink',
     User: 'User',
     OtpSession: 'OtpSession',
+    LoginTransfer: 'LoginTransfer',
     Session: 'Session',
     Address: 'Address',
     CarBrand: 'CarBrand',
@@ -1504,7 +1531,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "province" | "city" | "navLink" | "footerLink" | "user" | "otpSession" | "session" | "address" | "carBrand" | "carModel" | "partsBrand" | "category" | "product" | "stockNotification" | "productVisit" | "mobileNavItem" | "productImage" | "productCompatibility" | "review" | "cart" | "cartItem" | "wishlistItem" | "compareItem" | "postCategory" | "post" | "faq" | "siteSetting" | "seoRedirect" | "staticPageSeo" | "adminActivityLog" | "systemSetting" | "rulesContent" | "returnContent" | "socialLink" | "heroBanner" | "smsCampaign" | "shippingOption" | "order" | "orderItem" | "supportMessage" | "orderSurvey" | "priceListRequest" | "productSuggestion" | "discountCode"
+      modelProps: "province" | "city" | "navLink" | "footerLink" | "user" | "otpSession" | "loginTransfer" | "session" | "address" | "carBrand" | "carModel" | "partsBrand" | "category" | "product" | "stockNotification" | "productVisit" | "mobileNavItem" | "productImage" | "productCompatibility" | "review" | "cart" | "cartItem" | "wishlistItem" | "compareItem" | "postCategory" | "post" | "faq" | "siteSetting" | "seoRedirect" | "staticPageSeo" | "adminActivityLog" | "systemSetting" | "rulesContent" | "returnContent" | "socialLink" | "heroBanner" | "smsCampaign" | "shippingOption" | "order" | "orderItem" | "supportMessage" | "orderSurvey" | "priceListRequest" | "productSuggestion" | "discountCode"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1949,6 +1976,80 @@ export namespace Prisma {
           count: {
             args: Prisma.OtpSessionCountArgs<ExtArgs>
             result: $Utils.Optional<OtpSessionCountAggregateOutputType> | number
+          }
+        }
+      }
+      LoginTransfer: {
+        payload: Prisma.$LoginTransferPayload<ExtArgs>
+        fields: Prisma.LoginTransferFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LoginTransferFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LoginTransferFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>
+          }
+          findFirst: {
+            args: Prisma.LoginTransferFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LoginTransferFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>
+          }
+          findMany: {
+            args: Prisma.LoginTransferFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>[]
+          }
+          create: {
+            args: Prisma.LoginTransferCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>
+          }
+          createMany: {
+            args: Prisma.LoginTransferCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LoginTransferCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>[]
+          }
+          delete: {
+            args: Prisma.LoginTransferDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>
+          }
+          update: {
+            args: Prisma.LoginTransferUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>
+          }
+          deleteMany: {
+            args: Prisma.LoginTransferDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LoginTransferUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LoginTransferUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>[]
+          }
+          upsert: {
+            args: Prisma.LoginTransferUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginTransferPayload>
+          }
+          aggregate: {
+            args: Prisma.LoginTransferAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLoginTransfer>
+          }
+          groupBy: {
+            args: Prisma.LoginTransferGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LoginTransferGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LoginTransferCountArgs<ExtArgs>
+            result: $Utils.Optional<LoginTransferCountAggregateOutputType> | number
           }
         }
       }
@@ -4893,6 +4994,7 @@ export namespace Prisma {
     footerLink?: FooterLinkOmit
     user?: UserOmit
     otpSession?: OtpSessionOmit
+    loginTransfer?: LoginTransferOmit
     session?: SessionOmit
     address?: AddressOmit
     carBrand?: CarBrandOmit
@@ -5086,6 +5188,7 @@ export namespace Prisma {
     smsCampaigns: number
     adminActivityLogs: number
     productVisits: number
+    loginTransfers: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5102,6 +5205,7 @@ export namespace Prisma {
     smsCampaigns?: boolean | UserCountOutputTypeCountSmsCampaignsArgs
     adminActivityLogs?: boolean | UserCountOutputTypeCountAdminActivityLogsArgs
     productVisits?: boolean | UserCountOutputTypeCountProductVisitsArgs
+    loginTransfers?: boolean | UserCountOutputTypeCountLoginTransfersArgs
   }
 
   // Custom InputTypes
@@ -5204,6 +5308,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountProductVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductVisitWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLoginTransfersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoginTransferWhereInput
   }
 
 
@@ -10306,6 +10417,7 @@ export namespace Prisma {
     smsCampaigns?: boolean | User$smsCampaignsArgs<ExtArgs>
     adminActivityLogs?: boolean | User$adminActivityLogsArgs<ExtArgs>
     productVisits?: boolean | User$productVisitsArgs<ExtArgs>
+    loginTransfers?: boolean | User$loginTransfersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -10394,6 +10506,7 @@ export namespace Prisma {
     smsCampaigns?: boolean | User$smsCampaignsArgs<ExtArgs>
     adminActivityLogs?: boolean | User$adminActivityLogsArgs<ExtArgs>
     productVisits?: boolean | User$productVisitsArgs<ExtArgs>
+    loginTransfers?: boolean | User$loginTransfersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -10416,6 +10529,7 @@ export namespace Prisma {
       smsCampaigns: Prisma.$SmsCampaignPayload<ExtArgs>[]
       adminActivityLogs: Prisma.$AdminActivityLogPayload<ExtArgs>[]
       productVisits: Prisma.$ProductVisitPayload<ExtArgs>[]
+      loginTransfers: Prisma.$LoginTransferPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10893,6 +11007,7 @@ export namespace Prisma {
     smsCampaigns<T extends User$smsCampaignsArgs<ExtArgs> = {}>(args?: Subset<T, User$smsCampaignsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     adminActivityLogs<T extends User$adminActivityLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$adminActivityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     productVisits<T extends User$productVisitsArgs<ExtArgs> = {}>(args?: Subset<T, User$productVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    loginTransfers<T extends User$loginTransfersArgs<ExtArgs> = {}>(args?: Subset<T, User$loginTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11663,6 +11778,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductVisitScalarFieldEnum | ProductVisitScalarFieldEnum[]
+  }
+
+  /**
+   * User.loginTransfers
+   */
+  export type User$loginTransfersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    where?: LoginTransferWhereInput
+    orderBy?: LoginTransferOrderByWithRelationInput | LoginTransferOrderByWithRelationInput[]
+    cursor?: LoginTransferWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LoginTransferScalarFieldEnum | LoginTransferScalarFieldEnum[]
   }
 
   /**
@@ -12737,6 +12876,1056 @@ export namespace Prisma {
      * Omit specific fields from the OtpSession
      */
     omit?: OtpSessionOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LoginTransfer
+   */
+
+  export type AggregateLoginTransfer = {
+    _count: LoginTransferCountAggregateOutputType | null
+    _min: LoginTransferMinAggregateOutputType | null
+    _max: LoginTransferMaxAggregateOutputType | null
+  }
+
+  export type LoginTransferMinAggregateOutputType = {
+    digest: string | null
+    userId: string | null
+    target: $Enums.Storefront | null
+    expiresAt: Date | null
+  }
+
+  export type LoginTransferMaxAggregateOutputType = {
+    digest: string | null
+    userId: string | null
+    target: $Enums.Storefront | null
+    expiresAt: Date | null
+  }
+
+  export type LoginTransferCountAggregateOutputType = {
+    digest: number
+    userId: number
+    target: number
+    expiresAt: number
+    _all: number
+  }
+
+
+  export type LoginTransferMinAggregateInputType = {
+    digest?: true
+    userId?: true
+    target?: true
+    expiresAt?: true
+  }
+
+  export type LoginTransferMaxAggregateInputType = {
+    digest?: true
+    userId?: true
+    target?: true
+    expiresAt?: true
+  }
+
+  export type LoginTransferCountAggregateInputType = {
+    digest?: true
+    userId?: true
+    target?: true
+    expiresAt?: true
+    _all?: true
+  }
+
+  export type LoginTransferAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoginTransfer to aggregate.
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginTransfers to fetch.
+     */
+    orderBy?: LoginTransferOrderByWithRelationInput | LoginTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LoginTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LoginTransfers
+    **/
+    _count?: true | LoginTransferCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LoginTransferMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LoginTransferMaxAggregateInputType
+  }
+
+  export type GetLoginTransferAggregateType<T extends LoginTransferAggregateArgs> = {
+        [P in keyof T & keyof AggregateLoginTransfer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLoginTransfer[P]>
+      : GetScalarType<T[P], AggregateLoginTransfer[P]>
+  }
+
+
+
+
+  export type LoginTransferGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoginTransferWhereInput
+    orderBy?: LoginTransferOrderByWithAggregationInput | LoginTransferOrderByWithAggregationInput[]
+    by: LoginTransferScalarFieldEnum[] | LoginTransferScalarFieldEnum
+    having?: LoginTransferScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LoginTransferCountAggregateInputType | true
+    _min?: LoginTransferMinAggregateInputType
+    _max?: LoginTransferMaxAggregateInputType
+  }
+
+  export type LoginTransferGroupByOutputType = {
+    digest: string
+    userId: string
+    target: $Enums.Storefront
+    expiresAt: Date
+    _count: LoginTransferCountAggregateOutputType | null
+    _min: LoginTransferMinAggregateOutputType | null
+    _max: LoginTransferMaxAggregateOutputType | null
+  }
+
+  type GetLoginTransferGroupByPayload<T extends LoginTransferGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LoginTransferGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LoginTransferGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LoginTransferGroupByOutputType[P]>
+            : GetScalarType<T[P], LoginTransferGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LoginTransferSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    digest?: boolean
+    userId?: boolean
+    target?: boolean
+    expiresAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["loginTransfer"]>
+
+  export type LoginTransferSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    digest?: boolean
+    userId?: boolean
+    target?: boolean
+    expiresAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["loginTransfer"]>
+
+  export type LoginTransferSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    digest?: boolean
+    userId?: boolean
+    target?: boolean
+    expiresAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["loginTransfer"]>
+
+  export type LoginTransferSelectScalar = {
+    digest?: boolean
+    userId?: boolean
+    target?: boolean
+    expiresAt?: boolean
+  }
+
+  export type LoginTransferOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"digest" | "userId" | "target" | "expiresAt", ExtArgs["result"]["loginTransfer"]>
+  export type LoginTransferInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type LoginTransferIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type LoginTransferIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $LoginTransferPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LoginTransfer"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      digest: string
+      userId: string
+      target: $Enums.Storefront
+      expiresAt: Date
+    }, ExtArgs["result"]["loginTransfer"]>
+    composites: {}
+  }
+
+  type LoginTransferGetPayload<S extends boolean | null | undefined | LoginTransferDefaultArgs> = $Result.GetResult<Prisma.$LoginTransferPayload, S>
+
+  type LoginTransferCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LoginTransferFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LoginTransferCountAggregateInputType | true
+    }
+
+  export interface LoginTransferDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LoginTransfer'], meta: { name: 'LoginTransfer' } }
+    /**
+     * Find zero or one LoginTransfer that matches the filter.
+     * @param {LoginTransferFindUniqueArgs} args - Arguments to find a LoginTransfer
+     * @example
+     * // Get one LoginTransfer
+     * const loginTransfer = await prisma.loginTransfer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LoginTransferFindUniqueArgs>(args: SelectSubset<T, LoginTransferFindUniqueArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LoginTransfer that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LoginTransferFindUniqueOrThrowArgs} args - Arguments to find a LoginTransfer
+     * @example
+     * // Get one LoginTransfer
+     * const loginTransfer = await prisma.loginTransfer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LoginTransferFindUniqueOrThrowArgs>(args: SelectSubset<T, LoginTransferFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LoginTransfer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferFindFirstArgs} args - Arguments to find a LoginTransfer
+     * @example
+     * // Get one LoginTransfer
+     * const loginTransfer = await prisma.loginTransfer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LoginTransferFindFirstArgs>(args?: SelectSubset<T, LoginTransferFindFirstArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LoginTransfer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferFindFirstOrThrowArgs} args - Arguments to find a LoginTransfer
+     * @example
+     * // Get one LoginTransfer
+     * const loginTransfer = await prisma.loginTransfer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LoginTransferFindFirstOrThrowArgs>(args?: SelectSubset<T, LoginTransferFindFirstOrThrowArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LoginTransfers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LoginTransfers
+     * const loginTransfers = await prisma.loginTransfer.findMany()
+     * 
+     * // Get first 10 LoginTransfers
+     * const loginTransfers = await prisma.loginTransfer.findMany({ take: 10 })
+     * 
+     * // Only select the `digest`
+     * const loginTransferWithDigestOnly = await prisma.loginTransfer.findMany({ select: { digest: true } })
+     * 
+     */
+    findMany<T extends LoginTransferFindManyArgs>(args?: SelectSubset<T, LoginTransferFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LoginTransfer.
+     * @param {LoginTransferCreateArgs} args - Arguments to create a LoginTransfer.
+     * @example
+     * // Create one LoginTransfer
+     * const LoginTransfer = await prisma.loginTransfer.create({
+     *   data: {
+     *     // ... data to create a LoginTransfer
+     *   }
+     * })
+     * 
+     */
+    create<T extends LoginTransferCreateArgs>(args: SelectSubset<T, LoginTransferCreateArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LoginTransfers.
+     * @param {LoginTransferCreateManyArgs} args - Arguments to create many LoginTransfers.
+     * @example
+     * // Create many LoginTransfers
+     * const loginTransfer = await prisma.loginTransfer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LoginTransferCreateManyArgs>(args?: SelectSubset<T, LoginTransferCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LoginTransfers and returns the data saved in the database.
+     * @param {LoginTransferCreateManyAndReturnArgs} args - Arguments to create many LoginTransfers.
+     * @example
+     * // Create many LoginTransfers
+     * const loginTransfer = await prisma.loginTransfer.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LoginTransfers and only return the `digest`
+     * const loginTransferWithDigestOnly = await prisma.loginTransfer.createManyAndReturn({
+     *   select: { digest: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LoginTransferCreateManyAndReturnArgs>(args?: SelectSubset<T, LoginTransferCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LoginTransfer.
+     * @param {LoginTransferDeleteArgs} args - Arguments to delete one LoginTransfer.
+     * @example
+     * // Delete one LoginTransfer
+     * const LoginTransfer = await prisma.loginTransfer.delete({
+     *   where: {
+     *     // ... filter to delete one LoginTransfer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LoginTransferDeleteArgs>(args: SelectSubset<T, LoginTransferDeleteArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LoginTransfer.
+     * @param {LoginTransferUpdateArgs} args - Arguments to update one LoginTransfer.
+     * @example
+     * // Update one LoginTransfer
+     * const loginTransfer = await prisma.loginTransfer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LoginTransferUpdateArgs>(args: SelectSubset<T, LoginTransferUpdateArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LoginTransfers.
+     * @param {LoginTransferDeleteManyArgs} args - Arguments to filter LoginTransfers to delete.
+     * @example
+     * // Delete a few LoginTransfers
+     * const { count } = await prisma.loginTransfer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LoginTransferDeleteManyArgs>(args?: SelectSubset<T, LoginTransferDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LoginTransfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LoginTransfers
+     * const loginTransfer = await prisma.loginTransfer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LoginTransferUpdateManyArgs>(args: SelectSubset<T, LoginTransferUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LoginTransfers and returns the data updated in the database.
+     * @param {LoginTransferUpdateManyAndReturnArgs} args - Arguments to update many LoginTransfers.
+     * @example
+     * // Update many LoginTransfers
+     * const loginTransfer = await prisma.loginTransfer.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LoginTransfers and only return the `digest`
+     * const loginTransferWithDigestOnly = await prisma.loginTransfer.updateManyAndReturn({
+     *   select: { digest: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LoginTransferUpdateManyAndReturnArgs>(args: SelectSubset<T, LoginTransferUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LoginTransfer.
+     * @param {LoginTransferUpsertArgs} args - Arguments to update or create a LoginTransfer.
+     * @example
+     * // Update or create a LoginTransfer
+     * const loginTransfer = await prisma.loginTransfer.upsert({
+     *   create: {
+     *     // ... data to create a LoginTransfer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LoginTransfer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LoginTransferUpsertArgs>(args: SelectSubset<T, LoginTransferUpsertArgs<ExtArgs>>): Prisma__LoginTransferClient<$Result.GetResult<Prisma.$LoginTransferPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LoginTransfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferCountArgs} args - Arguments to filter LoginTransfers to count.
+     * @example
+     * // Count the number of LoginTransfers
+     * const count = await prisma.loginTransfer.count({
+     *   where: {
+     *     // ... the filter for the LoginTransfers we want to count
+     *   }
+     * })
+    **/
+    count<T extends LoginTransferCountArgs>(
+      args?: Subset<T, LoginTransferCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LoginTransferCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LoginTransfer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LoginTransferAggregateArgs>(args: Subset<T, LoginTransferAggregateArgs>): Prisma.PrismaPromise<GetLoginTransferAggregateType<T>>
+
+    /**
+     * Group by LoginTransfer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginTransferGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LoginTransferGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LoginTransferGroupByArgs['orderBy'] }
+        : { orderBy?: LoginTransferGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LoginTransferGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLoginTransferGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LoginTransfer model
+   */
+  readonly fields: LoginTransferFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LoginTransfer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LoginTransferClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LoginTransfer model
+   */
+  interface LoginTransferFieldRefs {
+    readonly digest: FieldRef<"LoginTransfer", 'String'>
+    readonly userId: FieldRef<"LoginTransfer", 'String'>
+    readonly target: FieldRef<"LoginTransfer", 'Storefront'>
+    readonly expiresAt: FieldRef<"LoginTransfer", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LoginTransfer findUnique
+   */
+  export type LoginTransferFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginTransfer to fetch.
+     */
+    where: LoginTransferWhereUniqueInput
+  }
+
+  /**
+   * LoginTransfer findUniqueOrThrow
+   */
+  export type LoginTransferFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginTransfer to fetch.
+     */
+    where: LoginTransferWhereUniqueInput
+  }
+
+  /**
+   * LoginTransfer findFirst
+   */
+  export type LoginTransferFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginTransfer to fetch.
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginTransfers to fetch.
+     */
+    orderBy?: LoginTransferOrderByWithRelationInput | LoginTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoginTransfers.
+     */
+    cursor?: LoginTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoginTransfers.
+     */
+    distinct?: LoginTransferScalarFieldEnum | LoginTransferScalarFieldEnum[]
+  }
+
+  /**
+   * LoginTransfer findFirstOrThrow
+   */
+  export type LoginTransferFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginTransfer to fetch.
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginTransfers to fetch.
+     */
+    orderBy?: LoginTransferOrderByWithRelationInput | LoginTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoginTransfers.
+     */
+    cursor?: LoginTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoginTransfers.
+     */
+    distinct?: LoginTransferScalarFieldEnum | LoginTransferScalarFieldEnum[]
+  }
+
+  /**
+   * LoginTransfer findMany
+   */
+  export type LoginTransferFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginTransfers to fetch.
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginTransfers to fetch.
+     */
+    orderBy?: LoginTransferOrderByWithRelationInput | LoginTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LoginTransfers.
+     */
+    cursor?: LoginTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoginTransfers.
+     */
+    distinct?: LoginTransferScalarFieldEnum | LoginTransferScalarFieldEnum[]
+  }
+
+  /**
+   * LoginTransfer create
+   */
+  export type LoginTransferCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LoginTransfer.
+     */
+    data: XOR<LoginTransferCreateInput, LoginTransferUncheckedCreateInput>
+  }
+
+  /**
+   * LoginTransfer createMany
+   */
+  export type LoginTransferCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LoginTransfers.
+     */
+    data: LoginTransferCreateManyInput | LoginTransferCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LoginTransfer createManyAndReturn
+   */
+  export type LoginTransferCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * The data used to create many LoginTransfers.
+     */
+    data: LoginTransferCreateManyInput | LoginTransferCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LoginTransfer update
+   */
+  export type LoginTransferUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LoginTransfer.
+     */
+    data: XOR<LoginTransferUpdateInput, LoginTransferUncheckedUpdateInput>
+    /**
+     * Choose, which LoginTransfer to update.
+     */
+    where: LoginTransferWhereUniqueInput
+  }
+
+  /**
+   * LoginTransfer updateMany
+   */
+  export type LoginTransferUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LoginTransfers.
+     */
+    data: XOR<LoginTransferUpdateManyMutationInput, LoginTransferUncheckedUpdateManyInput>
+    /**
+     * Filter which LoginTransfers to update
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * Limit how many LoginTransfers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LoginTransfer updateManyAndReturn
+   */
+  export type LoginTransferUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * The data used to update LoginTransfers.
+     */
+    data: XOR<LoginTransferUpdateManyMutationInput, LoginTransferUncheckedUpdateManyInput>
+    /**
+     * Filter which LoginTransfers to update
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * Limit how many LoginTransfers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LoginTransfer upsert
+   */
+  export type LoginTransferUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LoginTransfer to update in case it exists.
+     */
+    where: LoginTransferWhereUniqueInput
+    /**
+     * In case the LoginTransfer found by the `where` argument doesn't exist, create a new LoginTransfer with this data.
+     */
+    create: XOR<LoginTransferCreateInput, LoginTransferUncheckedCreateInput>
+    /**
+     * In case the LoginTransfer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LoginTransferUpdateInput, LoginTransferUncheckedUpdateInput>
+  }
+
+  /**
+   * LoginTransfer delete
+   */
+  export type LoginTransferDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
+    /**
+     * Filter which LoginTransfer to delete.
+     */
+    where: LoginTransferWhereUniqueInput
+  }
+
+  /**
+   * LoginTransfer deleteMany
+   */
+  export type LoginTransferDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoginTransfers to delete
+     */
+    where?: LoginTransferWhereInput
+    /**
+     * Limit how many LoginTransfers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LoginTransfer without action
+   */
+  export type LoginTransferDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginTransfer
+     */
+    select?: LoginTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoginTransfer
+     */
+    omit?: LoginTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginTransferInclude<ExtArgs> | null
   }
 
 
@@ -21551,6 +22740,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationMinAggregateOutputType = {
+    storefront: $Enums.Storefront | null
     id: string | null
     productId: string | null
     phoneNumber: string | null
@@ -21562,6 +22752,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationMaxAggregateOutputType = {
+    storefront: $Enums.Storefront | null
     id: string | null
     productId: string | null
     phoneNumber: string | null
@@ -21573,6 +22764,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCountAggregateOutputType = {
+    storefront: number
     id: number
     productId: number
     phoneNumber: number
@@ -21594,6 +22786,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationMinAggregateInputType = {
+    storefront?: true
     id?: true
     productId?: true
     phoneNumber?: true
@@ -21605,6 +22798,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationMaxAggregateInputType = {
+    storefront?: true
     id?: true
     productId?: true
     phoneNumber?: true
@@ -21616,6 +22810,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCountAggregateInputType = {
+    storefront?: true
     id?: true
     productId?: true
     phoneNumber?: true
@@ -21714,6 +22909,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationGroupByOutputType = {
+    storefront: $Enums.Storefront
     id: string
     productId: string
     phoneNumber: string
@@ -21744,6 +22940,7 @@ export namespace Prisma {
 
 
   export type StockNotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storefront?: boolean
     id?: boolean
     productId?: boolean
     phoneNumber?: boolean
@@ -21756,6 +22953,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["stockNotification"]>
 
   export type StockNotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storefront?: boolean
     id?: boolean
     productId?: boolean
     phoneNumber?: boolean
@@ -21768,6 +22966,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["stockNotification"]>
 
   export type StockNotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storefront?: boolean
     id?: boolean
     productId?: boolean
     phoneNumber?: boolean
@@ -21780,6 +22979,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["stockNotification"]>
 
   export type StockNotificationSelectScalar = {
+    storefront?: boolean
     id?: boolean
     productId?: boolean
     phoneNumber?: boolean
@@ -21790,7 +22990,7 @@ export namespace Prisma {
     lastError?: boolean
   }
 
-  export type StockNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "phoneNumber" | "requestedAt" | "processingAt" | "sentAt" | "attemptCount" | "lastError", ExtArgs["result"]["stockNotification"]>
+  export type StockNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"storefront" | "id" | "productId" | "phoneNumber" | "requestedAt" | "processingAt" | "sentAt" | "attemptCount" | "lastError", ExtArgs["result"]["stockNotification"]>
   export type StockNotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }
@@ -21807,6 +23007,7 @@ export namespace Prisma {
       product: Prisma.$ProductPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
+      storefront: $Enums.Storefront
       id: string
       productId: string
       phoneNumber: string
@@ -22239,6 +23440,7 @@ export namespace Prisma {
    * Fields of the StockNotification model
    */
   interface StockNotificationFieldRefs {
+    readonly storefront: FieldRef<"StockNotification", 'Storefront'>
     readonly id: FieldRef<"StockNotification", 'String'>
     readonly productId: FieldRef<"StockNotification", 'String'>
     readonly phoneNumber: FieldRef<"StockNotification", 'String'>
@@ -48507,6 +49709,7 @@ export namespace Prisma {
   }
 
   export type OrderMinAggregateOutputType = {
+    storefront: $Enums.Storefront | null
     id: string | null
     orderNumber: number | null
     userId: string | null
@@ -48545,6 +49748,7 @@ export namespace Prisma {
   }
 
   export type OrderMaxAggregateOutputType = {
+    storefront: $Enums.Storefront | null
     id: string | null
     orderNumber: number | null
     userId: string | null
@@ -48583,6 +49787,7 @@ export namespace Prisma {
   }
 
   export type OrderCountAggregateOutputType = {
+    storefront: number
     id: number
     orderNumber: number
     userId: number
@@ -48649,6 +49854,7 @@ export namespace Prisma {
   }
 
   export type OrderMinAggregateInputType = {
+    storefront?: true
     id?: true
     orderNumber?: true
     userId?: true
@@ -48687,6 +49893,7 @@ export namespace Prisma {
   }
 
   export type OrderMaxAggregateInputType = {
+    storefront?: true
     id?: true
     orderNumber?: true
     userId?: true
@@ -48725,6 +49932,7 @@ export namespace Prisma {
   }
 
   export type OrderCountAggregateInputType = {
+    storefront?: true
     id?: true
     orderNumber?: true
     userId?: true
@@ -48850,6 +50058,7 @@ export namespace Prisma {
   }
 
   export type OrderGroupByOutputType = {
+    storefront: $Enums.Storefront | null
     id: string
     orderNumber: number
     userId: string
@@ -48907,6 +50116,7 @@ export namespace Prisma {
 
 
   export type OrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storefront?: boolean
     id?: boolean
     orderNumber?: boolean
     userId?: boolean
@@ -48952,6 +50162,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["order"]>
 
   export type OrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storefront?: boolean
     id?: boolean
     orderNumber?: boolean
     userId?: boolean
@@ -48994,6 +50205,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["order"]>
 
   export type OrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storefront?: boolean
     id?: boolean
     orderNumber?: boolean
     userId?: boolean
@@ -49036,6 +50248,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["order"]>
 
   export type OrderSelectScalar = {
+    storefront?: boolean
     id?: boolean
     orderNumber?: boolean
     userId?: boolean
@@ -49073,7 +50286,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "userId" | "addressId" | "shippingOptionId" | "status" | "source" | "invoiceType" | "paymentMethod" | "paymentStatus" | "paymentTerms" | "snapshotProvince" | "snapshotCity" | "snapshotStreet" | "snapshotPostalCode" | "subtotal" | "shippingCost" | "taxAmount" | "discountAmount" | "discountCode" | "discountCodeId" | "totalAmount" | "accountBalanceSnapshotRial" | "notes" | "trackingCode" | "paymentTrackId" | "paymentRefNumber" | "hesabfaCode" | "hesabfaId" | "hesabfaSyncedAt" | "paidAt" | "shippedAt" | "deliveredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"storefront" | "id" | "orderNumber" | "userId" | "addressId" | "shippingOptionId" | "status" | "source" | "invoiceType" | "paymentMethod" | "paymentStatus" | "paymentTerms" | "snapshotProvince" | "snapshotCity" | "snapshotStreet" | "snapshotPostalCode" | "subtotal" | "shippingCost" | "taxAmount" | "discountAmount" | "discountCode" | "discountCodeId" | "totalAmount" | "accountBalanceSnapshotRial" | "notes" | "trackingCode" | "paymentTrackId" | "paymentRefNumber" | "hesabfaCode" | "hesabfaId" | "hesabfaSyncedAt" | "paidAt" | "shippedAt" | "deliveredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     address?: boolean | Order$addressArgs<ExtArgs>
@@ -49107,6 +50320,7 @@ export namespace Prisma {
       survey: Prisma.$OrderSurveyPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
+      storefront: $Enums.Storefront | null
       id: string
       /**
        * Internal sequential order reference sent as Hesabfa `Reference`.
@@ -49617,6 +50831,7 @@ export namespace Prisma {
    * Fields of the Order model
    */
   interface OrderFieldRefs {
+    readonly storefront: FieldRef<"Order", 'Storefront'>
     readonly id: FieldRef<"Order", 'String'>
     readonly orderNumber: FieldRef<"Order", 'Int'>
     readonly userId: FieldRef<"Order", 'String'>
@@ -57259,6 +58474,16 @@ export namespace Prisma {
   export type OtpSessionScalarFieldEnum = (typeof OtpSessionScalarFieldEnum)[keyof typeof OtpSessionScalarFieldEnum]
 
 
+  export const LoginTransferScalarFieldEnum: {
+    digest: 'digest',
+    userId: 'userId',
+    target: 'target',
+    expiresAt: 'expiresAt'
+  };
+
+  export type LoginTransferScalarFieldEnum = (typeof LoginTransferScalarFieldEnum)[keyof typeof LoginTransferScalarFieldEnum]
+
+
   export const SessionScalarFieldEnum: {
     id: 'id',
     token: 'token',
@@ -57386,6 +58611,7 @@ export namespace Prisma {
 
 
   export const StockNotificationScalarFieldEnum: {
+    storefront: 'storefront',
     id: 'id',
     productId: 'productId',
     phoneNumber: 'phoneNumber',
@@ -57739,6 +58965,7 @@ export namespace Prisma {
 
 
   export const OrderScalarFieldEnum: {
+    storefront: 'storefront',
     id: 'id',
     orderNumber: 'orderNumber',
     userId: 'userId',
@@ -58006,6 +59233,20 @@ export namespace Prisma {
    * Reference to a field of type 'BigInt[]'
    */
   export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Storefront'
+   */
+  export type EnumStorefrontFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Storefront'>
+    
+
+
+  /**
+   * Reference to a field of type 'Storefront[]'
+   */
+  export type ListEnumStorefrontFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Storefront[]'>
     
 
 
@@ -58482,6 +59723,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignListRelationFilter
     adminActivityLogs?: AdminActivityLogListRelationFilter
     productVisits?: ProductVisitListRelationFilter
+    loginTransfers?: LoginTransferListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -58519,6 +59761,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignOrderByRelationAggregateInput
     adminActivityLogs?: AdminActivityLogOrderByRelationAggregateInput
     productVisits?: ProductVisitOrderByRelationAggregateInput
+    loginTransfers?: LoginTransferOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -58559,6 +59802,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignListRelationFilter
     adminActivityLogs?: AdminActivityLogListRelationFilter
     productVisits?: ProductVisitListRelationFilter
+    loginTransfers?: LoginTransferListRelationFilter
   }, "id" | "phoneNumber" | "username" | "hesabfaCode" | "hesabfaId">
 
   export type UserOrderByWithAggregationInput = {
@@ -58672,6 +59916,56 @@ export namespace Prisma {
     expiresAt?: DateTimeWithAggregatesFilter<"OtpSession"> | Date | string
     attempts?: IntWithAggregatesFilter<"OtpSession"> | number
     createdAt?: DateTimeWithAggregatesFilter<"OtpSession"> | Date | string
+  }
+
+  export type LoginTransferWhereInput = {
+    AND?: LoginTransferWhereInput | LoginTransferWhereInput[]
+    OR?: LoginTransferWhereInput[]
+    NOT?: LoginTransferWhereInput | LoginTransferWhereInput[]
+    digest?: StringFilter<"LoginTransfer"> | string
+    userId?: StringFilter<"LoginTransfer"> | string
+    target?: EnumStorefrontFilter<"LoginTransfer"> | $Enums.Storefront
+    expiresAt?: DateTimeFilter<"LoginTransfer"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type LoginTransferOrderByWithRelationInput = {
+    digest?: SortOrder
+    userId?: SortOrder
+    target?: SortOrder
+    expiresAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type LoginTransferWhereUniqueInput = Prisma.AtLeast<{
+    digest?: string
+    userId?: string
+    AND?: LoginTransferWhereInput | LoginTransferWhereInput[]
+    OR?: LoginTransferWhereInput[]
+    NOT?: LoginTransferWhereInput | LoginTransferWhereInput[]
+    target?: EnumStorefrontFilter<"LoginTransfer"> | $Enums.Storefront
+    expiresAt?: DateTimeFilter<"LoginTransfer"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "digest" | "userId">
+
+  export type LoginTransferOrderByWithAggregationInput = {
+    digest?: SortOrder
+    userId?: SortOrder
+    target?: SortOrder
+    expiresAt?: SortOrder
+    _count?: LoginTransferCountOrderByAggregateInput
+    _max?: LoginTransferMaxOrderByAggregateInput
+    _min?: LoginTransferMinOrderByAggregateInput
+  }
+
+  export type LoginTransferScalarWhereWithAggregatesInput = {
+    AND?: LoginTransferScalarWhereWithAggregatesInput | LoginTransferScalarWhereWithAggregatesInput[]
+    OR?: LoginTransferScalarWhereWithAggregatesInput[]
+    NOT?: LoginTransferScalarWhereWithAggregatesInput | LoginTransferScalarWhereWithAggregatesInput[]
+    digest?: StringWithAggregatesFilter<"LoginTransfer"> | string
+    userId?: StringWithAggregatesFilter<"LoginTransfer"> | string
+    target?: EnumStorefrontWithAggregatesFilter<"LoginTransfer"> | $Enums.Storefront
+    expiresAt?: DateTimeWithAggregatesFilter<"LoginTransfer"> | Date | string
   }
 
   export type SessionWhereInput = {
@@ -59359,6 +60653,7 @@ export namespace Prisma {
     AND?: StockNotificationWhereInput | StockNotificationWhereInput[]
     OR?: StockNotificationWhereInput[]
     NOT?: StockNotificationWhereInput | StockNotificationWhereInput[]
+    storefront?: EnumStorefrontFilter<"StockNotification"> | $Enums.Storefront
     id?: StringFilter<"StockNotification"> | string
     productId?: StringFilter<"StockNotification"> | string
     phoneNumber?: StringFilter<"StockNotification"> | string
@@ -59371,6 +60666,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationOrderByWithRelationInput = {
+    storefront?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     phoneNumber?: SortOrder
@@ -59388,6 +60684,7 @@ export namespace Prisma {
     AND?: StockNotificationWhereInput | StockNotificationWhereInput[]
     OR?: StockNotificationWhereInput[]
     NOT?: StockNotificationWhereInput | StockNotificationWhereInput[]
+    storefront?: EnumStorefrontFilter<"StockNotification"> | $Enums.Storefront
     productId?: StringFilter<"StockNotification"> | string
     phoneNumber?: StringFilter<"StockNotification"> | string
     requestedAt?: DateTimeFilter<"StockNotification"> | Date | string
@@ -59399,6 +60696,7 @@ export namespace Prisma {
   }, "id" | "productId_phoneNumber">
 
   export type StockNotificationOrderByWithAggregationInput = {
+    storefront?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     phoneNumber?: SortOrder
@@ -59418,6 +60716,7 @@ export namespace Prisma {
     AND?: StockNotificationScalarWhereWithAggregatesInput | StockNotificationScalarWhereWithAggregatesInput[]
     OR?: StockNotificationScalarWhereWithAggregatesInput[]
     NOT?: StockNotificationScalarWhereWithAggregatesInput | StockNotificationScalarWhereWithAggregatesInput[]
+    storefront?: EnumStorefrontWithAggregatesFilter<"StockNotification"> | $Enums.Storefront
     id?: StringWithAggregatesFilter<"StockNotification"> | string
     productId?: StringWithAggregatesFilter<"StockNotification"> | string
     phoneNumber?: StringWithAggregatesFilter<"StockNotification"> | string
@@ -61156,6 +62455,7 @@ export namespace Prisma {
     AND?: OrderWhereInput | OrderWhereInput[]
     OR?: OrderWhereInput[]
     NOT?: OrderWhereInput | OrderWhereInput[]
+    storefront?: EnumStorefrontNullableFilter<"Order"> | $Enums.Storefront | null
     id?: StringFilter<"Order"> | string
     orderNumber?: IntFilter<"Order"> | number
     userId?: StringFilter<"Order"> | string
@@ -61200,6 +62500,7 @@ export namespace Prisma {
   }
 
   export type OrderOrderByWithRelationInput = {
+    storefront?: SortOrderInput | SortOrder
     id?: SortOrder
     orderNumber?: SortOrder
     userId?: SortOrder
@@ -61251,6 +62552,7 @@ export namespace Prisma {
     AND?: OrderWhereInput | OrderWhereInput[]
     OR?: OrderWhereInput[]
     NOT?: OrderWhereInput | OrderWhereInput[]
+    storefront?: EnumStorefrontNullableFilter<"Order"> | $Enums.Storefront | null
     userId?: StringFilter<"Order"> | string
     addressId?: StringNullableFilter<"Order"> | string | null
     shippingOptionId?: StringNullableFilter<"Order"> | string | null
@@ -61292,6 +62594,7 @@ export namespace Prisma {
   }, "id" | "orderNumber" | "hesabfaId" | "hesabfaCode_invoiceType">
 
   export type OrderOrderByWithAggregationInput = {
+    storefront?: SortOrderInput | SortOrder
     id?: SortOrder
     orderNumber?: SortOrder
     userId?: SortOrder
@@ -61338,6 +62641,7 @@ export namespace Prisma {
     AND?: OrderScalarWhereWithAggregatesInput | OrderScalarWhereWithAggregatesInput[]
     OR?: OrderScalarWhereWithAggregatesInput[]
     NOT?: OrderScalarWhereWithAggregatesInput | OrderScalarWhereWithAggregatesInput[]
+    storefront?: EnumStorefrontNullableWithAggregatesFilter<"Order"> | $Enums.Storefront | null
     id?: StringWithAggregatesFilter<"Order"> | string
     orderNumber?: IntWithAggregatesFilter<"Order"> | number
     userId?: StringWithAggregatesFilter<"Order"> | string
@@ -62122,6 +63426,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -62159,6 +63464,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -62196,6 +63502,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -62233,6 +63540,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -62365,6 +63673,54 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     attempts?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginTransferCreateInput = {
+    digest: string
+    target: $Enums.Storefront
+    expiresAt: Date | string
+    user: UserCreateNestedOneWithoutLoginTransfersInput
+  }
+
+  export type LoginTransferUncheckedCreateInput = {
+    digest: string
+    userId: string
+    target: $Enums.Storefront
+    expiresAt: Date | string
+  }
+
+  export type LoginTransferUpdateInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLoginTransfersNestedInput
+  }
+
+  export type LoginTransferUncheckedUpdateInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginTransferCreateManyInput = {
+    digest: string
+    userId: string
+    target: $Enums.Storefront
+    expiresAt: Date | string
+  }
+
+  export type LoginTransferUpdateManyMutationInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginTransferUncheckedUpdateManyInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionCreateInput = {
@@ -63141,6 +64497,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCreateInput = {
+    storefront?: $Enums.Storefront
     id?: string
     phoneNumber: string
     requestedAt?: Date | string
@@ -63152,6 +64509,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUncheckedCreateInput = {
+    storefront?: $Enums.Storefront
     id?: string
     productId: string
     phoneNumber: string
@@ -63163,6 +64521,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUpdateInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -63174,6 +64533,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUncheckedUpdateInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
@@ -63185,6 +64545,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCreateManyInput = {
+    storefront?: $Enums.Storefront
     id?: string
     productId: string
     phoneNumber: string
@@ -63196,6 +64557,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUpdateManyMutationInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -63206,6 +64568,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUncheckedUpdateManyInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
@@ -65081,6 +66444,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -65121,6 +66485,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -65161,6 +66526,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -65200,6 +66566,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -65240,6 +66607,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateManyInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -65278,6 +66646,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateManyMutationInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -65311,6 +66680,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateManyInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -66287,6 +67657,12 @@ export namespace Prisma {
     none?: ProductVisitWhereInput
   }
 
+  export type LoginTransferListRelationFilter = {
+    every?: LoginTransferWhereInput
+    some?: LoginTransferWhereInput
+    none?: LoginTransferWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -66337,6 +67713,10 @@ export namespace Prisma {
   }
 
   export type ProductVisitOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LoginTransferOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -66530,9 +67910,47 @@ export namespace Prisma {
     attempts?: SortOrder
   }
 
+  export type EnumStorefrontFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontFilter<$PrismaModel> | $Enums.Storefront
+  }
+
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
+  }
+
+  export type LoginTransferCountOrderByAggregateInput = {
+    digest?: SortOrder
+    userId?: SortOrder
+    target?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type LoginTransferMaxOrderByAggregateInput = {
+    digest?: SortOrder
+    userId?: SortOrder
+    target?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type LoginTransferMinOrderByAggregateInput = {
+    digest?: SortOrder
+    userId?: SortOrder
+    target?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type EnumStorefrontWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontWithAggregatesFilter<$PrismaModel> | $Enums.Storefront
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStorefrontFilter<$PrismaModel>
+    _max?: NestedEnumStorefrontFilter<$PrismaModel>
   }
 
   export type SessionCountOrderByAggregateInput = {
@@ -67089,6 +68507,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCountOrderByAggregateInput = {
+    storefront?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     phoneNumber?: SortOrder
@@ -67104,6 +68523,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationMaxOrderByAggregateInput = {
+    storefront?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     phoneNumber?: SortOrder
@@ -67115,6 +68535,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationMinOrderByAggregateInput = {
+    storefront?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     phoneNumber?: SortOrder
@@ -68247,6 +69668,13 @@ export namespace Prisma {
     cost?: SortOrder
   }
 
+  export type EnumStorefrontNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumStorefrontNullableFilter<$PrismaModel> | $Enums.Storefront | null
+  }
+
   export type EnumOrderStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -68301,6 +69729,7 @@ export namespace Prisma {
   }
 
   export type OrderCountOrderByAggregateInput = {
+    storefront?: SortOrder
     id?: SortOrder
     orderNumber?: SortOrder
     userId?: SortOrder
@@ -68352,6 +69781,7 @@ export namespace Prisma {
   }
 
   export type OrderMaxOrderByAggregateInput = {
+    storefront?: SortOrder
     id?: SortOrder
     orderNumber?: SortOrder
     userId?: SortOrder
@@ -68390,6 +69820,7 @@ export namespace Prisma {
   }
 
   export type OrderMinOrderByAggregateInput = {
+    storefront?: SortOrder
     id?: SortOrder
     orderNumber?: SortOrder
     userId?: SortOrder
@@ -68438,6 +69869,16 @@ export namespace Prisma {
     accountBalanceSnapshotRial?: SortOrder
     paymentTrackId?: SortOrder
     hesabfaId?: SortOrder
+  }
+
+  export type EnumStorefrontNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumStorefrontNullableWithAggregatesFilter<$PrismaModel> | $Enums.Storefront | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumStorefrontNullableFilter<$PrismaModel>
+    _max?: NestedEnumStorefrontNullableFilter<$PrismaModel>
   }
 
   export type EnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -69077,6 +70518,13 @@ export namespace Prisma {
     connect?: ProductVisitWhereUniqueInput | ProductVisitWhereUniqueInput[]
   }
 
+  export type LoginTransferCreateNestedManyWithoutUserInput = {
+    create?: XOR<LoginTransferCreateWithoutUserInput, LoginTransferUncheckedCreateWithoutUserInput> | LoginTransferCreateWithoutUserInput[] | LoginTransferUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoginTransferCreateOrConnectWithoutUserInput | LoginTransferCreateOrConnectWithoutUserInput[]
+    createMany?: LoginTransferCreateManyUserInputEnvelope
+    connect?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+  }
+
   export type AddressUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput> | AddressCreateWithoutUserInput[] | AddressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput | AddressCreateOrConnectWithoutUserInput[]
@@ -69172,6 +70620,13 @@ export namespace Prisma {
     connectOrCreate?: ProductVisitCreateOrConnectWithoutUserInput | ProductVisitCreateOrConnectWithoutUserInput[]
     createMany?: ProductVisitCreateManyUserInputEnvelope
     connect?: ProductVisitWhereUniqueInput | ProductVisitWhereUniqueInput[]
+  }
+
+  export type LoginTransferUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<LoginTransferCreateWithoutUserInput, LoginTransferUncheckedCreateWithoutUserInput> | LoginTransferCreateWithoutUserInput[] | LoginTransferUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoginTransferCreateOrConnectWithoutUserInput | LoginTransferCreateOrConnectWithoutUserInput[]
+    createMany?: LoginTransferCreateManyUserInputEnvelope
+    connect?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -69394,6 +70849,20 @@ export namespace Prisma {
     deleteMany?: ProductVisitScalarWhereInput | ProductVisitScalarWhereInput[]
   }
 
+  export type LoginTransferUpdateManyWithoutUserNestedInput = {
+    create?: XOR<LoginTransferCreateWithoutUserInput, LoginTransferUncheckedCreateWithoutUserInput> | LoginTransferCreateWithoutUserInput[] | LoginTransferUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoginTransferCreateOrConnectWithoutUserInput | LoginTransferCreateOrConnectWithoutUserInput[]
+    upsert?: LoginTransferUpsertWithWhereUniqueWithoutUserInput | LoginTransferUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: LoginTransferCreateManyUserInputEnvelope
+    set?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    disconnect?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    delete?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    connect?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    update?: LoginTransferUpdateWithWhereUniqueWithoutUserInput | LoginTransferUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: LoginTransferUpdateManyWithWhereWithoutUserInput | LoginTransferUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: LoginTransferScalarWhereInput | LoginTransferScalarWhereInput[]
+  }
+
   export type AddressUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput> | AddressCreateWithoutUserInput[] | AddressUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput | AddressCreateOrConnectWithoutUserInput[]
@@ -69584,6 +71053,38 @@ export namespace Prisma {
     update?: ProductVisitUpdateWithWhereUniqueWithoutUserInput | ProductVisitUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ProductVisitUpdateManyWithWhereWithoutUserInput | ProductVisitUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ProductVisitScalarWhereInput | ProductVisitScalarWhereInput[]
+  }
+
+  export type LoginTransferUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<LoginTransferCreateWithoutUserInput, LoginTransferUncheckedCreateWithoutUserInput> | LoginTransferCreateWithoutUserInput[] | LoginTransferUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoginTransferCreateOrConnectWithoutUserInput | LoginTransferCreateOrConnectWithoutUserInput[]
+    upsert?: LoginTransferUpsertWithWhereUniqueWithoutUserInput | LoginTransferUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: LoginTransferCreateManyUserInputEnvelope
+    set?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    disconnect?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    delete?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    connect?: LoginTransferWhereUniqueInput | LoginTransferWhereUniqueInput[]
+    update?: LoginTransferUpdateWithWhereUniqueWithoutUserInput | LoginTransferUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: LoginTransferUpdateManyWithWhereWithoutUserInput | LoginTransferUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: LoginTransferScalarWhereInput | LoginTransferScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutLoginTransfersInput = {
+    create?: XOR<UserCreateWithoutLoginTransfersInput, UserUncheckedCreateWithoutLoginTransfersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLoginTransfersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumStorefrontFieldUpdateOperationsInput = {
+    set?: $Enums.Storefront
+  }
+
+  export type UserUpdateOneRequiredWithoutLoginTransfersNestedInput = {
+    create?: XOR<UserCreateWithoutLoginTransfersInput, UserUncheckedCreateWithoutLoginTransfersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLoginTransfersInput
+    upsert?: UserUpsertWithoutLoginTransfersInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLoginTransfersInput, UserUpdateWithoutLoginTransfersInput>, UserUncheckedUpdateWithoutLoginTransfersInput>
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -70731,6 +72232,10 @@ export namespace Prisma {
     connect?: OrderSurveyWhereUniqueInput
   }
 
+  export type NullableEnumStorefrontFieldUpdateOperationsInput = {
+    set?: $Enums.Storefront | null
+  }
+
   export type EnumOrderStatusFieldUpdateOperationsInput = {
     set?: $Enums.OrderStatus
   }
@@ -71315,6 +72820,23 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumStorefrontFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontFilter<$PrismaModel> | $Enums.Storefront
+  }
+
+  export type NestedEnumStorefrontWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel>
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel>
+    not?: NestedEnumStorefrontWithAggregatesFilter<$PrismaModel> | $Enums.Storefront
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStorefrontFilter<$PrismaModel>
+    _max?: NestedEnumStorefrontFilter<$PrismaModel>
+  }
+
   export type NestedBigIntNullableFilter<$PrismaModel = never> = {
     equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
     in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
@@ -71443,6 +72965,13 @@ export namespace Prisma {
     _max?: NestedEnumSmsCampaignStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumStorefrontNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumStorefrontNullableFilter<$PrismaModel> | $Enums.Storefront | null
+  }
+
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -71469,6 +72998,16 @@ export namespace Prisma {
     in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
+  }
+
+  export type NestedEnumStorefrontNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Storefront | EnumStorefrontFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Storefront[] | ListEnumStorefrontFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumStorefrontNullableWithAggregatesFilter<$PrismaModel> | $Enums.Storefront | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumStorefrontNullableFilter<$PrismaModel>
+    _max?: NestedEnumStorefrontNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -71812,6 +73351,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateWithoutUserInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -71851,6 +73391,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateWithoutUserInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     addressId?: string | null
@@ -72202,6 +73743,28 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LoginTransferCreateWithoutUserInput = {
+    digest: string
+    target: $Enums.Storefront
+    expiresAt: Date | string
+  }
+
+  export type LoginTransferUncheckedCreateWithoutUserInput = {
+    digest: string
+    target: $Enums.Storefront
+    expiresAt: Date | string
+  }
+
+  export type LoginTransferCreateOrConnectWithoutUserInput = {
+    where: LoginTransferWhereUniqueInput
+    create: XOR<LoginTransferCreateWithoutUserInput, LoginTransferUncheckedCreateWithoutUserInput>
+  }
+
+  export type LoginTransferCreateManyUserInputEnvelope = {
+    data: LoginTransferCreateManyUserInput | LoginTransferCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AddressUpsertWithWhereUniqueWithoutUserInput = {
     where: AddressWhereUniqueInput
     update: XOR<AddressUpdateWithoutUserInput, AddressUncheckedUpdateWithoutUserInput>
@@ -72265,6 +73828,7 @@ export namespace Prisma {
     AND?: OrderScalarWhereInput | OrderScalarWhereInput[]
     OR?: OrderScalarWhereInput[]
     NOT?: OrderScalarWhereInput | OrderScalarWhereInput[]
+    storefront?: EnumStorefrontNullableFilter<"Order"> | $Enums.Storefront | null
     id?: StringFilter<"Order"> | string
     orderNumber?: IntFilter<"Order"> | number
     userId?: StringFilter<"Order"> | string
@@ -72619,6 +74183,196 @@ export namespace Prisma {
     viewedAt?: DateTimeFilter<"ProductVisit"> | Date | string
   }
 
+  export type LoginTransferUpsertWithWhereUniqueWithoutUserInput = {
+    where: LoginTransferWhereUniqueInput
+    update: XOR<LoginTransferUpdateWithoutUserInput, LoginTransferUncheckedUpdateWithoutUserInput>
+    create: XOR<LoginTransferCreateWithoutUserInput, LoginTransferUncheckedCreateWithoutUserInput>
+  }
+
+  export type LoginTransferUpdateWithWhereUniqueWithoutUserInput = {
+    where: LoginTransferWhereUniqueInput
+    data: XOR<LoginTransferUpdateWithoutUserInput, LoginTransferUncheckedUpdateWithoutUserInput>
+  }
+
+  export type LoginTransferUpdateManyWithWhereWithoutUserInput = {
+    where: LoginTransferScalarWhereInput
+    data: XOR<LoginTransferUpdateManyMutationInput, LoginTransferUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type LoginTransferScalarWhereInput = {
+    AND?: LoginTransferScalarWhereInput | LoginTransferScalarWhereInput[]
+    OR?: LoginTransferScalarWhereInput[]
+    NOT?: LoginTransferScalarWhereInput | LoginTransferScalarWhereInput[]
+    digest?: StringFilter<"LoginTransfer"> | string
+    userId?: StringFilter<"LoginTransfer"> | string
+    target?: EnumStorefrontFilter<"LoginTransfer"> | $Enums.Storefront
+    expiresAt?: DateTimeFilter<"LoginTransfer"> | Date | string
+  }
+
+  export type UserCreateWithoutLoginTransfersInput = {
+    id?: string
+    phoneNumber: string
+    firstName: string
+    lastName: string
+    role?: $Enums.UserRole
+    isVerified?: boolean
+    isActive?: boolean
+    shopName?: string | null
+    accountBalance?: bigint | number
+    activityField?: string | null
+    username?: string | null
+    passwordHash?: string | null
+    isSuperAdmin?: boolean
+    failedAdminLoginAttempts?: number
+    adminLockedUntil?: Date | string | null
+    hesabfaCode?: string | null
+    hesabfaId?: number | null
+    hesabfaSyncedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    reviews?: ReviewCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    wishlist?: WishlistItemCreateNestedManyWithoutUserInput
+    compareItems?: CompareItemCreateNestedManyWithoutUserInput
+    supportMessages?: SupportMessageCreateNestedManyWithoutUserInput
+    orderSurveys?: OrderSurveyCreateNestedManyWithoutUserInput
+    priceListRequests?: PriceListRequestCreateNestedManyWithoutUserInput
+    productSuggestions?: ProductSuggestionCreateNestedManyWithoutUserInput
+    smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
+    adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
+    productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutLoginTransfersInput = {
+    id?: string
+    phoneNumber: string
+    firstName: string
+    lastName: string
+    role?: $Enums.UserRole
+    isVerified?: boolean
+    isActive?: boolean
+    shopName?: string | null
+    accountBalance?: bigint | number
+    activityField?: string | null
+    username?: string | null
+    passwordHash?: string | null
+    isSuperAdmin?: boolean
+    failedAdminLoginAttempts?: number
+    adminLockedUntil?: Date | string | null
+    hesabfaCode?: string | null
+    hesabfaId?: number | null
+    hesabfaSyncedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    wishlist?: WishlistItemUncheckedCreateNestedManyWithoutUserInput
+    compareItems?: CompareItemUncheckedCreateNestedManyWithoutUserInput
+    supportMessages?: SupportMessageUncheckedCreateNestedManyWithoutUserInput
+    orderSurveys?: OrderSurveyUncheckedCreateNestedManyWithoutUserInput
+    priceListRequests?: PriceListRequestUncheckedCreateNestedManyWithoutUserInput
+    productSuggestions?: ProductSuggestionUncheckedCreateNestedManyWithoutUserInput
+    smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
+    adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
+    productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutLoginTransfersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLoginTransfersInput, UserUncheckedCreateWithoutLoginTransfersInput>
+  }
+
+  export type UserUpsertWithoutLoginTransfersInput = {
+    update: XOR<UserUpdateWithoutLoginTransfersInput, UserUncheckedUpdateWithoutLoginTransfersInput>
+    create: XOR<UserCreateWithoutLoginTransfersInput, UserUncheckedCreateWithoutLoginTransfersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLoginTransfersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLoginTransfersInput, UserUncheckedUpdateWithoutLoginTransfersInput>
+  }
+
+  export type UserUpdateWithoutLoginTransfersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    shopName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountBalance?: BigIntFieldUpdateOperationsInput | bigint | number
+    activityField?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    isSuperAdmin?: BoolFieldUpdateOperationsInput | boolean
+    failedAdminLoginAttempts?: IntFieldUpdateOperationsInput | number
+    adminLockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hesabfaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    hesabfaId?: NullableIntFieldUpdateOperationsInput | number | null
+    hesabfaSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistItemUpdateManyWithoutUserNestedInput
+    compareItems?: CompareItemUpdateManyWithoutUserNestedInput
+    supportMessages?: SupportMessageUpdateManyWithoutUserNestedInput
+    orderSurveys?: OrderSurveyUpdateManyWithoutUserNestedInput
+    priceListRequests?: PriceListRequestUpdateManyWithoutUserNestedInput
+    productSuggestions?: ProductSuggestionUpdateManyWithoutUserNestedInput
+    smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
+    adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
+    productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLoginTransfersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    shopName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountBalance?: BigIntFieldUpdateOperationsInput | bigint | number
+    activityField?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    isSuperAdmin?: BoolFieldUpdateOperationsInput | boolean
+    failedAdminLoginAttempts?: IntFieldUpdateOperationsInput | number
+    adminLockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hesabfaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    hesabfaId?: NullableIntFieldUpdateOperationsInput | number | null
+    hesabfaSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    wishlist?: WishlistItemUncheckedUpdateManyWithoutUserNestedInput
+    compareItems?: CompareItemUncheckedUpdateManyWithoutUserNestedInput
+    supportMessages?: SupportMessageUncheckedUpdateManyWithoutUserNestedInput
+    orderSurveys?: OrderSurveyUncheckedUpdateManyWithoutUserNestedInput
+    priceListRequests?: PriceListRequestUncheckedUpdateManyWithoutUserNestedInput
+    productSuggestions?: ProductSuggestionUncheckedUpdateManyWithoutUserNestedInput
+    smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+    adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
+    productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     phoneNumber: string
@@ -72653,6 +74407,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -72689,6 +74444,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -72741,6 +74497,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -72777,6 +74534,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAddressesInput = {
@@ -72813,6 +74571,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAddressesInput = {
@@ -72849,6 +74608,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAddressesInput = {
@@ -72875,6 +74635,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateWithoutAddressInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -72914,6 +74675,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateWithoutAddressInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -73007,6 +74769,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -73043,6 +74806,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CityUpsertWithoutAddressesInput = {
@@ -73767,6 +75531,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCreateWithoutProductInput = {
+    storefront?: $Enums.Storefront
     id?: string
     phoneNumber: string
     requestedAt?: Date | string
@@ -73777,6 +75542,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUncheckedCreateWithoutProductInput = {
+    storefront?: $Enums.Storefront
     id?: string
     phoneNumber: string
     requestedAt?: Date | string
@@ -74059,6 +75825,7 @@ export namespace Prisma {
     AND?: StockNotificationScalarWhereInput | StockNotificationScalarWhereInput[]
     OR?: StockNotificationScalarWhereInput[]
     NOT?: StockNotificationScalarWhereInput | StockNotificationScalarWhereInput[]
+    storefront?: EnumStorefrontFilter<"StockNotification"> | $Enums.Storefront
     id?: StringFilter<"StockNotification"> | string
     productId?: StringFilter<"StockNotification"> | string
     phoneNumber?: StringFilter<"StockNotification"> | string
@@ -74315,6 +76082,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionCreateNestedManyWithoutUserInput
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProductVisitsInput = {
@@ -74351,6 +76119,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUncheckedCreateNestedManyWithoutUserInput
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProductVisitsInput = {
@@ -74498,6 +76267,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUpdateManyWithoutUserNestedInput
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProductVisitsInput = {
@@ -74534,6 +76304,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUncheckedUpdateManyWithoutUserNestedInput
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductUpsertWithoutVisitsInput = {
@@ -75220,6 +76991,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -75256,6 +77028,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -75409,6 +77182,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -75445,6 +77219,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutCartInput = {
@@ -75481,6 +77256,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCartInput = {
@@ -75517,6 +77293,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCartInput = {
@@ -75593,6 +77370,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCartInput = {
@@ -75629,6 +77407,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CartItemUpsertWithWhereUniqueWithoutCartInput = {
@@ -75921,6 +77700,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWishlistInput = {
@@ -75957,6 +77737,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWishlistInput = {
@@ -76104,6 +77885,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWishlistInput = {
@@ -76140,6 +77922,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductUpsertWithoutWishlistedByInput = {
@@ -76277,6 +78060,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCompareItemsInput = {
@@ -76313,6 +78097,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCompareItemsInput = {
@@ -76460,6 +78245,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompareItemsInput = {
@@ -76496,6 +78282,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductUpsertWithoutComparedByInput = {
@@ -76794,6 +78581,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionCreateNestedManyWithoutUserInput
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAdminActivityLogsInput = {
@@ -76830,6 +78618,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUncheckedCreateNestedManyWithoutUserInput
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAdminActivityLogsInput = {
@@ -76882,6 +78671,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUpdateManyWithoutUserNestedInput
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAdminActivityLogsInput = {
@@ -76918,6 +78708,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUncheckedUpdateManyWithoutUserNestedInput
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutSmsCampaignsInput = {
@@ -76954,6 +78745,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionCreateNestedManyWithoutUserInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSmsCampaignsInput = {
@@ -76990,6 +78782,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUncheckedCreateNestedManyWithoutUserInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSmsCampaignsInput = {
@@ -77042,6 +78835,7 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUpdateManyWithoutUserNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSmsCampaignsInput = {
@@ -77078,9 +78872,11 @@ export namespace Prisma {
     productSuggestions?: ProductSuggestionUncheckedUpdateManyWithoutUserNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutShippingOptionInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -77120,6 +78916,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateWithoutShippingOptionInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -77218,6 +79015,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -77254,6 +79052,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -77466,6 +79265,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -77502,6 +79302,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AddressUpsertWithoutOrdersInput = {
@@ -77673,6 +79474,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateWithoutItemsInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -77712,6 +79514,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateWithoutItemsInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -77862,6 +79665,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateWithoutItemsInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -77900,6 +79704,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateWithoutItemsInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -78073,6 +79878,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSupportMessagesInput = {
@@ -78109,6 +79915,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSupportMessagesInput = {
@@ -78161,6 +79968,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSupportMessagesInput = {
@@ -78197,9 +80005,11 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutSurveyInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -78239,6 +80049,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateWithoutSurveyInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -78316,6 +80127,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrderSurveysInput = {
@@ -78352,6 +80164,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrderSurveysInput = {
@@ -78371,6 +80184,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateWithoutSurveyInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -78409,6 +80223,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateWithoutSurveyInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -78492,6 +80307,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrderSurveysInput = {
@@ -78528,6 +80344,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutPriceListRequestsInput = {
@@ -78564,6 +80381,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPriceListRequestsInput = {
@@ -78600,6 +80418,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPriceListRequestsInput = {
@@ -78652,6 +80471,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPriceListRequestsInput = {
@@ -78688,6 +80508,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutProductSuggestionsInput = {
@@ -78724,6 +80545,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProductSuggestionsInput = {
@@ -78760,6 +80582,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedCreateNestedManyWithoutCreatedByInput
     adminActivityLogs?: AdminActivityLogUncheckedCreateNestedManyWithoutActorInput
     productVisits?: ProductVisitUncheckedCreateNestedManyWithoutUserInput
+    loginTransfers?: LoginTransferUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProductSuggestionsInput = {
@@ -78812,6 +80635,7 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProductSuggestionsInput = {
@@ -78848,9 +80672,11 @@ export namespace Prisma {
     smsCampaigns?: SmsCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
     adminActivityLogs?: AdminActivityLogUncheckedUpdateManyWithoutActorNestedInput
     productVisits?: ProductVisitUncheckedUpdateManyWithoutUserNestedInput
+    loginTransfers?: LoginTransferUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderCreateWithoutCouponInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     status?: $Enums.OrderStatus
@@ -78890,6 +80716,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedCreateWithoutCouponInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -79039,6 +80866,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateManyUserInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     addressId?: string | null
@@ -79167,6 +80995,12 @@ export namespace Prisma {
     viewedAt?: Date | string
   }
 
+  export type LoginTransferCreateManyUserInput = {
+    digest: string
+    target: $Enums.Storefront
+    expiresAt: Date | string
+  }
+
   export type AddressUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     street?: StringFieldUpdateOperationsInput | string
@@ -79221,6 +81055,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateWithoutUserInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -79259,6 +81094,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateWithoutUserInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     addressId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -79298,6 +81134,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateManyWithoutUserInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     addressId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -79610,7 +81447,26 @@ export namespace Prisma {
     viewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LoginTransferUpdateWithoutUserInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginTransferUncheckedUpdateWithoutUserInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginTransferUncheckedUpdateManyWithoutUserInput = {
+    digest?: StringFieldUpdateOperationsInput | string
+    target?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderCreateManyAddressInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -79648,6 +81504,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateWithoutAddressInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -79686,6 +81543,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateWithoutAddressInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -79725,6 +81583,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateManyWithoutAddressInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -80207,6 +82066,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationCreateManyProductInput = {
+    storefront?: $Enums.Storefront
     id?: string
     phoneNumber: string
     requestedAt?: Date | string
@@ -80391,6 +82251,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUpdateWithoutProductInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80401,6 +82262,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUncheckedUpdateWithoutProductInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80411,6 +82273,7 @@ export namespace Prisma {
   }
 
   export type StockNotificationUncheckedUpdateManyWithoutProductInput = {
+    storefront?: EnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront
     id?: StringFieldUpdateOperationsInput | string
     phoneNumber?: StringFieldUpdateOperationsInput | string
     requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80554,6 +82417,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateManyShippingOptionInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -80591,6 +82455,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateWithoutShippingOptionInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -80629,6 +82494,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateWithoutShippingOptionInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -80668,6 +82534,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateManyWithoutShippingOptionInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -80749,6 +82616,7 @@ export namespace Prisma {
   }
 
   export type OrderCreateManyCouponInput = {
+    storefront?: $Enums.Storefront | null
     id?: string
     orderNumber?: number
     userId: string
@@ -80786,6 +82654,7 @@ export namespace Prisma {
   }
 
   export type OrderUpdateWithoutCouponInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     source?: EnumOrderSourceFieldUpdateOperationsInput | $Enums.OrderSource
@@ -80824,6 +82693,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateWithoutCouponInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string
@@ -80863,6 +82733,7 @@ export namespace Prisma {
   }
 
   export type OrderUncheckedUpdateManyWithoutCouponInput = {
+    storefront?: NullableEnumStorefrontFieldUpdateOperationsInput | $Enums.Storefront | null
     id?: StringFieldUpdateOperationsInput | string
     orderNumber?: IntFieldUpdateOperationsInput | number
     userId?: StringFieldUpdateOperationsInput | string

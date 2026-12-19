@@ -186,6 +186,13 @@ exports.Prisma.OtpSessionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.LoginTransferScalarFieldEnum = {
+  digest: 'digest',
+  userId: 'userId',
+  target: 'target',
+  expiresAt: 'expiresAt'
+};
+
 exports.Prisma.SessionScalarFieldEnum = {
   id: 'id',
   token: 'token',
@@ -292,6 +299,7 @@ exports.Prisma.ProductScalarFieldEnum = {
 };
 
 exports.Prisma.StockNotificationScalarFieldEnum = {
+  storefront: 'storefront',
   id: 'id',
   productId: 'productId',
   phoneNumber: 'phoneNumber',
@@ -573,6 +581,7 @@ exports.Prisma.ShippingOptionScalarFieldEnum = {
 };
 
 exports.Prisma.OrderScalarFieldEnum = {
+  storefront: 'storefront',
   id: 'id',
   orderNumber: 'orderNumber',
   userId: 'userId',
@@ -723,6 +732,11 @@ exports.UserRole = exports.$Enums.UserRole = {
   SUPPORT: 'SUPPORT'
 };
 
+exports.Storefront = exports.$Enums.Storefront = {
+  RETAIL: 'RETAIL',
+  WHOLESALE: 'WHOLESALE'
+};
+
 exports.AdminActivityStatus = exports.$Enums.AdminActivityStatus = {
   SUCCESS: 'SUCCESS',
   FAILURE: 'FAILURE',
@@ -804,6 +818,7 @@ exports.Prisma.ModelName = {
   FooterLink: 'FooterLink',
   User: 'User',
   OtpSession: 'OtpSession',
+  LoginTransfer: 'LoginTransfer',
   Session: 'Session',
   Address: 'Address',
   CarBrand: 'CarBrand',

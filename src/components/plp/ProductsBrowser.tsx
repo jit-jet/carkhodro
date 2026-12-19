@@ -1,5 +1,6 @@
 'use client';
 
+import { useStoreBrand } from '@/src/components/StoreBrand';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import FilterSidebar from '@/src/components/plp/FilterSidebar';
@@ -48,14 +49,14 @@ function buildPdfTitle(meta: {
   if (meta.categoryLabels.length) parts.push(`دسته ${meta.categoryLabels.join('، ')}`);
   if (meta.offerOnly) parts.push('پیشنهاد ویژه');
 
-  if (parts.length === 0) return 'لیست قیمت قطعات کارخودرو';
+  if (parts.length === 0) return 'لیست قیمت قطعات';
   return `لیست قیمت ${parts.join(' — ')}`;
 }
 
-async function openPDFWindow(products: Product[], documentTitle: string) {
+async function openPDFWindow(products: Product[], documentTitle: string, brand: { name: string; logo: string }) {
   const now = new Date();
   const issuedAt = formatJalaliDateTime(now);
-  const safeTitle = documentTitle.trim() || 'لیست قیمت قطعات کارخودرو';
+  const safeTitle = documentTitle.trim() || 'لیست قیمت قطعات';
 
   const rows = products
     .map(
@@ -66,7 +67,7 @@ async function openPDFWindow(products: Product[], documentTitle: string) {
         <td class="name">${escapeHtml(p.name)}</td>
         <td class="muted">${escapeHtml(p.brand)}</td>
         <td class="muted">${escapeHtml(formatCarTypeForPdf(p.carType))}</td>
-        <td class="center price">${formatRial(p.price)}</td>
+        <td class="center price">${p.callForPrice ? '—' : formatRial(p.price)}</td>
       </tr>`,
     )
     .join('');
@@ -108,9 +109,9 @@ async function openPDFWindow(products: Product[], documentTitle: string) {
   <div class="sheet">
     <div class="header">
       <div class="brand">
-        <img src="${origin}/logo.png" alt="کارخودرو" />
+        <img src="${escapeHtml(new URL(brand.logo, origin).href)}" alt="${escapeHtml(brand.name)}" />
         <div>
-          <h1>لیست قیمت قطعات کارخودرو،فروشگاه شاه گل</h1>
+          <h1>لیست قیمت قطعات ${escapeHtml(brand.name)}</h1>
           <p class="sub">تاریخ صدور: ${issuedAt}</p>
         </div>
       </div>
@@ -171,6 +172,7 @@ export default function ProductsBrowser({
   allCarTypes,
   allCategories,
 }: Props) {
+  const brand = useStoreBrand();
   const router      = useRouter();
   const pathname    = usePathname();
   const searchParams = useSearchParams();
@@ -363,7 +365,7 @@ export default function ProductsBrowser({
               setExporting(true);
               try {
                 const exportProducts = await getProductsForExport(browseInput);
-                await openPDFWindow(exportProducts, title);
+                await openPDFWindow(exportProducts, title, brand);
               } finally {
                 setExporting(false);
               }

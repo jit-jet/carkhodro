@@ -12,23 +12,23 @@ export function isWholesaleApprovalTransition(
 
 export function wholesaleActivationMessage(): string {
   return [
-    'کاربر گرامی کارخودرو',
+    'کاربر گرامی همکارخودرو',
     'شما به عنوان همکار تأیید شدید. حساب کاربری شما به «همکار» تغییر یافت.',
-    'از این پس می‌توانید از قیمت‌ها و امکانات همکاری استفاده کنید.',
+    'از این پس می‌توانید فاکتور همکاری ثبت کنید.',
     'carkhodro.com',
   ].join('\n');
 }
 
 export function wholesaleInvoiceApprovedMessage(invoiceNumber: string): string {
   return [
-    'کارخودرو',
+    'همکارخودرو',
     `همکار گرامی، فاکتور ${invoiceNumber} شما تأیید شد.`,
   ].join('\n');
 }
 
 export function wholesaleInvoiceSubmittedMessage(invoiceNumber: string): string {
   return [
-    'کارخودرو',
+    'همکارخودرو',
     '',
     `همکار گرامی،سفارش شما با شماره فاکتور ${invoiceNumber} با موفقیت ثبت شد.`,
   ].join('\n');

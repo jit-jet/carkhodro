@@ -1,3 +1,4 @@
+import { getPublicSiteSettings } from '@/actions/site-settings';
 import type { Metadata } from "next";
 import { getPostCategoriesAdmin } from "@/actions/post-categories";
 import { PageHeader } from "@/src/components/admin/AdminUI";
@@ -22,7 +23,7 @@ export default async function NewPostPage() {
           excerpt: "",
           body: "",
           coverImage: "",
-          author: "کارخودرو",
+          author: (await getPublicSiteSettings()).siteName,
           tags: [],
           readTime: 5,
           publishedAt: today,

@@ -1,12 +1,15 @@
+'use client';
+
 /**
  * AuthCard
  * Shared layout wrapper for all authentication pages (login, signup).
  * Renders a centred white card on a dark background with the site logo.
  */
 
+import { useStoreBrand } from '@/src/components/StoreBrand';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SITE_SETTING_DEFAULTS } from '@/src/lib/site-branding';
+
 
 interface Props {
   title: string;
@@ -20,9 +23,10 @@ export default function AuthCard({
   title,
   subtitle,
   children,
-  logoUrl = SITE_SETTING_DEFAULTS.logoUrl,
-  siteName = SITE_SETTING_DEFAULTS.siteName,
+  logoUrl,
+  siteName,
 }: Props) {
+  const brand = useStoreBrand();
   return (
     <div className="min-h-[calc(100vh-110px)] flex items-center justify-center bg-dark-bg px-4 py-12">
       <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden">
@@ -35,8 +39,8 @@ export default function AuthCard({
             <Link href="/" aria-label="بازگشت به صفحه اصلی">
               <div className="relative w-36 h-12">
                 <Image
-                  src={logoUrl}
-                  alt={siteName}
+                  src={logoUrl || brand.logo}
+                  alt={siteName || brand.name}
                   fill
                   className="object-contain"
                   priority

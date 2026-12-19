@@ -6,6 +6,7 @@
  * `/admin/(dashboard)/*` page.
  */
 
+import { StoreName } from '@/src/components/StoreBrand';
 import { useState } from "react";
 import AdminSidebar from "@/src/components/admin/AdminSidebar";
 
@@ -66,7 +67,7 @@ export default function AdminShell({
           </button>
           <div className="text-center">
             <p className="text-[10px] text-white/40 leading-none mb-0.5">پنل مدیریت</p>
-            <p className="font-extrabold text-accent text-sm leading-none">کارخودرو</p>
+            <p className="font-extrabold text-accent text-sm leading-none"><StoreName /></p>
           </div>
           <span className="w-9" />
         </header>

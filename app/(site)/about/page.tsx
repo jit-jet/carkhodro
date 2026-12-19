@@ -1,3 +1,4 @@
+import { StoreName } from '@/src/components/StoreBrand';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
@@ -21,9 +22,9 @@ export default function AboutPage() {
 
       <div className="max-w-4xl mx-auto px-4 py-12 space-y-8">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
-          <h1 className="text-3xl font-black text-charcoal mb-4">درباره کارخودرو</h1>
+          <h1 className="text-3xl font-black text-charcoal mb-4">درباره <StoreName /></h1>
           <p className="text-gray-600 leading-8 mb-6">
-            کارخودرو بزرگترین فروشگاه آنلاین قطعات یدکی خودروهای ایرانی و خارجی است. با بیش از ۵۰,۰۰۰
+            <StoreName /> بزرگترین فروشگاه آنلاین قطعات یدکی خودروهای ایرانی و خارجی است. با بیش از ۵۰,۰۰۰
             قطعه اصل و ضمانت اصالت کالا، ما مطمئن‌ترین مقصد خرید قطعات خودرو در ایران هستیم.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

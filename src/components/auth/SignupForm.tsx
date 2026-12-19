@@ -1,5 +1,7 @@
 'use client';
 
+import { StoreName } from '@/src/components/StoreBrand';
+import { transferLogin } from './transfer';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -11,7 +13,6 @@ import type { ProvinceVM } from '@/src/lib/serializers';
 // ── Field-level form state ─────────────────────────────────────────────────────
 
 interface FormState {
-  registerAsPartner: boolean;
   firstName: string;
   lastName: string;
   provinceId: number | '';
@@ -22,7 +23,6 @@ interface FormState {
 }
 
 const INITIAL: FormState = {
-  registerAsPartner: false,
   firstName: '',
   lastName: '',
   provinceId: '',
@@ -56,10 +56,11 @@ interface Props {
   /** Seeded province/city reference data for the cascading address selects. */
   provinces: ProvinceVM[];
   mobileApp?: boolean;
+  wholesale: boolean;
 }
 
 export default function SignupForm({
-  phoneNumber, redirectTo = '/dashboard', provinces, mobileApp = false,
+  phoneNumber, redirectTo = '/dashboard', provinces, mobileApp = false, wholesale,
 }: Props) {
   const router = useRouter();
   const [form, setForm] = useState<FormState>(INITIAL);
@@ -100,7 +101,6 @@ export default function SignupForm({
     setServerError('');
     try {
       const res = await registerUser({
-        registerAsPartner: form.registerAsPartner,
         phoneNumber,
         firstName:  form.firstName.trim(),
         lastName:   form.lastName.trim(),
@@ -114,13 +114,14 @@ export default function SignupForm({
         setServerError(res.error);
         return;
       }
+      if (res.data.transfer) return transferLogin(res.data.transfer);
       if (res.data.pendingApproval) {
         setPendingApproval(true);
         return;
       }
       // Registration complete (session set, guest cart merged) → continue.
       await refreshClientUI();
-      router.push(redirectTo);
+      router.push(wholesale && redirectTo === '/dashboard' ? '/products' : redirectTo);
       router.refresh();
     } catch {
       setServerError('خطا در اتصال. لطفاً دوباره تلاش کنید.');
@@ -260,14 +261,7 @@ export default function SignupForm({
         error={fieldError('postalCode')}
       />
 
-      {!mobileApp && (
-        <label className="flex items-center gap-3 cursor-pointer text-sm text-charcoal">
-          <input type="checkbox" checked={form.registerAsPartner}
-            onChange={(e) => set('registerAsPartner', e.target.checked)}
-            className="w-4 h-4 accent-[#F4C232]" />
-          ثبت نام به عنوان همکار
-        </label>
-      )}
+
       {/* Rules checkbox */}
       <div className="pt-1">
         <label className="flex items-start gap-3 cursor-pointer">
@@ -285,7 +279,7 @@ export default function SignupForm({
             >
               قوانین و مقررات
             </Link>{' '}
-            کارخودرو را خوانده و می‌پذیرم.
+            <StoreName /> را خوانده و می‌پذیرم.
           </span>
         </label>
         {fieldError('acceptedRules') && <FieldError msg={fieldError('acceptedRules')} />}
@@ -305,7 +299,7 @@ export default function SignupForm({
         className="w-full bg-accent hover:bg-accent-dark active:scale-[0.98] text-charcoal font-bold py-3.5 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
       >
         {loading && <Spinner />}
-        {loading ? 'در حال ثبت‌نام...' : mobileApp ? 'ثبت درخواست همکاری' : 'ثبت‌نام و ورود'}
+        {loading ? 'در حال ثبت‌نام...' : mobileApp ? 'ثبت درخواست همکاری' : wholesale ? 'ثبت‌نام و مشاهده قیمت همکاری' : 'ثبت‌نام و ورود'}
       </button>
     </form>
   );

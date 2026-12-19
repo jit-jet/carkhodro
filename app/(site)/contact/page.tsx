@@ -1,10 +1,10 @@
+import { requestStore } from '@/src/lib/request-store';
 import { Suspense, type ReactNode } from 'react';
 import Link from 'next/link';
 import { getPublicSiteSettings, getSocialLinks } from '@/actions/site-settings';
 import { contactPhonesForRole, phoneTelHref, settingLines } from '@/src/lib/site-settings-display';
 import { SocialLinksRow } from '@/src/components/layout/SocialLinksRow';
-import { getCurrentUser } from '@/src/lib/session';
-import { isWholesaleUser, pricingRoleFromUser } from '@/src/lib/user-role';
+import { isWholesaleUser } from '@/src/lib/user-role';
 import type { Metadata } from 'next';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
@@ -42,16 +42,15 @@ type ContactCard = {
 };
 
 async function ContactContent() {
-  const [settings, socialLinks, user] = await Promise.all([
+  const [settings, socialLinks] = await Promise.all([
     getPublicSiteSettings(),
     getSocialLinks(),
-    getCurrentUser(),
   ]);
 
-  const phoneLines = contactPhonesForRole(settings, pricingRoleFromUser(user?.role));
+  const phoneLines = contactPhonesForRole(settings, await requestStore());
   const addressLines = settingLines(settings.address);
   const workingHourLines = settingLines(settings.workingHours);
-  const showSocialLinks = isWholesaleUser(pricingRoleFromUser(user?.role));
+  const showSocialLinks = isWholesaleUser(await requestStore());
 
   const cards: ContactCard[] = [
     phoneLines.length > 0

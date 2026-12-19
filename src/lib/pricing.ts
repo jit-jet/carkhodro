@@ -84,8 +84,8 @@ export function resolveProductPrice(
   fields: ProductPriceFields,
   role: PricingRole,
 ): ResolvedPrice {
-  if (role === 'WHOLESALE_PENDING') return { basePrice: 0, discountPct: 0, finalPrice: 0 };
-  if (isWholesaleUser(role)) {
+  if (role === 'WHOLESALE_GUEST') return { basePrice: 0, discountPct: 0, finalPrice: 0 };
+  if (role === 'WHOLESALE_PENDING' || isWholesaleUser(role)) {
     const basePrice = toNumber(fields.wholesalePrice);
     return {
       basePrice,

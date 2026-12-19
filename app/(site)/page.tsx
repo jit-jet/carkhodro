@@ -10,15 +10,15 @@ import AndroidAppDownload from "@/src/components/home/AndroidAppDownload";
 import AnimatedSection from "@/src/components/ui/AnimatedSection";
 import { getCarBrands, getCarModels, getPartsBrandsHome } from "@/actions/brands";
 import { getHeroBanners, getHeroContent } from "@/actions/hero-banners";
-import { getCurrentUser } from "@/src/lib/session";
+import { getPublicSiteSettings } from '@/actions/site-settings';
+import { brandText } from '@/src/lib/storefront';
+import { requestStore } from '@/src/lib/request-store';
 import { isAndroidAppUserAgent } from "@/src/lib/native-app";
-import { isWholesaleUser } from "@/src/lib/user-role";
 
 async function WholesaleAndroidAppDownload() {
   if (isAndroidAppUserAgent((await headers()).get("user-agent"))) return null;
 
-  const user = await getCurrentUser();
-  if (!isWholesaleUser(user?.role ?? null)) return null;
+  if (await requestStore() !== 'WHOLESALE') return null;
 
   return (
     <AnimatedSection delay={40}>
@@ -28,6 +28,7 @@ async function WholesaleAndroidAppDownload() {
 }
 
 export default async function HomePage() {
+  const { siteName } = await getPublicSiteSettings();
   const [spareBrands, carModels, partsBrands, heroContent, heroImages] = await Promise.all([
     getCarBrands(),
     getCarModels(),
@@ -39,7 +40,16 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero runs its own CSS entrance — no wrapper needed */}
-      <HeroBanner content={heroContent} images={heroImages} />
+      <HeroBanner
+        content={{
+          ...heroContent,
+          title: brandText(heroContent.title, siteName),
+          description: brandText(heroContent.description, siteName),
+          button1Text: brandText(heroContent.button1Text, siteName),
+          button2Text: brandText(heroContent.button2Text, siteName),
+        }}
+        images={heroImages}
+      />
       
       <Suspense fallback={null}>
         <WholesaleAndroidAppDownload />

@@ -130,7 +130,7 @@ async function loadDashboardCart(userId: string, role: UserRole): Promise<Dashbo
 
 export async function getDashboardCart(): Promise<DashboardCartVM> {
   const user = await getCurrentUser();
-  if (!user) return EMPTY_CART;
+  if (!user || !canUseDashboardCart(user.role)) return EMPTY_CART;
   return safeQuery('getDashboardCart', () => loadDashboardCart(user.id, user.role), EMPTY_CART);
 }
 
@@ -305,7 +305,7 @@ export async function searchInvoiceProducts(
   query: string,
 ): Promise<InvoiceSearchResultVM[]> {
   const user = await getCurrentUser();
-  if (!user) return [];
+  if (!user || !canUseDashboardCart(user.role)) return [];
 
   return safeQuery(
     'searchInvoiceProducts',
@@ -331,7 +331,7 @@ export async function searchInvoiceProducts(
 /** Distinct products the partner has bought before — "add from previous purchases". */
 export async function getPreviousPurchaseProducts(): Promise<InvoiceSearchResultVM[]> {
   const user = await getCurrentUser();
-  if (!user) return [];
+  if (!user || !canUseDashboardCart(user.role)) return [];
 
   return safeQuery(
     'getPreviousPurchaseProducts',
@@ -562,6 +562,7 @@ export async function submitInvoice(input: {
       order = await prisma.$transaction(async (tx) => {
         const created = await tx.order.create({
           data: {
+            storefront: 'WHOLESALE',
             id: draft.id,
             orderNumber: draft.orderNumber,
             userId: user.id,

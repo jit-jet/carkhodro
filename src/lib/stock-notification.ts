@@ -3,7 +3,7 @@ import 'server-only';
 import { prisma } from '@/src/lib/prisma';
 import { sendBulkSms } from '@/src/lib/sms-gateway';
 import { buildStockNotificationMessage } from '@/src/lib/stock-notification-message';
-import { siteUrl } from '@/src/lib/seo';
+import { stores, storeOrigin } from './storefront';
 
 const STALE_CLAIM_MS = 15 * 60 * 1000;
 
@@ -41,6 +41,7 @@ export async function dispatchStockNotificationsForProducts(
         id: true,
         productId: true,
         phoneNumber: true,
+        storefront: true,
         product: { select: { name: true } },
       },
     });
@@ -62,18 +63,18 @@ export async function dispatchStockNotificationsForProducts(
       if (claimed.count !== 1) continue;
 
       stats.claimed++;
-      const group = claimedByProduct.get(notification.productId) ?? [];
+      const key = notification.storefront + ':' + notification.productId;
+      const group = claimedByProduct.get(key) ?? [];
       group.push(notification);
-      claimedByProduct.set(notification.productId, group);
+      claimedByProduct.set(key, group);
     }
 
     for (const notifications of claimedByProduct.values()) {
-      const product = notifications[0]!.product;
+      const { product, storefront, productId } = notifications[0]!;
       const body = buildStockNotificationMessage({
         productName: product.name,
-        productUrl: siteUrl(
-          '/products/' + encodeURIComponent(notifications[0]!.productId),
-        ),
+        siteName: stores[storefront].name,
+        productUrl: storeOrigin(storefront) + '/products/' + encodeURIComponent(productId),
       });
 
       let results;

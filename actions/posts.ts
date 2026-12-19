@@ -1,3 +1,5 @@
+import { getPublicSiteSettings } from './site-settings';
+import { brandText } from '@/src/lib/storefront';
 import { cacheLife, cacheTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import {
@@ -36,6 +38,21 @@ export async function getPosts(
   tag: string = '',
   categorySlug: string = '',
 ): Promise<{ posts: PostVM[]; total: number; pages: number }> {
+  const { siteName } = await getPublicSiteSettings();
+  const result = await cachedPosts(page, search, tag, categorySlug);
+  return { ...result, posts: result.posts.map(post => brandedPost(post, siteName)) };
+}
+
+function brandedPost(post: PostVM, name: string) {
+  return {
+    ...post,
+    title: brandText(post.title, name),
+    author: brandText(post.author, name),
+    excerpt: brandText(post.excerpt, name),
+  };
+}
+
+async function cachedPosts(page: number, search: string, tag: string, categorySlug: string) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.posts);
@@ -83,6 +100,19 @@ export async function getPosts(
 
 /** Full post detail for /blog/[slug]. Returns null if not found / unpublished. */
 export async function getPostBySlug(slug: string): Promise<PostDetailVM | null> {
+  const post = await cachedPost(slug);
+  if (!post) return null;
+  const { siteName } = await getPublicSiteSettings();
+  return {
+    ...post,
+    ...brandedPost(post, siteName),
+    body: brandText(post.body, siteName.replace(/[<>&"']/g, '')),
+    metaTitle: post.metaTitle && brandText(post.metaTitle, siteName),
+    metaDescription: post.metaDescription && brandText(post.metaDescription, siteName),
+  };
+}
+
+async function cachedPost(slug: string) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.post(slug));

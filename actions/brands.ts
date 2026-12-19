@@ -18,11 +18,17 @@ import {
 } from '@/src/lib/serializers';
 import { safeQuery } from '@/src/lib/result';
 import { tags } from '@/actions/cache-tags';
+import { requestStore } from '@/src/lib/request-store';
+import type { Store } from '@/src/lib/storefront';
 import { getDefaultImageUrl } from '@/src/lib/default-image';
 
 // ── Car brands / برند خودرو ───────────────────────────────────────────────────
 
 export async function getCarBrands(): Promise<CarBrandVM[]> {
+  return cachedCarBrands(await requestStore());
+}
+
+async function cachedCarBrands(store: Store) {
   'use cache';
   cacheLife('days');
   cacheTag(tags.carBrands, tags.carModels, tags.products, tags.siteSettings);
@@ -39,7 +45,7 @@ export async function getCarBrands(): Promise<CarBrandVM[]> {
         },
       },
       orderBy: { productCount: 'desc' },
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((row) => toCarBrandVM(row, fallbackImage));
   }, []);
 }
@@ -47,6 +53,10 @@ export async function getCarBrands(): Promise<CarBrandVM[]> {
 // ── Car models / مدل خودرو ───────────────────────────────────────────────────
 
 export async function getCarModels(): Promise<CarModelVM[]> {
+  return cachedCarModels(await requestStore());
+}
+
+async function cachedCarModels(store: Store) {
   'use cache';
   cacheLife('days');
   cacheTag(tags.carModels, tags.carBrands, tags.products, tags.siteSettings);
@@ -60,7 +70,7 @@ export async function getCarModels(): Promise<CarModelVM[]> {
       },
       include: { carBrand: true },
       orderBy: { id: 'asc' },
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((row) => toCarModelVM(row, fallbackImage));
   }, []);
 }
@@ -85,6 +95,10 @@ export async function getPartsBrands(): Promise<{ id: number; name: string; slug
 export async function getPartsBrandsHome(): Promise<
   { id: number; name: string; slug: string; image: string; count: number }[]
 > {
+  return cachedPartsBrandsHome(await requestStore());
+}
+
+async function cachedPartsBrandsHome(store: Store) {
   'use cache';
   cacheLife('days');
   cacheTag(tags.partsBrands, tags.products, tags.siteSettings);
@@ -98,7 +112,7 @@ export async function getPartsBrandsHome(): Promise<
       },
       orderBy: { name: 'asc' },
       include: { _count: { select: { products: { where: { isActive: true } } } } },
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((b) => ({
       id: b.id,
       name: b.name,
@@ -113,6 +127,10 @@ export async function getPartsBrandsHome(): Promise<
 export async function getPartsBrandsCatalog(): Promise<
   { id: number; name: string; slug: string; image: string }[]
 > {
+  return cachedPartsBrandsCatalog(await requestStore());
+}
+
+async function cachedPartsBrandsCatalog(store: Store) {
   'use cache';
   cacheLife('days');
   cacheTag(tags.partsBrands, tags.siteSettings);
@@ -124,7 +142,7 @@ export async function getPartsBrandsCatalog(): Promise<
         orderBy: { name: 'asc' },
         select: { id: true, name: true, slug: true, logoImage: true },
       }),
-      getDefaultImageUrl(),
+      getDefaultImageUrl(store),
     ]);
 
     return rows.map((brand) => ({

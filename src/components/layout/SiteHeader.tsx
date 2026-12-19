@@ -1,3 +1,4 @@
+import { requestStore } from '@/src/lib/request-store';
 /**
 
  * Server header shell — cached nav links + session-aware account slots.
@@ -28,7 +29,7 @@ import AccountMenu, {
 
 import { getCurrentUser } from '@/src/lib/session';
 
-import { cartPathForRole, pricingRoleFromUser, isWholesaleUser } from '@/src/lib/user-role';
+import { cartPathForRole, isWholesaleUser } from '@/src/lib/user-role';
 
 
 
@@ -44,12 +45,12 @@ export default async function SiteHeader() {
 
   ]);
 
-  const viewerRole = pricingRoleFromUser(user?.role);
+  const viewerRole = await requestStore();
   const links = [...navLinks];
 
   const cartHref = cartPathForRole(viewerRole);
 
-  if (isWholesaleUser(viewerRole)) {
+  if (isWholesaleUser(user?.role ?? null)) {
 
     links.push({
 

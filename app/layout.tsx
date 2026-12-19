@@ -5,7 +5,9 @@ import SiteAnalytics from "@/src/components/layout/SiteAnalytics";
 import { getPublicSiteSettings } from "@/actions/site-settings";
 import { buildRootMetadata } from "@/src/lib/site-branding";
 import JsonLd from "@/src/components/seo/JsonLd";
-import { siteUrl } from "@/src/lib/seo";
+import { Suspense } from 'react';
+import { requestSiteUrl } from '@/src/lib/request-store';
+import { StoreBrandProvider } from '@/src/components/StoreBrand';
 import NativeRuntime from "@/src/components/native/NativeRuntime";
 import NativeUpdateGate from "@/src/components/native/NativeUpdateGate";
 
@@ -17,7 +19,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSiteSettings();
-  return buildRootMetadata(settings);
+  return buildRootMetadata(settings, (await requestSiteUrl())('/'));
 }
 
 /**
@@ -26,16 +28,25 @@ export async function generateMetadata(): Promise<Metadata> {
  * `/admin/*` gets its own chrome instead. Keeping this shell free of any
  * route-specific UI is what lets both sub-trees coexist under one root layout.
  */
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getPublicSiteSettings();
-
   return (
     <html lang="fa" dir="rtl">
       <body className="min-h-screen bg-white text-charcoal font-sans antialiased flex flex-col">
+        <Suspense fallback={null}><StoreShell>{children}</StoreShell></Suspense>
+      </body>
+    </html>
+  );
+}
+
+async function StoreShell({ children }: { children: React.ReactNode }) {
+  const settings = await getPublicSiteSettings();
+  const siteUrl = await requestSiteUrl();
+  return (
+    <StoreBrandProvider value={{ name: settings.siteName, logo: settings.logoUrl || '/logo.png' }}>
         <JsonLd data={[
           { '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName, url: siteUrl('/'), logo: settings.logoUrl ? siteUrl(settings.logoUrl) : undefined },
           { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.siteName, url: siteUrl('/'), potentialAction: { '@type': 'SearchAction', target: `${siteUrl('/products')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
@@ -48,7 +59,6 @@ export default async function RootLayout({
           analyticsId={settings.googleAnalyticsId || settings.analyticsId}
           tagManagerId={settings.googleTagManagerId}
         />
-      </body>
-    </html>
+    </StoreBrandProvider>
   );
 }

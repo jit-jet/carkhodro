@@ -10,7 +10,7 @@ import { getCarModels } from '@/actions/brands';
 import PriceListForm from '@/src/components/dashboard/PriceListForm';
 
 export const metadata: Metadata = {
-  title: 'دریافت لیست قیمت | پنل کاربری کارخودرو',
+  title: 'دریافت لیست قیمت',
 };
 
 export default async function PriceListPage() {

@@ -5,6 +5,8 @@
  * without pulling `use cache` into the browser bundle.
  */
 
+import { requestStore } from '@/src/lib/request-store';
+import { stores, brandText, type Store } from '@/src/lib/storefront';
 import { cacheLife, cacheTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import {
@@ -21,14 +23,30 @@ import { tags } from '@/actions/cache-tags';
 const EMPTY_SETTINGS: PublicSiteSettingsVM = toPublicSiteSettingsVM(null);
 
 export async function getPublicSiteSettings(): Promise<PublicSiteSettingsVM> {
+  return readStoreSettings(await requestStore());
+}
+
+async function readStoreSettings(store: Store): Promise<PublicSiteSettingsVM> {
   'use cache';
   cacheLife('days');
   cacheTag(tags.siteSettings);
 
-  return safeQuery('getPublicSiteSettings', async () => {
-    const row = await prisma.siteSetting.findUnique({ where: { id: 1 } });
+  const settings = await safeQuery('getPublicSiteSettings', async () => {
+    const row = await prisma.siteSetting.findUnique({ where: { id: stores[store].id } });
     return toPublicSiteSettingsVM(row);
   }, EMPTY_SETTINGS);
+  const name = settings.siteName.trim() || stores[store].name;
+  const siteName = store === 'WHOLESALE' ? brandText(name, stores.WHOLESALE.name) : name;
+  return {
+    ...settings,
+    siteName,
+    metaTitle: brandText(settings.metaTitle || 'کارخودرو | فروشگاه قطعات یدکی خودرو', siteName),
+    metaDescription: brandText(settings.metaDescription, siteName),
+    copyrightText: brandText(settings.copyrightText || '© کارخودرو — تمامی حقوق محفوظ است.', siteName),
+    aboutText: brandText(settings.aboutText, siteName),
+    headerPromo1: brandText(settings.headerPromo1, siteName),
+    headerPromo2: brandText(settings.headerPromo2, siteName),
+  };
 }
 
 export async function getSocialLinks(): Promise<SocialLinkVM[]> {

@@ -2,13 +2,13 @@ import { Suspense } from 'react';
 import { getProductFilters } from '@/actions/products';
 import { getProductBrowsePage } from '@/actions/product-browser';
 import { productBrowseInputFromParams } from '@/src/lib/product-browse';
-import { getCurrentUser } from '@/src/lib/session';
+import { requestStore } from '@/src/lib/request-store';
 import { cartPathForRole } from '@/src/lib/user-role';
 import QuickOrderTable from '@/src/components/quick-order/QuickOrderTable';
 import { ADMIN_DEFAULT_PER_PAGE } from '@/src/lib/admin-pagination';
 
 export const metadata = {
-  title: 'خرید سریع | کارخودرو',
+  title: 'خرید سریع',
   description: 'انتخاب و افزودن سریع قطعات خودرو به سبد خرید با نمایش جدولی محصولات',
 };
 
@@ -27,9 +27,9 @@ export default function QuickOrderPage() {
 async function Content() {
   const input = productBrowseInputFromParams({});
   // Resolve the request before invoking the browser action's guarded queries.
-  const user = await getCurrentUser();
+  const store = await requestStore();
   const [filters, initialPage] = await Promise.all([
     getProductFilters(), getProductBrowsePage(input, ADMIN_DEFAULT_PER_PAGE),
   ]);
-  return <QuickOrderTable initialPage={initialPage} filters={filters} cartHref={cartPathForRole(user?.role ?? null)} />;
+  return <QuickOrderTable initialPage={initialPage} filters={filters} cartHref={cartPathForRole(store)} />;
 }

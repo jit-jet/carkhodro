@@ -1,5 +1,6 @@
 "use client";
 
+import { StoreName } from '@/src/components/StoreBrand';
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -149,7 +150,7 @@ export default function HeroBanner({
             >
               <span className="w-10 h-[3px] rounded-full bg-accent" />
               <span className="text-accent text-xs sm:text-sm font-semibold tracking-wide">
-                فروشگاه قطعات یدکی کارخودرو
+                فروشگاه قطعات یدکی <StoreName />
               </span>
             </div>
 

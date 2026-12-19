@@ -1,3 +1,6 @@
+import { requestStore } from '@/src/lib/request-store';
+import { stores, storeOrigin } from '@/src/lib/storefront';
+import { getPublicSiteSettings } from '@/actions/site-settings';
 /**
  * Invoice detail — «فاکتور».
  * Printable wholesale sales invoice for one order. Scoped to the owner;
@@ -15,7 +18,7 @@ import { getInvoiceSeller } from '@/src/lib/invoice-seller';
 import { ORDER_STATUS_STYLE } from '@/src/lib/order-labels';
 
 export const metadata: Metadata = {
-  title: 'فاکتور | فروشگاه اینترنتی کارخودرو',
+  title: 'فاکتور',
 };
 
 export default function InvoicePage({ params }: { params: Promise<{ id: string }> }) {
@@ -27,6 +30,8 @@ export default function InvoicePage({ params }: { params: Promise<{ id: string }
 }
 
 async function InvoiceContent({ params }: { params: Promise<{ id: string }> }) {
+  const store = await requestStore();
+  const { siteName, logoUrl } = await getPublicSiteSettings();
   const { id } = await params;
   const [invoice, seller] = await Promise.all([getInvoice(id), getInvoiceSeller()]);
   if (!invoice) notFound();
@@ -62,7 +67,7 @@ async function InvoiceContent({ params }: { params: Promise<{ id: string }> }) {
       </div>
 
       <div className="print-area invoice-mobile-scroll bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 lg:p-8 print:rounded-none print:border-0 print:shadow-none print:p-0">
-        <InvoicePrint invoice={invoice} seller={seller} />
+        <InvoicePrint invoice={invoice} seller={{ ...seller, brandName: siteName, website: stores[store].host, websiteUrl: storeOrigin(store), logoUrl: logoUrl || '/logo.png' }} />
       </div>
 
       <div className="no-print flex justify-center pt-1 pb-4">

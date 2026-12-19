@@ -1,3 +1,4 @@
+import { storeOrigin } from '@/src/lib/storefront';
 import { ZIBAL_GATEWAY_BASE } from './types';
 import { getSystemConfig } from '@/src/lib/system-settings';
 
@@ -12,10 +13,7 @@ export interface ZibalConfig {
 export async function getZibalConfig(): Promise<ZibalConfig> {
   const merchant = (await getSystemConfig()).zibalMerchant.trim();
   if (!merchant) throw new Error('Zibal is not configured.');
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '');
-  if (!appUrl) {
-    throw new Error('NEXT_PUBLIC_APP_URL is required for Zibal payment callbacks.');
-  }
+  const appUrl = storeOrigin('RETAIL');
   return {
     merchant,
     appUrl,

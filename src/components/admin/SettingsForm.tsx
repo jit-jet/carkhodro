@@ -1,5 +1,6 @@
 "use client";
 
+import { stores, type Store } from '@/src/lib/storefront';
 import { useState, useTransition } from "react";
 import { updateSiteSettings, type SiteSettingVM } from "@/actions/admin-settings";
 import {
@@ -15,9 +16,10 @@ import {
 import ImageUploadField from "@/src/components/admin/ImageUploadField";
 import { useCartUI } from "@/src/store/cart-ui";
 
-export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
+export default function SettingsForm({ initial, store }: { initial: SiteSettingVM; store: Store }) {
   const notify = useCartUI((s) => s.notify);
   const [form, setForm] = useState(initial);
+  const [savedForm, setSavedForm] = useState(initial);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -31,13 +33,17 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
     setError("");
     setSuccess(false);
     startTransition(async () => {
-      const { footerTrustBadges: _badges, ...settingsFields } = form;
-      const result = await updateSiteSettings(settingsFields);
+      // Only submit changed fields so another tab's SEO or trust settings survive.
+      const settingsFields = Object.fromEntries(
+        Object.entries(form).filter(([key, value]) => value !== savedForm[key as keyof SiteSettingVM]),
+      );
+      const result = await updateSiteSettings(settingsFields, store);
       if (!result.ok) {
         setError(result.error);
         notify({ variant: "error", title: "خطا", description: result.error });
         return;
       }
+      setSavedForm(form);
       setSuccess(true);
       notify({
         variant: "success",
@@ -65,7 +71,7 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
                 <Input
                   value={form.siteName}
                   onChange={(e) => set("siteName", e.target.value)}
-                  placeholder="کارخودرو"
+                  placeholder={stores[store].name}
                 />
               </div>
               <div>
@@ -73,7 +79,7 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
                 <Input
                   value={form.copyrightText}
                   onChange={(e) => set("copyrightText", e.target.value)}
-                  placeholder="© ۱۴۰۳ کارخودرو — تمامی حقوق محفوظ است."
+                  placeholder={'© ' + stores[store].name}
                 />
               </div>
             </div>
@@ -181,7 +187,7 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
         <Card className="overflow-hidden">
           <CardHeader
             title="اطلاعات تماس"
-            description="اطلاعات تماس فروشگاه — تلفن‌ها بر اساس نقش کاربر (خرده‌فروشی / عمده‌فروشی) در سایت نمایش داده می‌شوند."
+            description="شماره‌ها و اطلاعات تماس دامنه انتخاب‌شده"
           />
           <div className="p-5 sm:p-6 space-y-4">
             <div>
@@ -195,11 +201,11 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
                 placeholder="09123456789"
               />
               <p className="mt-1.5 text-xs leading-5 text-gray-500">
-                پس از پرداخت آنلاین خرده‌فروشی یا ثبت فاکتور همکاری، مشخصات خریدار و لینک فاکتور به این شماره ارسال می‌شود. برای غیرفعال‌کردن اعلان‌ها، فیلد را خالی کنید.
+                پس از ثبت سفارش در این دامنه، مشخصات خریدار و لینک فاکتور به این شماره ارسال می‌شود. برای غیرفعال‌کردن اعلان‌ها، فیلد را خالی کنید.
               </p>
             </div>
 
-            <div className="border-t border-gray-100 pt-4">
+            {store === 'RETAIL' && <div className="border-t border-gray-100 pt-4">
               <div>
                 <p className="text-sm font-semibold text-charcoal mb-3">
                   تلفن‌های خرده‌فروشی
@@ -228,14 +234,14 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
                   </div>
                 </div>
               </div>
-            </div>
+            </div>}
 
-            <div className="border-t border-gray-100 pt-4">
+            {store === 'WHOLESALE' && <div className="border-t border-gray-100 pt-4">
               <p className="text-sm font-semibold text-charcoal mb-3">
                 تلفن‌های عمده‌فروشی
               </p>
               <p className="text-xs text-gray-500 mb-3">
-                فقط برای کاربران عمده‌فروشی واردشده نمایش داده می‌شوند.
+                در دامنه همکارخودرو نمایش داده می‌شوند.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -275,7 +281,7 @@ export default function SettingsForm({ initial }: { initial: SiteSettingVM }) {
                   />
                 </div>
               </div>
-            </div>
+            </div>}
 
             <div className="grid sm:grid-cols-2 gap-4 border-t border-gray-100 pt-4">
               <div>

@@ -15,12 +15,14 @@ function createClient() {
 function supportsCurrentSchema(client: PrismaClient | undefined): boolean {
   if (!client) return false
   const delegates = client as unknown as {
+    loginTransfer?: { findUnique?: unknown }
     adminActivityLog?: { count?: unknown }
     systemSetting?: { findUnique?: unknown }
     productVisit?: { findFirst?: unknown }
     mobileNavItem?: { findMany?: unknown }
   }
   return (
+    typeof delegates.loginTransfer?.findUnique === 'function' &&
     typeof delegates.adminActivityLog?.count === 'function' &&
     typeof delegates.systemSetting?.findUnique === 'function' &&
     typeof delegates.productVisit?.findFirst === 'function'

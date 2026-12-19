@@ -9,6 +9,7 @@
  * "Save as PDF". No PDF library / extra dependency required.
  */
 
+import { useStoreBrand } from '@/src/components/StoreBrand';
 import type { OrderReceiptVM } from '@/src/lib/serializers';
 import { printDocument } from '@/src/lib/native/print';
 import {
@@ -21,7 +22,7 @@ function toman(n: number) {
   return n.toLocaleString('fa-IR') + ' تومان';
 }
 
-function buildReceiptHtml(receipt: OrderReceiptVM): string {
+function buildReceiptHtml(receipt: OrderReceiptVM, name: string): string {
   const ref = receipt.id.slice(0, 8).toUpperCase();
 
   const rows = receipt.items
@@ -42,7 +43,7 @@ function buildReceiptHtml(receipt: OrderReceiptVM): string {
 <html dir="rtl" lang="fa">
 <head>
   <meta charset="UTF-8">
-  <title>رسید سفارش ${ref} - کارخودرو</title>
+  <title>رسید سفارش ${ref} - ${name}</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#1f2937;padding:24px;font-size:12px}
@@ -67,7 +68,7 @@ function buildReceiptHtml(receipt: OrderReceiptVM): string {
 </head>
 <body>
   <div class="header">
-    <h1>رسید سفارش - کارخودرو</h1>
+    <h1>رسید سفارش - ${name}</h1>
     <div class="meta">
       <div>شماره سفارش: <b>${ref}</b></div>
       <div>تاریخ: ${receipt.createdDate}</div>
@@ -114,16 +115,17 @@ function buildReceiptHtml(receipt: OrderReceiptVM): string {
     <div class="grand"><span>مبلغ کل:</span><span dir="ltr">${toman(receipt.totalAmount)}</span></div>
   </div>
 
-  <div class="foot">این رسید به منزله تأیید ثبت سفارش شما در فروشگاه کارخودرو است.</div>
+  <div class="foot">این رسید به منزله تأیید ثبت سفارش شما در فروشگاه ${name} است.</div>
 </body>
 </html>`;
 }
 
 export default function DownloadReceiptButton({ receipt }: { receipt: OrderReceiptVM }) {
+  const { name } = useStoreBrand();
   function handleDownload() {
     void printDocument({
-      html: buildReceiptHtml(receipt),
-      title: `رسید سفارش ${receipt.id.slice(0, 8).toUpperCase()} - کارخودرو`,
+      html: buildReceiptHtml(receipt, name.replace(/[<>&]/g, '')),
+      title: `رسید سفارش ${receipt.id.slice(0, 8).toUpperCase()} - ${name}`,
     });
   }
 

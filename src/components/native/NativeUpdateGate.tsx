@@ -59,7 +59,7 @@ export default function NativeUpdateGate({ children }: { children: ReactNode }) 
           {status === 'required' ? 'به‌روزرسانی الزامی است' : status === 'error' ? 'بررسی نسخه انجام نشد' : 'در حال بررسی نسخه…'}
         </h1>
         <p className="mt-4 text-sm leading-7 text-gray-600">
-          {status === 'required' ? `نسخهٔ جدید کارخودرو (${version}) آماده است. برای ادامهٔ استفاده از نرم‌افزار، نسخهٔ جدید را دانلود و نصب کنید.` : status === 'error' ? 'اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.' : 'لطفاً کمی صبر کنید.'}
+          {status === 'required' ? `نسخهٔ جدید همکارخودرو (${version}) آماده است. برای ادامهٔ استفاده از نرم‌افزار، نسخهٔ جدید را دانلود و نصب کنید.` : status === 'error' ? 'اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.' : 'لطفاً کمی صبر کنید.'}
         </p>
         {status === 'required' && <button type="button" className="mt-6 w-full rounded-xl bg-[#D89B1F] px-4 py-3 font-bold text-black" onClick={async () => {
           setDownloadError(false);

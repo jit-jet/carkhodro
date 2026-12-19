@@ -14,7 +14,7 @@ import { productInclude, toProductVM, type ProductVM } from '@/src/lib/serialize
 import { safeQuery } from '@/src/lib/result';
 import { normalizePersianText } from '@/src/lib/persian';
 import { getCurrentUser } from '@/src/lib/session';
-import { pricingRoleFromUser } from '@/src/lib/user-role';
+import { viewerPricing } from '@/src/lib/request-store';
 import { getDefaultImageUrl } from '@/src/lib/default-image';
 import type { ProductBrowseInput, ProductBrowseSort } from '@/src/lib/product-browse';
 
@@ -133,7 +133,7 @@ export async function searchProducts(query: string, limit = 8): Promise<ProductV
     });
     const byId = new Map(rows.map((r) => [r.id, r]));
     const [user, fallbackImage] = await Promise.all([getCurrentUser(), getDefaultImageUrl()]);
-    const role = pricingRoleFromUser(user?.role);
+    const role = await viewerPricing(user?.role);
     return ids
       .map((id) => byId.get(id))
       .filter((r): r is NonNullable<typeof r> => r != null)
@@ -318,7 +318,7 @@ export async function searchProductBrowsePage(
       getCurrentUser(),
       getDefaultImageUrl(),
     ]);
-    const role = pricingRoleFromUser(user?.role);
+    const role = await viewerPricing(user?.role);
     return {
       items: ids
         .map((id) => byId.get(id))

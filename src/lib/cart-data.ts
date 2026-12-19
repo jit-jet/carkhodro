@@ -9,6 +9,7 @@
 import { prisma } from '@/src/lib/prisma';
 import { productInclude, toCartItemVM, type CartVM } from '@/src/lib/serializers';
 import { getCurrentUser } from '@/src/lib/session';
+import { requestStore } from './request-store';
 import { pricingRoleFromUser } from '@/src/lib/user-role';
 import { readGuestCart, buildGuestCartVM } from '@/src/lib/guest-cart';
 import type { Prisma } from '@/generated/prisma_client';
@@ -70,6 +71,7 @@ export async function getCart(): Promise<CartVM> {
     }
   }
 
+  if (await requestStore() === 'WHOLESALE') return emptyCart();
   const lines = await readGuestCart();
   try {
     return await buildGuestCartVM(lines);

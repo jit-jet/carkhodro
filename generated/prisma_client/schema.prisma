@@ -16,6 +16,11 @@ datasource db {
 // ENUMS
 // ─────────────────────────────────────────────────────────────────────────────
 
+enum Storefront {
+  RETAIL
+  WHOLESALE
+}
+
 enum UserRole {
   RETAIL
   WHOLESALE_PENDING
@@ -232,6 +237,7 @@ model User {
   smsCampaigns       SmsCampaign[]
   adminActivityLogs  AdminActivityLog[]
   productVisits      ProductVisit[]
+  loginTransfers     LoginTransfer[]
 
   @@index([phoneNumber])
   @@index([isActive])
@@ -253,6 +259,16 @@ model OtpSession {
 
   @@index([phoneNumber])
   @@map("otp_sessions")
+}
+
+model LoginTransfer {
+  digest    String     @id
+  userId    String     @unique @map("user_id")
+  target    Storefront
+  expiresAt DateTime   @map("expires_at")
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("login_transfers")
 }
 
 /// Server-issued session token — created after OTP is consumed.
@@ -481,14 +497,15 @@ model Product {
 /// A shopper's one-shot request to receive an SMS when a product is available.
 /// Re-subscribing after a previous delivery resets the same row to pending.
 model StockNotification {
-  id           String    @id @default(cuid())
-  productId    String    @map("product_id")
-  phoneNumber  String    @map("phone_number")
-  requestedAt  DateTime  @default(now()) @map("requested_at")
-  processingAt DateTime? @map("processing_at")
-  sentAt       DateTime? @map("sent_at")
-  attemptCount Int       @default(0) @map("attempt_count")
-  lastError    String?   @map("last_error")
+  storefront   Storefront @default(WHOLESALE)
+  id           String     @id @default(cuid())
+  productId    String     @map("product_id")
+  phoneNumber  String     @map("phone_number")
+  requestedAt  DateTime   @default(now()) @map("requested_at")
+  processingAt DateTime?  @map("processing_at")
+  sentAt       DateTime?  @map("sent_at")
+  attemptCount Int        @default(0) @map("attempt_count")
+  lastError    String?    @map("last_error")
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
@@ -736,8 +753,7 @@ model Faq {
 // SITE SETTINGS — singleton row, admin-managed
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// Dynamic site info shown across the storefront (footer/contact/etc). Always a
-/// single row — the app upserts `id = 1`.
+/// Site settings keyed by storefront (1 wholesale, 2 retail).
 model SiteSetting {
   id                        Int      @id @default(1)
   /// Private recipient for new paid-order / wholesale-invoice SMS alerts.
@@ -960,6 +976,7 @@ model ShippingOption {
 }
 
 model Order {
+  storefront       Storefront? // null for historical and imported orders
   id               String        @id @default(cuid())
   /// Internal sequential order reference sent as Hesabfa `Reference`.
   /// The displayed invoice number comes from `hesabfaCode` instead.

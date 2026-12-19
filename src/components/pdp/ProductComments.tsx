@@ -1,5 +1,6 @@
 'use client';
 
+import { StoreName } from '@/src/components/StoreBrand';
 import { useState, useTransition } from 'react';
 import { createReview } from '@/actions/review-actions';
 import type { ReviewVM } from '@/src/lib/serializers';
@@ -315,7 +316,7 @@ export default function ProductComments({ description, comments: initial, produc
                     <div className="mt-4 pt-4 border-t border-gray-100">
                       <div className="rounded-xl bg-amber-50/80 border border-amber-100 px-4 py-3">
                         <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className="text-xs font-bold text-accent-dark">پاسخ کارخودرو</span>
+                          <span className="text-xs font-bold text-accent-dark">پاسخ <StoreName /></span>
                           {comment.adminReplyDate && (
                             <span className="text-[11px] text-gray-400">{comment.adminReplyDate}</span>
                           )}

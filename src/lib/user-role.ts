@@ -1,13 +1,13 @@
 /**
  * User-role helpers for pricing and access control.
  * ────────────────────────────────────────────────
- * Guests (no session) are treated as RETAIL for price display and checkout.
+ * Catalogue access and invoice approval are independent.
  */
 
 import type { UserRole } from '@/generated/prisma_client';
 
 /** Role used when resolving catalogue / cart prices. */
-export type PricingRole = UserRole | null;
+export type PricingRole = UserRole | 'WHOLESALE_GUEST' | null;
 
 export function isWholesaleUser(role: PricingRole): boolean {
   return role === 'WHOLESALE';
@@ -22,8 +22,8 @@ export function isStorefrontRetailRole(role: PricingRole): boolean {
   return isRetailUser(role) || role === 'ADMIN' || role === 'SUPPORT';
 }
 
-export function pricingRoleFromUser(role: UserRole | undefined | null): PricingRole {
-  return role ?? null;
+export function pricingRoleFromUser(role: UserRole | undefined | null): UserRole | null {
+  return role === 'WHOLESALE_PENDING' ? 'WHOLESALE' : role ?? null;
 }
 
 /** Cart page path for the given role. */
@@ -36,7 +36,9 @@ export function canUseRetailCheckout(role: UserRole | undefined | null): boolean
   return role !== 'WHOLESALE_PENDING' && !isWholesaleUser(role ?? null);
 }
 
-export const WHOLESALE_PENDING_MESSAGE = 'برای مشاهده قیمت همکار لطفاً منتظر تایید مدیریت باشید';
+export const WHOLESALE_PENDING_MESSAGE = 'برای ثبت فاکتور، تأیید مدیریت لازم است.';
+
+export const WHOLESALE_LOGIN_MESSAGE = 'برای مشاهده قیمت همکاری وارد شوید';
 
 /** Dashboard invoice cart — wholesale partners only. */
 export function canUseDashboardCart(role: UserRole | undefined | null): boolean {

@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { stores, storeOrigin } from './storefront';
 import { after } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { sendSms } from '@/src/lib/sms-gateway';
@@ -14,7 +15,7 @@ async function sendAdminOrderNotification(
   kind: AdminOrderNotificationKind,
 ): Promise<void> {
   const settings = await prisma.siteSetting.findUnique({
-    where: { id: 1 },
+    where: { id: kind === 'RETAIL_PAYMENT' ? stores.RETAIL.id : stores.WHOLESALE.id },
     select: { adminSmsNotificationPhone: true },
   });
   const phoneNumber = settings?.adminSmsNotificationPhone?.trim();
@@ -39,7 +40,7 @@ async function sendAdminOrderNotification(
     .replace(/\s+/g, ' ')
     .trim();
   const invoiceUrl = buildAdminInvoiceUrl(
-    process.env.NEXT_PUBLIC_APP_URL ?? '',
+    storeOrigin('WHOLESALE'),
     orderId,
   );
   const body = buildAdminOrderNotificationMessage({

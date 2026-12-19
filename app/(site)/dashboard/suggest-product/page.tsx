@@ -12,7 +12,7 @@ import { getCurrentUser } from '@/src/lib/session';
 import { isWholesaleUser } from '@/src/lib/user-role';
 
 export const metadata: Metadata = {
-  title: 'درخواست تأمین کالا | پنل کاربری کارخودرو',
+  title: 'درخواست تأمین کالا',
 };
 
 export default function SuggestProductPage() {

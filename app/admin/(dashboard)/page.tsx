@@ -6,12 +6,12 @@ import { getAdminDashboardStats } from "@/actions/admin-dashboard";
 import { Card, CardHeader, PageHeader } from "@/src/components/admin/AdminUI";
 import { formatNumberFa } from "@/src/lib/format";
 
-export const metadata: Metadata = { title: "داشبورد مدیریت | کارخودرو" };
+export const metadata: Metadata = { title: "داشبورد مدیریت" };
 
 export default function AdminHomePage() {
   return (
     <div>
-      <PageHeader title="داشبورد مدیریت" description="نمای کلی از فروشگاه کارخودرو" />
+      <PageHeader title="داشبورد مدیریت" description="نمای کلی فروشگاه‌های تک و عمده" />
       <Suspense fallback={<StatsSkeleton />}>
         <AdminHomeContent />
       </Suspense>

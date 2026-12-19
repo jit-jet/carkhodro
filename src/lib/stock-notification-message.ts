@@ -1,6 +1,7 @@
 import { toEnglishDigits } from './persian';
 
 export interface StockNotificationMessageInput {
+  siteName?: string;
   productName: string;
   productUrl: string;
 }
@@ -15,7 +16,7 @@ export function buildStockNotificationMessage(
 ): string {
   const productName = oneLine(input.productName);
   return [
-    'فروشگاه اینترنتی کارخودرو',
+    'فروشگاه اینترنتی ' + (input.siteName ?? 'کارخودرو'),
     '',
     'محصول «' + productName + '» موجود شد.',
     'همین حالا می‌توانید سفارش خود را ثبت کنید.',

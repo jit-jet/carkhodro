@@ -1,5 +1,6 @@
 "use client";
 
+import type { Store } from '@/src/lib/storefront';
 import { useState, useTransition } from "react";
 import { updateSiteSettings } from "@/actions/admin-settings";
 import type { FooterTrustBadgeVM } from "@/src/lib/serializers";
@@ -16,7 +17,9 @@ import { useCartUI } from "@/src/store/cart-ui";
 
 export default function TrustBadgesManager({
   initialBadges,
+  store,
 }: {
+  store: Store;
   initialBadges: FooterTrustBadgeVM[];
 }) {
   const notify = useCartUI((s) => s.notify);
@@ -42,7 +45,7 @@ export default function TrustBadgesManager({
     setError("");
     setSuccess(false);
     startTransition(async () => {
-      const result = await updateSiteSettings({ footerTrustBadges: badges });
+      const result = await updateSiteSettings({ footerTrustBadges: badges }, store);
       if (!result.ok) {
         setError(result.error);
         notify({ variant: "error", title: "خطا", description: result.error });

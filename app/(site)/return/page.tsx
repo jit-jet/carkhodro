@@ -1,3 +1,5 @@
+import { getPublicSiteSettings } from '@/actions/site-settings';
+import { brandText } from '@/src/lib/storefront';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getPublicReturnContent } from '@/actions/return-content';
@@ -8,6 +10,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReturnPage() {
+  const { siteName } = await getPublicSiteSettings();
   const content = await getPublicReturnContent();
   return (
     <div className="bg-silver-light min-h-screen" dir="rtl">
@@ -23,7 +26,7 @@ export default async function ReturnPage() {
       <div className="max-w-3xl mx-auto px-4 py-12 space-y-6">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
           <h1 className="text-3xl font-black text-charcoal mb-6">شرایط مرجوعی کالا</h1>
-          <div className="blog-body" dangerouslySetInnerHTML={{ __html: content.body }} />
+          <div className="blog-body" dangerouslySetInnerHTML={{ __html: brandText(content.body, siteName.replace(/[<>&"']/g, '')) }} />
         </div>
         <div className="text-center">
           <Link href="/contact" className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-charcoal font-bold px-6 py-2.5 rounded-xl transition-colors text-sm">تماس با پشتیبانی</Link>

@@ -1,3 +1,4 @@
+import { StoreName } from '@/src/components/StoreBrand';
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -6,7 +7,7 @@ import { ADMIN_SESSION_COOKIE, getCurrentAdmin } from "@/src/lib/admin-session";
 import AdminLoginForm from "@/src/components/admin/AdminLoginForm";
 
 export const metadata: Metadata = {
-  title: "ورود مدیر | کارخودرو",
+  title: "ورود مدیر",
 };
 
 export default function AdminLoginPage() {
@@ -46,7 +47,7 @@ async function AdminLoginContent() {
             <path d="M7 11V7a5 5 0 0110 0v4" />
           </svg>
         </div>
-        <h1 className="text-white text-xl font-extrabold tracking-tight">پنل مدیریت کارخودرو</h1>
+        <h1 className="text-white text-xl font-extrabold tracking-tight">پنل مدیریت <StoreName /></h1>
         <p className="text-white/50 text-sm mt-1.5">برای ادامه وارد حساب مدیر شوید</p>
       </div>
 

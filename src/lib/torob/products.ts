@@ -1,6 +1,7 @@
 import type { Prisma } from '@/generated/prisma_client';
 import { prisma } from '@/src/lib/prisma';
-import { plainText, siteUrl } from '@/src/lib/seo';
+import { storeOrigin } from '../storefront';
+import { plainText } from '@/src/lib/seo';
 import { resolveProductPrice } from '@/src/lib/pricing';
 import {
   TOROB_API_VERSION,
@@ -74,7 +75,7 @@ function productIdFromPageUrl(pageUrl: string, baseUrl: string): string | null {
   }
 }
 
-export function toTorobProduct(row: TorobProductSource, baseUrl = siteUrl('/')): TorobProduct {
+export function toTorobProduct(row: TorobProductSource, baseUrl = storeOrigin('RETAIL') + '/'): TorobProduct {
   const price = resolveProductPrice(row, 'RETAIL');
   const availability = row.stock > 0;
   const images = unique(
@@ -135,7 +136,7 @@ function response(
 export async function getTorobProductResponse(
   request: TorobProductRequest,
 ): Promise<TorobProductResponse> {
-  const baseUrl = siteUrl('/');
+  const baseUrl = storeOrigin('RETAIL') + '/';
 
   if (request.kind === 'page') {
     const orderField = request.sort === 'date_added_desc' ? 'createdAt' : 'updatedAt';

@@ -1,5 +1,6 @@
 'use server';
-import { WHOLESALE_PENDING_MESSAGE } from '@/src/lib/user-role';
+import { requestStore } from '@/src/lib/request-store';
+import { WHOLESALE_PENDING_MESSAGE, WHOLESALE_LOGIN_MESSAGE } from '@/src/lib/user-role';
 
 
 /**
@@ -71,6 +72,7 @@ export async function addToCart(
     if (!product) return fail('محصول یافت نشد.');
 
     const user = await getCurrentUser();
+    if (!user && await requestStore() === 'WHOLESALE') return fail(WHOLESALE_LOGIN_MESSAGE);
     if (user?.role === 'WHOLESALE_PENDING') return fail(WHOLESALE_PENDING_MESSAGE);
     const role = pricingRoleFromUser(user?.role);
     if (product.stock < 1) {
@@ -137,6 +139,7 @@ export async function updateCartItemQuantity(
 ): Promise<ActionResult<CartMutationVM>> {
   return runMutation('updateCartItemQuantity', async () => {
     const user = await getCurrentUser();
+    if (!user && await requestStore() === 'WHOLESALE') return fail(WHOLESALE_LOGIN_MESSAGE);
     if (user?.role === 'WHOLESALE_PENDING') return fail(WHOLESALE_PENDING_MESSAGE);
 
     if (!user) {
@@ -184,6 +187,7 @@ export async function updateCartItemQuantity(
 export async function removeCartItem(itemId: string): Promise<ActionResult<CartMutationVM>> {
   return runMutation('removeCartItem', async () => {
     const user = await getCurrentUser();
+    if (!user && await requestStore() === 'WHOLESALE') return fail(WHOLESALE_LOGIN_MESSAGE);
     if (user?.role === 'WHOLESALE_PENDING') return fail(WHOLESALE_PENDING_MESSAGE);
 
     if (!user) {
@@ -211,6 +215,7 @@ export async function removeCartItem(itemId: string): Promise<ActionResult<CartM
 export async function clearCart(): Promise<ActionResult> {
   return runMutation('clearCart', async () => {
     const user = await getCurrentUser();
+    if (!user && await requestStore() === 'WHOLESALE') return fail(WHOLESALE_LOGIN_MESSAGE);
     if (user?.role === 'WHOLESALE_PENDING') return fail(WHOLESALE_PENDING_MESSAGE);
 
     if (!user) {
@@ -234,6 +239,7 @@ export async function clearCart(): Promise<ActionResult> {
 export async function validateCartStockForCheckout(): Promise<ActionResult> {
   return runMutation('validateCartStockForCheckout', async () => {
     const user = await getCurrentUser();
+    if (!user && await requestStore() === 'WHOLESALE') return fail(WHOLESALE_LOGIN_MESSAGE);
     if (user?.role === 'WHOLESALE_PENDING') return fail(WHOLESALE_PENDING_MESSAGE);
     if (user && !canUseRetailCheckout(user.role)) {
       return ok(undefined);
@@ -373,6 +379,7 @@ export async function validateCartStockForCheckout(): Promise<ActionResult> {
 export async function getCartCount(): Promise<number> {
   try {
     const user = await getCurrentUser();
+    if (!user && await requestStore() === 'WHOLESALE') return 0;
     if (user?.role === 'WHOLESALE_PENDING') return 0;
     if (!user) {
       const lines = await readGuestCart();

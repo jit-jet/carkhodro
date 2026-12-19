@@ -16,8 +16,8 @@ export function isCallForPriceForRole(
   flags: CallForPriceFlags,
   role: PricingRole,
 ): boolean {
-  if (role === 'WHOLESALE_PENDING') return true;
-  return isWholesaleUser(role)
+  if (role === 'WHOLESALE_GUEST') return true;
+  return role === 'WHOLESALE_PENDING' || isWholesaleUser(role)
     ? flags.callForPriceWholesale
     : flags.callForPriceRetail;
 }

@@ -143,7 +143,7 @@ export async function getOrderReceipt(id: string): Promise<OrderReceiptVM | null
       items: order.items.map((i) => {
         const unitList = Number(i.priceAtPurchase);
         const discountPct = Number(i.discountPct);
-        const unitNet = netLineTotalForRole(unitList, 1, discountPct, user.role);
+        const unitNet = netLineTotalForRole(unitList, 1, discountPct, order.storefront ?? user.role);
         return {
           name: i.productName,
           sku: i.productSku,
@@ -405,6 +405,7 @@ export async function submitCheckout(
       const created = await tx.order.create({
         data: {
           userId: user.id,
+          storefront: 'RETAIL',
           addressId: address.id,
           shippingOptionId: shipping.id,
           paymentMethod: input.paymentMethod,

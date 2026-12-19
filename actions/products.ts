@@ -24,10 +24,11 @@ import {
   type ProductVM,
   type PDPProductVM,
 } from '@/src/lib/serializers';
-import { pricingRoleFromUser } from '@/src/lib/user-role';
 import { getCurrentUser } from '@/src/lib/session';
 import { safeQuery } from '@/src/lib/result';
 import { tags } from '@/actions/cache-tags';
+import { requestStore, viewerPricing } from '@/src/lib/request-store';
+import type { Store } from '@/src/lib/storefront';
 import { getDefaultImageUrl } from '@/src/lib/default-image';
 import { buildAdminProductWhere } from '@/src/lib/admin-product-where';
 import {
@@ -38,7 +39,7 @@ import {
 /** Re-resolve cached product VMs for the current viewer's role. */
 export async function withViewerPricing(products: ProductVM[]): Promise<ProductVM[]> {
   const user = await getCurrentUser();
-  return applyRoleToProducts(products, pricingRoleFromUser(user?.role));
+  return applyRoleToProducts(products, await viewerPricing(user?.role));
 }
 
 export async function withViewerProduct(
@@ -46,11 +47,15 @@ export async function withViewerProduct(
 ): Promise<PDPProductVM | null> {
   if (!product) return null;
   const user = await getCurrentUser();
-  return applyRoleToProduct(product, pricingRoleFromUser(user?.role)) as PDPProductVM;
+  return applyRoleToProduct(product, await viewerPricing(user?.role)) as PDPProductVM;
 }
 
 /** All active products — consumed by the PLP, which filters/sorts client-side. */
 export async function getProducts(): Promise<ProductVM[]> {
+  return cachedProducts(await requestStore());
+}
+
+async function cachedProducts(store: Store) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.products, tags.siteSettings);
@@ -60,13 +65,17 @@ export async function getProducts(): Promise<ProductVM[]> {
       where: { isActive: true },
       include: productInclude,
       orderBy: { createdAt: 'desc' },
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((p) => toProductVM(p, null, fallbackImage));
   }, []);
 }
 
 /** Newest active, in-stock products for the "جدیدترین محصولات" home slider. */
 export async function getNewArrivals(limit = 10): Promise<ProductVM[]> {
+  return cachedNewArrivals(await requestStore(), limit);
+}
+
+async function cachedNewArrivals(store: Store, limit = 10) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.products, tags.siteSettings);
@@ -77,13 +86,17 @@ export async function getNewArrivals(limit = 10): Promise<ProductVM[]> {
       include: productInclude,
       orderBy: { createdAt: 'desc' },
       take: limit,
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((p) => toProductVM(p, null, fallbackImage));
   }, []);
 }
 
 /** Active, in-stock products currently on offer — "پیشنهادات شگفت‌انگیز" home slider. */
 export async function getSpecialOffers(limit = 12): Promise<ProductVM[]> {
+  return cachedSpecialOffers(await requestStore(), limit);
+}
+
+async function cachedSpecialOffers(store: Store, limit = 12) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.products, tags.siteSettings);
@@ -94,13 +107,17 @@ export async function getSpecialOffers(limit = 12): Promise<ProductVM[]> {
       include: productInclude,
       orderBy: { saleCount: 'desc' },
       take: limit,
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((p) => toProductVM(p, null, fallbackImage));
   }, []);
 }
 
 /** Full PDP view-model (description, pack/carton, etc.) or null if not found. */
 export async function getProductById(id: string): Promise<PDPProductVM | null> {
+  return cachedProductById(await requestStore(), id);
+}
+
+async function cachedProductById(store: Store, id: string) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.product(id), tags.products, tags.siteSettings);
@@ -109,7 +126,7 @@ export async function getProductById(id: string): Promise<PDPProductVM | null> {
     const [row, fallbackImage] = await Promise.all([prisma.product.findFirst({
       where: { id, isActive: true },
       include: productInclude,
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return row ? toPDPProductVM(row, null, fallbackImage) : null;
   }, null);
 }
@@ -123,6 +140,10 @@ export async function getRelatedProducts(
   categoryId: number,
   limit = 4,
 ): Promise<ProductVM[]> {
+  return cachedRelatedProducts(await requestStore(), productId, categoryId, limit);
+}
+
+async function cachedRelatedProducts(store: Store, productId: string, categoryId: number, limit: number) {
   'use cache';
   cacheLife('hours');
   cacheTag(tags.products, tags.siteSettings);
@@ -133,7 +154,7 @@ export async function getRelatedProducts(
       include: productInclude,
       orderBy: { saleCount: 'desc' },
       take: limit,
-    }), getDefaultImageUrl()]);
+    }), getDefaultImageUrl(store)]);
     return rows.map((p) => toProductVM(p, null, fallbackImage));
   }, []);
 }

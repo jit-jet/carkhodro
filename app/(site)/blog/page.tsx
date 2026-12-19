@@ -1,3 +1,4 @@
+import { StoreName } from '@/src/components/StoreBrand';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Suspense } from 'react';
@@ -207,7 +208,7 @@ async function BlogContent({ searchParams }: Props) {
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-black text-charcoal mb-2">وبلاگ کارخودرو</h1>
+        <h1 className="text-3xl font-black text-charcoal mb-2">وبلاگ <StoreName /></h1>
         <p className="text-gray-500 text-sm">راهنماها، نکات فنی و اخبار دنیای خودرو</p>
       </div>
 

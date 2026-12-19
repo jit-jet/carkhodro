@@ -10,13 +10,14 @@
  * @see https://help.zibal.ir/ipg/
  */
 
+import { storeOrigin } from '@/src/lib/storefront';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { handleZibalCallback } from '@/src/lib/payment/zibal-callback';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? request.nextUrl.origin;
+  const appUrl = storeOrigin('RETAIL');
 
   try {
     const outcome = await handleZibalCallback({

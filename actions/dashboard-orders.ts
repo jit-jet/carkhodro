@@ -123,7 +123,7 @@ export async function getInvoice(id: string): Promise<InvoiceVM | null> {
         const unit = Number(it.priceAtPurchase);
         const discountPct = Number(it.discountPct);
         const gross = unit * it.quantity;
-        const net = netLineTotalForOrder(unit, it.quantity, discountPct, user.role, order.source === 'OFFLINE');
+        const net = netLineTotalForOrder(unit, it.quantity, discountPct, order.storefront ?? user.role, order.source === 'OFFLINE');
         return {
           rowNo: index + 1,
           sku: it.productSku,
@@ -166,8 +166,8 @@ export async function getInvoice(id: string): Promise<InvoiceVM | null> {
         couponDiscountToman: Number(order.discountAmount),
         discountCode: order.discountCode,
         payableToman,
-        ...await getInvoiceBalances({ ...order, role: user.role }),
-        isRetail: user.role === 'RETAIL',
+        ...await getInvoiceBalances({ ...order, role: order.storefront ?? user.role }),
+        isRetail: (order.storefront ?? user.role) === 'RETAIL',
         hasSurvey: order.survey !== null,
       } satisfies InvoiceVM;
     },

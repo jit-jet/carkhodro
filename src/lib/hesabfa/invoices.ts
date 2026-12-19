@@ -2,6 +2,7 @@
  * Invoice sync: site orders ↔ all four Hesabfa invoice types.
  */
 
+import { brandText, stores } from '@/src/lib/storefront';
 import type { Prisma } from '@/generated/prisma_client';
 import { prisma } from '@/src/lib/prisma';
 import { netLineTotalForRole } from '@/src/lib/pricing';
@@ -81,6 +82,7 @@ export type WholesaleInvoiceDraft = Pick<
   | 'hesabfaCode'
 > & {
   userId: string;
+  storefront?: OrderWithItems['storefront'];
   user: Pick<OrderWithItems['user'], 'role' | 'hesabfaCode' | 'firstName' | 'lastName'>;
   items: InvoiceLine[];
 };
@@ -219,11 +221,13 @@ function buildInvoicePayload(
 ): Record<string, unknown> {
   const now = order.paidAt ?? order.createdAt;
   const date = formatHesabfaDate(now);
+  const channel = order.storefront ?? (opts.paidNote ? 'RETAIL' : 'WHOLESALE');
+  const note = brandText(HESABFA_INVOICE_NOTE, stores[channel].name);
 
   const invoiceItems = lines.map(({ item, itemCode }, idx) => {
     const discountPct = Number(item.discountPct);
     const listToman = Number(item.priceAtPurchase);
-    const netUnit = netLineTotalForRole(listToman, 1, discountPct, order.user.role);
+    const netUnit = netLineTotalForRole(listToman, 1, discountPct, order.storefront ?? order.user.role);
     const lineDiscountToman = Math.max(0, Math.round((listToman - netUnit) * item.quantity));
     return {
       rowNumber: idx + 1,
@@ -260,10 +264,10 @@ function buildInvoicePayload(
     dueDate: date,
     contactCode,
     contactTitle: `${order.user.firstName} ${order.user.lastName}`.trim(),
-    note: opts.paidNote ? HESABFA_INVOICE_NOTE : order.notes?.trim() || HESABFA_INVOICE_NOTE,
+    note: opts.paidNote ? note : order.notes?.trim() || note,
     sent: order.status === 'SHIPPED' || order.status === 'COMPLETED',
     invoiceType: HESABFA_INVOICE_TYPE_SALE,
-    status: hesabfaInvoiceStatusForRole(order.user.role),
+    status: hesabfaInvoiceStatusForRole(order.storefront ?? order.user.role),
     tag: `${HESABFA_TAG}:${order.id}`,
     freight: 0,
     currency: 'IRR',
@@ -552,7 +556,7 @@ async function importInvoice(inv: HesabfaInvoice): Promise<'created' | 'updated'
   const id = typeof inv.Id === 'number' ? inv.Id : null;
   const tagOrderId = type === 0 && inv.Tag?.startsWith(`${HESABFA_TAG}:`)
     ? inv.Tag.slice(HESABFA_TAG.length + 1) : null;
-  const orderSelect = { id: true, source: true, status: true, hesabfaCode: true, hesabfaId: true, invoiceType: true, discountAmount: true, paidAt: true, shippedAt: true, user: { select: { role: true } } } as const;
+  const orderSelect = { id: true, storefront: true, source: true, status: true, hesabfaCode: true, hesabfaId: true, invoiceType: true, discountAmount: true, paidAt: true, shippedAt: true, user: { select: { role: true } } } as const;
   const [byNumber, byId, byTag] = await Promise.all([
     prisma.order.findUnique({
       where: { hesabfaCode_invoiceType: { hesabfaCode: number, invoiceType: type } },
@@ -582,9 +586,9 @@ async function importInvoice(inv: HesabfaInvoice): Promise<'created' | 'updated'
   }
 
   if (existing?.source === 'ONLINE') {
-    const patch = mapHesabfaToLocalStatus(inv, existing.user.role, existing.status);
+    const patch = mapHesabfaToLocalStatus(inv, existing.storefront ?? existing.user.role, existing.status);
     const approvalTransition = patch.status != null
-      && isWholesaleApprovalTransition(existing.user.role, existing.status, patch.status);
+      && isWholesaleApprovalTransition(existing.storefront ?? existing.user.role, existing.status, patch.status);
     const lines = Array.isArray(inv.InvoiceItems) ? await importedInvoiceLines(inv) : null;
     const shippingCost = rialToToman(inv.Freight);
     const taxAmount = lines?.reduce((sum, line) => sum + line.taxAmount, BigInt(0));
@@ -685,7 +689,7 @@ async function importInvoice(inv: HesabfaInvoice): Promise<'created' | 'updated'
       if (!created) await tx.order.update({ where: { id: orderId }, data });
     } else {
       if (existing && isWholesaleApprovalTransition(
-        existing.user.role,
+        existing.storefront ?? existing.user.role,
         existing.status,
         hesabfaApprovalOrderStatus(inv.Status) ?? data.status,
       )) {

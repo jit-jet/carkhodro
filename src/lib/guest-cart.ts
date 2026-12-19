@@ -139,7 +139,8 @@ export async function mergeGuestCartIntoUser(userId: string): Promise<void> {
       where: { id: userId },
       select: { role: true },
     });
-    const role = pricingRoleFromUser(user?.role ?? null);
+    if (!user || user.role === 'WHOLESALE' || user.role === 'WHOLESALE_PENDING') return;
+    const role = pricingRoleFromUser(user.role);
 
     const products = await prisma.product.findMany({
       where: { id: { in: lines.map((l) => l.productId) }, isActive: true },

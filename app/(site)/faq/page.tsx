@@ -1,3 +1,5 @@
+import { getPublicSiteSettings } from '@/actions/site-settings';
+import { brandText } from '@/src/lib/storefront';
 import type { Metadata } from 'next/types';
 import Link from 'next/link';
 import { getFaqs } from '@/actions/faq';
@@ -9,7 +11,12 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FaqPage() {
-  const faqs = await getFaqs();
+  const { siteName } = await getPublicSiteSettings();
+  const faqs = (await getFaqs()).map(faq => ({
+    ...faq,
+    question: brandText(faq.question, siteName),
+    answer: brandText(faq.answer, siteName),
+  }));
 
   return (
     <div className="bg-silver-light min-h-screen" dir="rtl">

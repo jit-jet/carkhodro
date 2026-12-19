@@ -1,3 +1,4 @@
+import { getPublicSiteSettings } from '@/actions/site-settings';
 import Image from 'next/image';
 
 const FEATURES = [
@@ -70,7 +71,8 @@ function FeatureIconSvg({ icon }: { icon: FeatureIcon }) {
   }
 }
 
-export default function AndroidAppDownload() {
+export default async function AndroidAppDownload() {
+  const { siteName, logoUrl } = await getPublicSiteSettings();
   return (
     <section className="bg-white px-4 py-10 sm:py-14" aria-labelledby="android-app-title">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-charcoal text-white shadow-xl shadow-gray-300/40">
@@ -81,14 +83,14 @@ export default function AndroidAppDownload() {
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-bold text-amber-200">
               <span className="h-2 w-2 rounded-full bg-accent" />
-              ویژه همکاران کارخودرو
+              ویژه همکاران {siteName}
             </div>
 
             <h2 id="android-app-title" className="text-2xl font-black leading-relaxed sm:text-3xl lg:text-4xl">
-              کارخودرو همیشه همراه شماست
+              {siteName} همیشه همراه شماست
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base">
-              با اپلیکیشن اندروید کارخودرو، قیمت‌ها و ابزارهای مورد نیاز کسب‌وکارتان را
+              با اپلیکیشن اندروید {siteName}، قیمت‌ها و ابزارهای مورد نیاز کسب‌وکارتان را
               سریع‌تر و ساده‌تر در اختیار داشته باشید.
             </p>
 
@@ -143,9 +145,9 @@ export default function AndroidAppDownload() {
                   <span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-charcoal" /><i className="h-1.5 w-3 rounded-sm bg-charcoal" /></span>
                 </div>
                 <div className="flex items-center gap-2 border-y border-gray-100 bg-white px-4 py-3">
-                  <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+                  <Image src={logoUrl || '/logo.png'} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
                   <div>
-                    <p className="text-[10px] font-black text-charcoal">کارخودرو</p>
+                    <p className="text-[10px] font-black text-charcoal">{siteName}</p>
                     <p className="text-[7px] text-gray-400">پنل اختصاصی همکاران</p>
                   </div>
                 </div>

@@ -1,3 +1,6 @@
+import { brandText } from '@/src/lib/storefront';
+import { requestSiteUrl } from '@/src/lib/request-store';
+import { requestStore } from '@/src/lib/request-store';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getProductById, getRelatedProducts, withViewerPricing, withViewerProduct } from '@/actions/products';
@@ -15,19 +18,20 @@ import CompareButton   from '@/src/components/product/CompareButton';
 import CashDiscountBadge from '@/src/components/product/CashDiscountBadge';
 import { getCurrentUser } from '@/src/lib/session';
 import { primaryContactPhone } from '@/src/lib/site-settings-display';
-import { pricingRoleFromUser } from '@/src/lib/user-role';
 import type { Metadata } from 'next';
 import { prisma } from '@/src/lib/prisma';
-import { plainText, siteUrl } from '@/src/lib/seo';
+import { plainText } from '@/src/lib/seo';
 import JsonLd from '@/src/components/seo/JsonLd';
 import Link from 'next/link';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const siteUrl = await requestSiteUrl();
   const { id } = await params;
   const product = await prisma.product.findFirst({ where: { id, isActive: true }, select: { name: true, description: true, metaTitle: true, metaDescription: true, mainImage: true, imageAlt: true } });
   if (!product) return { title: 'محصول یافت نشد' };
-  const title = product.metaTitle || product.name;
-  const description = product.metaDescription || plainText(product.description);
+  const { siteName } = await getPublicSiteSettings();
+  const title = brandText(product.metaTitle || product.name, siteName);
+  const description = brandText(product.metaDescription || plainText(product.description), siteName);
   const url = siteUrl(`/products/${id}`);
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: product.mainImage ? [{ url: product.mainImage, alt: product.imageAlt || product.name }] : undefined } };
 }
@@ -83,6 +87,7 @@ export default function ProductPage({
 }
 
 async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
+  const siteUrl = await requestSiteUrl();
   const { id } = await params;
   const rawProduct = await getProductById(id);
   if (!rawProduct) notFound();
@@ -97,7 +102,7 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
     getPublicSiteSettings(),
     getCurrentUser(),
   ]);
-  const shopPhone = primaryContactPhone(settings, pricingRoleFromUser(user?.role));
+  const shopPhone = primaryContactPhone(settings, await requestStore());
   const trackVisit = user?.role === 'RETAIL' || user?.role === 'WHOLESALE';
   const flag = ORIGIN_FLAGS[product.origin] ?? '🏭';
 
@@ -176,10 +181,10 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
 
             {/* Price box */}
             <div className="bg-silver-light rounded-xl px-5 py-4">
-              {product.stock < 1 && !product.pendingApproval ? (
+              {product.stock < 1 && !product.requiresLogin ? (
                 <p className="text-lg font-bold text-red-600">ناموجود</p>
               ) : product.callForPrice ? (
-                <CallForPrice pendingApproval={product.pendingApproval} phone={shopPhone} />
+                <CallForPrice requiresLogin={product.requiresLogin} phone={shopPhone} />
               ) : (
                 <>
                   {product.oldPrice && (

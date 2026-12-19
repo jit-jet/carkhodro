@@ -34,7 +34,7 @@ export type ProductWithRelations = Prisma.ProductGetPayload<{
 // ── View-model types (id is the DB cuid → string) ───────────────────────────
 
 export interface ProductVM {
-  pendingApproval?: boolean;
+  requiresLogin?: boolean;
   id: string;
   name: string;
   partsBrandId: number;
@@ -460,10 +460,10 @@ export function applyRoleToProduct(vm: ProductVM, role: PricingRole): ProductVM 
   );
   return {
     ...vm,
-    pendingApproval: role === 'WHOLESALE_PENDING',
-    ...(role === 'WHOLESALE_PENDING' ? { wholesalePrice: 0, cashDiscountPct: 0, retailPriceDiffPct: 0, retailDiscountPct: 0 } : {}),
+    requiresLogin: role === 'WHOLESALE_GUEST',
+    ...(role !== 'WHOLESALE' || callForPrice ? { wholesalePrice: 0, cashDiscountPct: 0, retailPriceDiffPct: 0, retailDiscountPct: 0 } : {}),
     callForPrice,
-    price: resolved.finalPrice,
+    price: callForPrice ? 0 : resolved.finalPrice,
     oldPrice: callForPrice
       ? undefined
       : resolved.discountPct > 0
@@ -499,6 +499,8 @@ export function toProductVM(
     role,
   );
 
+  // A null role is the private, cached catalogue used by withViewerPricing.
+  const includePriceFields = role === null || (role === 'WHOLESALE' && !callForPrice);
   const compatibleCars = p.compatibilities.map((c) => ({
     id: c.carModel.id,
     name: c.carModel.name,
@@ -523,7 +525,7 @@ export function toProductVM(
     carModelId: firstModel?.id ?? 0,
     carModelIds: compatibleCars.map((c) => c.id),
     categoryId: p.categoryId,
-    price: resolved.finalPrice,
+    price: callForPrice ? 0 : resolved.finalPrice,
     oldPrice: callForPrice
       ? undefined
       : resolved.discountPct > 0
@@ -537,11 +539,11 @@ export function toProductVM(
     cashDiscount: isWholesaleUser(role) && Number(p.cashDiscountPct) > 0
       ? Number(p.cashDiscountPct)
       : undefined,
-    pendingApproval: role === 'WHOLESALE_PENDING',
-    wholesalePrice: role === 'WHOLESALE_PENDING' ? 0 : Number(p.wholesalePrice),
-    cashDiscountPct: role === 'WHOLESALE_PENDING' ? 0 : Number(p.cashDiscountPct),
-    retailPriceDiffPct: role === 'WHOLESALE_PENDING' ? 0 : Number(p.retailPriceDiffPct),
-    retailDiscountPct: role === 'WHOLESALE_PENDING' ? 0 : Number(p.retailDiscountPct),
+    requiresLogin: role === 'WHOLESALE_GUEST',
+    wholesalePrice: includePriceFields ? Number(p.wholesalePrice) : 0,
+    cashDiscountPct: includePriceFields ? Number(p.cashDiscountPct) : 0,
+    retailPriceDiffPct: includePriceFields ? Number(p.retailPriceDiffPct) : 0,
+    retailDiscountPct: includePriceFields ? Number(p.retailDiscountPct) : 0,
     callForPriceRetail,
     callForPriceWholesale,
     callForPrice,

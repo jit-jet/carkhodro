@@ -1,4 +1,5 @@
 import 'server-only';
+import { storeOrigin } from './storefront';
 import { after } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { sendSms } from '@/src/lib/sms-gateway';
@@ -12,7 +13,7 @@ export function queuePartnerRegistrationNotification(userId: string): void {
       ]);
       const phone = settings?.adminSmsNotificationPhone?.trim();
       if (!user || !phone) return;
-      const url = new URL('/admin/partner-approvals', process.env.NEXT_PUBLIC_APP_URL || 'https://carkhodro.com');
+      const url = new URL('/admin/partner-approvals', storeOrigin('WHOLESALE'));
       url.searchParams.set('userId', userId);
       const result = await sendSms(phone, `آقای ${user.firstName} ${user.lastName} به عنوان همکار ثبت نام کرد و منتظر تایید مدیریت است.\n${url}`);
       if (!result.ok) console.error('[partner-registration] SMS delivery failed', { userId });

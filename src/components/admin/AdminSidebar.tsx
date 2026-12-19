@@ -6,6 +6,7 @@
  * `usePathname`, logout via `adminLogout`. Sections are collapsible.
  */
 
+import { StoreName } from '@/src/components/StoreBrand';
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -126,7 +127,7 @@ const NAV_SECTIONS: NavSection[] = [
     label: "تنظیمات",
     icon: "settings",
     items: [
-      { href: "/admin/settings", label: "تنظیمات سایت", icon: "settings" },
+      { href: "/admin/settings", label: "مدیریت دامنه‌های فروش", icon: "settings" },
       { href: "/admin/system-settings", label: "تنظیمات سیستم", icon: "settings" },
       { href: "/admin/admin-logs", label: "گزارش فعالیت مدیران", icon: "reports" },
     ],
@@ -397,7 +398,7 @@ export default function AdminSidebar({
           <div className="min-w-0">
             <p className="text-[11px] text-white/40 mb-0.5">پنل مدیریت</p>
             <Link href="/">
-              <p className="font-extrabold text-accent text-base leading-tight truncate">کارخودرو</p>
+              <p className="font-extrabold text-accent text-base leading-tight truncate"><StoreName /></p>
             </Link>
           </div>
         </div>

@@ -6,6 +6,8 @@
  * stale cookie after account deactivation cannot bounce with the proxy.
  */
 
+import { StoreName } from '@/src/components/StoreBrand';
+import { transferLogin } from './transfer';
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import AuthCard from '@/src/components/auth/AuthCard';
@@ -81,6 +83,7 @@ export default function LoginFlow({
         return;
       }
 
+      if (res.data.transfer) return transferLogin(res.data.transfer);
       if (res.data.userExists) {
         await refreshClientUI();
         router.push(redirectTo);
@@ -113,7 +116,7 @@ export default function LoginFlow({
     <AuthCard {...cardProps} logoUrl={logoUrl} siteName={siteName}>
       {mobileApp && (
         <div className="mb-6 rounded-2xl bg-amber-50 px-4 py-4 text-center text-sm leading-7 text-charcoal">
-          <p className="font-bold">به اپلیکیشن کارخودرو خوش آمدید</p>
+          <p className="font-bold">به اپلیکیشن <StoreName /> خوش آمدید</p>
           <p className="mt-3">این اپلیکیشن ویژه همکاران گرامی طراحی شده است.</p>
         </div>
       )}

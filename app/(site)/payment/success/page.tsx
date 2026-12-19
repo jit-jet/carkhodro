@@ -15,7 +15,7 @@ import type { Metadata } from 'next';
 import { getOrderConfirmation } from '@/actions/orders';
 
 export const metadata: Metadata = {
-  title: 'پرداخت موفق | کارخودرو',
+  title: 'پرداخت موفق',
 };
 
 interface Props {

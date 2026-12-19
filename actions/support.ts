@@ -12,6 +12,7 @@
  * never cached, and scopes all reads/writes to that user.
  */
 
+import { getPublicSiteSettings } from './site-settings';
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { ok, fail, safeQuery, runMutation, type ActionResult } from '@/src/lib/result';
@@ -81,6 +82,7 @@ export async function sendSupportMessage(input: {
     if (!subject) return fail('موضوع پیام را وارد کنید.');
     if (!body) return fail('متن پیام را وارد کنید.');
 
+    const { siteName } = await getPublicSiteSettings();
     await prisma.$transaction([
       prisma.supportMessage.create({
         data: { userId: user.id, direction: 'OUTBOUND', subject, body, isRead: true },
@@ -91,7 +93,7 @@ export async function sendSupportMessage(input: {
           userId: user.id,
           direction: 'INBOUND',
           subject: `پاسخ خودکار: ${subject}`,
-          body: 'پیام شما دریافت شد. کارشناسان پشتیبانی کارخودرو در اولین فرصت کاری پاسخ شما را ارسال می‌کنند. از همراهی شما سپاسگزاریم.',
+          body: `پیام شما دریافت شد. کارشناسان پشتیبانی ${siteName} در اولین فرصت کاری پاسخ شما را ارسال می‌کنند. از همراهی شما سپاسگزاریم.`,
           isRead: false,
         },
       }),

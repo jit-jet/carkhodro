@@ -1,3 +1,4 @@
+import { getPublicSiteSettings } from '@/actions/site-settings';
 /**
  * Generated price list — printable result of a saved request.
  * Resolves the snapshotted filter to a concrete parts + price table the partner
@@ -14,7 +15,7 @@ import { formatRial, formatNumberFa } from '@/src/lib/format';
 import PrintButton from '@/src/components/dashboard/PrintButton';
 
 export const metadata: Metadata = {
-  title: 'لیست قیمت | پنل کاربری کارخودرو',
+  title: 'لیست قیمت',
 };
 
 export default function GeneratedPriceListPage({
@@ -30,6 +31,7 @@ export default function GeneratedPriceListPage({
 }
 
 async function ListContent({ params }: { params: Promise<{ id: string }> }) {
+  const { siteName, logoUrl } = await getPublicSiteSettings();
   const { id } = await params;
   const list = await getPriceListRequest(id);
   if (!list) notFound();
@@ -52,7 +54,7 @@ async function ListContent({ params }: { params: Promise<{ id: string }> }) {
             documentTitle={
               list.titles.length > 0
                 ? `لیست قیمت ${list.titles.join('، ')}`
-                : 'لیست قیمت قطعات کارخودرو'
+                : 'لیست قیمت قطعات ' + siteName
             }
           />
         )}
@@ -67,9 +69,9 @@ async function ListContent({ params }: { params: Promise<{ id: string }> }) {
       <div className="print-area bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8">
         <div className="flex items-center justify-between gap-4 pb-5 border-b border-gray-100 flex-wrap">
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="کارخودرو" width={110} height={36} className="object-contain" />
+            <Image src={logoUrl || '/logo.png'} alt={siteName} width={110} height={36} className="object-contain" />
             <div>
-              <p className="text-sm font-bold text-charcoal">لیست قیمت قطعات کارخودرو</p>
+              <p className="text-sm font-bold text-charcoal">لیست قیمت قطعات {siteName}</p>
               <p className="text-xs text-gray-400 mt-0.5">تاریخ صدور: {list.createdAt}</p>
             </div>
           </div>

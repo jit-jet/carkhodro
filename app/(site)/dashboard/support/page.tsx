@@ -10,7 +10,7 @@ import { getSupportInbox } from '@/actions/support';
 import SupportPanel from '@/src/components/dashboard/SupportPanel';
 
 export const metadata: Metadata = {
-  title: 'پشتیبانی | پنل کاربری کارخودرو',
+  title: 'پشتیبانی',
 };
 
 export default function SupportPage() {

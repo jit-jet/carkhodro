@@ -7,6 +7,8 @@
  * in an uncached Server Component / Action and pass values down as arguments.
  */
 
+import { accountStore } from './storefront';
+import { requestStore } from './request-store';
 import { cookies } from 'next/headers';
 import crypto from 'node:crypto';
 import { prisma } from '@/src/lib/prisma';
@@ -28,6 +30,7 @@ export async function getCurrentUser(): Promise<User | null> {
     });
     if (!session || session.expiresAt.getTime() < Date.now()) return null;
     if (!session.user.isActive) return null;
+    if (accountStore(session.user.role) !== await requestStore()) return null;
     return session.user;
   } catch (err) {
     console.error('[session:getCurrentUser]', err);
@@ -49,7 +52,7 @@ export async function createSession(userId: string): Promise<void> {
 
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
-    // secure: process.env.NODE_ENV === 'production',  //uncomment later
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     expires: expiresAt,
     path: '/',
