@@ -1,8 +1,8 @@
 import type { UserRole } from '@/generated/prisma_client';
 
 export const stores = {
-  WHOLESALE: { id: 1, host: 'carkhodro.com', name: 'همکارخودرو' },
-  RETAIL: { id: 2, host: 'ordingpart.ir', name: 'کارخودرو' },
+  WHOLESALE: { id: 1, host: 'carkhodro.com', name: 'کارخودرو', logo: '/logo.png' },
+  RETAIL: { id: 2, host: 'ordingpart.ir', name: 'اردینگ پارت', logo: '/icons/ordingpart.svg' },
 } as const;
 
 export type Store = keyof typeof stores;
@@ -30,6 +30,11 @@ export function catalogueRole(store: Store, role?: UserRole | null) {
   return role && accountStore(role) === store ? 'WHOLESALE' : 'WHOLESALE_GUEST';
 }
 
+export function storeLogo(store: Store, url?: string | null) {
+  const logo = url?.trim();
+  return !logo || logo === '/logo.png' ? stores[store].logo : logo;
+}
+
 export function brandText(text: string, name: string) {
-  return text.replace(/(?:هم)?کار\s*خودرو/g, () => name);
+  return text.replace(/(?:هم[\s‌]*)?کار[\s‌]*خودرو|اردینگ[\s‌]*پارت/g, () => name);
 }

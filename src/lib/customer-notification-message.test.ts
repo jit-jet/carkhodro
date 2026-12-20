@@ -10,22 +10,22 @@ import {
 
 test('customer messages identify the event without exposing admin details', () => {
   assert.equal(wholesaleActivationMessage(), [
-    'کاربر گرامی همکارخودرو',
+    'کاربر گرامی کارخودرو',
     'شما به عنوان همکار تأیید شدید. حساب کاربری شما به «همکار» تغییر یافت.',
     'از این پس می‌توانید فاکتور همکاری ثبت کنید.',
     'carkhodro.com',
   ].join('\n'));
   assert.equal(wholesaleInvoiceSubmittedMessage('1000'), [
-    'همکارخودرو',
+    'کارخودرو',
     '',
     'همکار گرامی،سفارش شما با شماره فاکتور 1000 با موفقیت ثبت شد.',
   ].join('\n'));
   assert.equal(wholesaleInvoiceApprovedMessage('1001'), [
-    'همکارخودرو',
+    'کارخودرو',
     'همکار گرامی، فاکتور 1001 شما تأیید شد.',
   ].join('\n'));
   assert.equal(retailPurchasePaidMessage(42), [
-    'کارخودرو',
+    'اردینگ پارت',
     'سفارش شما با شماره فاکتور 42 با موفقیت پرداخت و ثبت شد.',
   ].join('\n'));
 });

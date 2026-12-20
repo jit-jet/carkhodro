@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-
-const STATIC_FALLBACK = "/logo.png";
+import { useStoreBrand } from '@/src/components/StoreBrand';
 
 interface BrandLogoProps {
   src: string;
@@ -13,9 +12,10 @@ interface BrandLogoProps {
 }
 
 export default function BrandLogo({ src, alt, sizes, className }: BrandLogoProps) {
-  const normalizedSrc = src || STATIC_FALLBACK;
+  const { logo } = useStoreBrand();
+  const normalizedSrc = !src || src === '/logo.png' ? logo : src;
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const resolvedSrc = failedSrc === normalizedSrc ? STATIC_FALLBACK : normalizedSrc;
+  const resolvedSrc = failedSrc === normalizedSrc ? logo : normalizedSrc;
 
   return (
     <Image
@@ -25,7 +25,7 @@ export default function BrandLogo({ src, alt, sizes, className }: BrandLogoProps
       sizes={sizes}
       className={className}
       onError={() => {
-        if (resolvedSrc !== STATIC_FALLBACK) setFailedSrc(normalizedSrc);
+        if (resolvedSrc !== logo) setFailedSrc(normalizedSrc);
       }}
     />
   );

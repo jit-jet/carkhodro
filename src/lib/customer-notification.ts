@@ -31,7 +31,7 @@ async function sendCustomerNotification(kind: CustomerNotificationKind, id: stri
     if (!user || user.role !== (kind === 'WHOLESALE_ACTIVATED' ? 'WHOLESALE' : 'RETAIL')) return;
     phoneNumber = normalizeIranMobile(user.phoneNumber);
     body = kind === 'WHOLESALE_ACTIVATED' ? wholesaleActivationMessage()
-      : 'کاربر گرامی همکارخودرو، درخواست همکاری شما رد شد. حساب شما به عنوان مشتری فعال است.';
+      : 'کاربر گرامی کارخودرو، درخواست همکاری شما رد شد. حساب شما به عنوان مشتری فعال است.';
   } else {
     const order = await prisma.order.findUnique({
       where: { id },

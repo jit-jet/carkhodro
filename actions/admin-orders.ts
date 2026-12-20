@@ -8,6 +8,7 @@
  * so Client Components can import mutations directly.
  */
 
+import { accountStore, type Store } from '@/src/lib/storefront';
 import { prisma } from '@/src/lib/prisma';
 import { ok, fail, safeQuery, runMutation, type ActionResult } from '@/src/lib/result';
 import { getCurrentAdmin } from '@/src/lib/admin-session';
@@ -93,6 +94,7 @@ export interface AdminOrderPage {
 }
 
 export interface AdminOrderDetailVM {
+  storefront: Store;
   id: string;
   invoiceNumber: string | null;
   status: OrderStatus;
@@ -283,6 +285,7 @@ export async function getOrderAdminById(id: string): Promise<AdminOrderDetailVM 
 
       return {
         id: o.id,
+        storefront: o.storefront ?? accountStore(o.user.role),
         invoiceNumber: o.hesabfaCode,
         status: o.status,
         paymentStatus: o.paymentStatus,

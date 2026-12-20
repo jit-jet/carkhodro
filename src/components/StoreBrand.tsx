@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from 'react';
 
-const StoreBrand = createContext({ name: 'همکارخودرو', logo: '/logo.png' });
+const StoreBrand = createContext({ name: 'کارخودرو', logo: '/logo.png' });
 export const StoreBrandProvider = StoreBrand.Provider;
 
 export function useStoreBrand() {

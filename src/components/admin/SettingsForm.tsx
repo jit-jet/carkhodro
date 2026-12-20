@@ -241,7 +241,7 @@ export default function SettingsForm({ initial, store }: { initial: SiteSettingV
                 تلفن‌های عمده‌فروشی
               </p>
               <p className="text-xs text-gray-500 mb-3">
-                در دامنه همکارخودرو نمایش داده می‌شوند.
+                در دامنه کارخودرو نمایش داده می‌شوند.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>

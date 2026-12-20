@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { accountStore, brandText, catalogueRole, storeForHost, storeOrigin } from './storefront';
+import { accountStore, brandText, catalogueRole, storeForHost, storeOrigin, stores, storeLogo } from './storefront';
 import { resolveProductPrice } from './pricing';
 
 test('only known hosts select a storefront', () => {
@@ -24,5 +24,14 @@ test('same SKU gets the domain price regardless of login or account type', () =>
 });
 
 test('existing copy is rebranded exactly once', () => {
-  assert.equal(brandText('کارخودرو، کار خودرو، همکارخودرو', 'همکارخودرو'), 'همکارخودرو، همکارخودرو، همکارخودرو');
+  for (const [store, name] of [['WHOLESALE', 'کارخودرو'], ['RETAIL', 'اردینگ پارت']] as const) {
+    assert.equal(stores[store].name, name);
+    for (const old of ['کارخودرو', 'کار خودرو', 'همکارخودرو', 'اردینگ پارت', 'اردینگ‌پارت']) {
+      assert.equal(brandText(old, name), name);
+    }
+    assert.equal(brandText('حساب همکار', name), 'حساب همکار');
+    assert.equal(storeLogo(store, '/storage/settings/new.png'), '/storage/settings/new.png');
+  }
+  assert.equal(storeLogo('RETAIL', '/logo.png'), '/icons/ordingpart.svg');
+  assert.equal(storeLogo('WHOLESALE'), '/logo.png');
 });

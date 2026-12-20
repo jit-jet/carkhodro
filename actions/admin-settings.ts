@@ -58,9 +58,7 @@ export async function getSiteSettings(store: Store = 'WHOLESALE'): Promise<SiteS
       const row = await prisma.siteSetting.findUnique({ where: { id } });
       return {
         ...toPublicSiteSettingsVM(row),
-        siteName: store === 'WHOLESALE'
-          ? brandText(row?.siteName || stores[store].name, stores[store].name)
-          : row?.siteName || stores[store].name,
+        siteName: brandText(row?.siteName?.trim() || stores[store].name, stores[store].name),
         adminSmsNotificationPhone: row?.adminSmsNotificationPhone ?? '',
       };
     },

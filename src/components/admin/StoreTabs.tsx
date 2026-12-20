@@ -14,7 +14,7 @@ export default function StoreTabs({ store }: { store: Store }) {
         <Link key={key} href={'?store=' + key}
           aria-current={key === store ? 'page' : undefined}
           className={'rounded-xl border px-5 py-3 text-sm ' + (key === store ? 'bg-charcoal text-white' : 'bg-white')}>
-          {key === 'WHOLESALE' ? 'عمده‌فروشی' : 'تک‌فروشی'} · <bdi>{stores[key].host}</bdi>
+          {stores[key].name} ({key === 'WHOLESALE' ? 'عمده‌فروشی' : 'تک‌فروشی'}) · <bdi>{stores[key].host}</bdi>
         </Link>
       ))}
     </nav>

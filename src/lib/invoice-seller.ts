@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { stores, storeOrigin, storeLogo, brandText, type Store } from './storefront';
 import { prisma } from '@/src/lib/prisma';
 import {
   DEFAULT_INVOICE_CONTENT,
@@ -48,18 +49,28 @@ export function invoiceContentFromJson(value: unknown): InvoiceContent {
 }
 
 /** Read printable-invoice seller/company details from the settings singleton. */
-export async function getInvoiceSeller(): Promise<InvoiceSeller> {
+export async function getInvoiceSeller(store: Store = 'WHOLESALE'): Promise<InvoiceSeller> {
+  const identity = stores[store];
+  const defaults = {
+    ...DEFAULT_INVOICE_SELLER, brandName: identity.name, logoUrl: identity.logo,
+    website: identity.host, websiteUrl: storeOrigin(store),
+  };
   try {
-    const row = await prisma.siteSetting.findUnique({
-      where: { id: 1 },
-      select: { invoiceSeller: true, logoUrl: true },
+    const rows = await prisma.siteSetting.findMany({
+      where: { id: { in: [stores.WHOLESALE.id, identity.id] } },
+      select: { id: true, invoiceSeller: true, logoUrl: true, siteName: true },
     });
+    const row = rows.find(r => r.id === identity.id);
+    const shared = rows.find(r => r.id === stores.WHOLESALE.id);
+    const brandName = brandText(row?.siteName?.trim() || identity.name, identity.name);
+    const content = invoiceContentFromJson(row?.invoiceSeller ?? shared?.invoiceSeller);
     return {
-      ...invoiceContentFromJson(row?.invoiceSeller),
-      logoUrl: row?.logoUrl?.trim() || DEFAULT_INVOICE_SELLER.logoUrl,
+      ...content, brandName, logoUrl: storeLogo(store, row?.logoUrl),
+      description: brandText(content.description, brandName),
+      website: identity.host, websiteUrl: storeOrigin(store),
     };
   } catch (error) {
     console.error('[invoice-seller:get]', error);
-    return { ...DEFAULT_INVOICE_SELLER };
+    return defaults;
   }
 }

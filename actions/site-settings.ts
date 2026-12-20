@@ -6,7 +6,7 @@
  */
 
 import { requestStore } from '@/src/lib/request-store';
-import { stores, brandText, type Store } from '@/src/lib/storefront';
+import { stores, storeLogo, brandText, type Store } from '@/src/lib/storefront';
 import { cacheLife, cacheTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import {
@@ -36,10 +36,11 @@ async function readStoreSettings(store: Store): Promise<PublicSiteSettingsVM> {
     return toPublicSiteSettingsVM(row);
   }, EMPTY_SETTINGS);
   const name = settings.siteName.trim() || stores[store].name;
-  const siteName = store === 'WHOLESALE' ? brandText(name, stores.WHOLESALE.name) : name;
+  const siteName = brandText(name, stores[store].name);
   return {
     ...settings,
     siteName,
+    logoUrl: storeLogo(store, settings.logoUrl),
     metaTitle: brandText(settings.metaTitle || 'کارخودرو | فروشگاه قطعات یدکی خودرو', siteName),
     metaDescription: brandText(settings.metaDescription, siteName),
     copyrightText: brandText(settings.copyrightText || '© کارخودرو — تمامی حقوق محفوظ است.', siteName),

@@ -26,12 +26,12 @@ export default function AdminOrderDetailPage({ params }: Props) {
 
 async function OrderDetailContent({ params }: Props) {
   const { id } = await params;
-  const [order, invoice, seller] = await Promise.all([
+  const [order, invoice] = await Promise.all([
     getOrderAdminById(id),
     getInvoiceAdmin(id),
-    getInvoiceSeller(),
   ]);
   if (!order || !invoice) notFound();
+  const seller = await getInvoiceSeller(order.storefront);
 
   return (
     <div className="space-y-6">

@@ -1,4 +1,5 @@
 'use server';
+import { stores } from '@/src/lib/storefront';
 import { WHOLESALE_PENDING_MESSAGE } from '@/src/lib/user-role';
 
 
@@ -463,7 +464,7 @@ export async function submitCheckout(
       const payment = await zibalRequestPayment({
         amount: amountRial,
         orderId: order.id,
-        description: `سفارش کارخودرو`,
+        description: `سفارش ${stores.RETAIL.name}`,
         mobile: user.phoneNumber,
       });
 
