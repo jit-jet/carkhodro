@@ -228,7 +228,7 @@ export default function QuickOrderTable({ initialPage, filters, cartHref }: {
             <td data-label="برند قطعه" className="border-l border-gray-100 px-3 py-3">{product.brand}</td>
             <td data-label="دسته‌بندی" className="border-l border-gray-100 px-3 py-3">{product.categoryLabel}</td>
             <td data-label="مدل خودرو" className="border-l border-gray-100 px-3 py-3">{product.carType || '—'}</td>
-            <td data-label="قیمت واحد (تومان)" className="border-l border-gray-100 px-3 py-3">{product.callForPrice ? <CallForPrice requiresLogin={product.requiresLogin} compact /> : product.stock < 1 ? <span className="text-gray-400">—</span> : <><span className="font-bold tabular-nums">{number(product.price)}</span>{product.oldPrice && <del className="mr-2 text-xs text-gray-400">{number(product.oldPrice)}</del>}</>}</td>
+            <td data-label="قیمت واحد (تومان)" className="border-l border-gray-100 px-3 py-3">{product.callForPrice ? <CallForPrice compact /> : product.stock < 1 ? <span className="text-gray-400">—</span> : <><span className="font-bold tabular-nums">{number(product.price)}</span>{product.oldPrice && <del className="mr-2 text-xs text-gray-400">{number(product.oldPrice)}</del>}</>}</td>
             <td data-label="تعداد" className="border-l border-gray-100 px-3 py-3">
               <div dir="ltr" className="flex w-full max-w-20 overflow-hidden rounded-lg border border-gray-200 bg-white focus-within:border-accent">
                 <input aria-label={`تعداد ${product.name}`} disabled={blocked} inputMode="numeric" type="text"

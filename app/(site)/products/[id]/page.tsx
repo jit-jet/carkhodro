@@ -181,10 +181,10 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
 
             {/* Price box */}
             <div className="bg-silver-light rounded-xl px-5 py-4">
-              {product.stock < 1 && !product.requiresLogin ? (
+              {product.stock < 1 ? (
                 <p className="text-lg font-bold text-red-600">ناموجود</p>
               ) : product.callForPrice ? (
-                <CallForPrice requiresLogin={product.requiresLogin} phone={shopPhone} />
+                <CallForPrice phone={shopPhone} />
               ) : (
                 <>
                   {product.oldPrice && (

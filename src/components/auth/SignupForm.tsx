@@ -299,7 +299,7 @@ export default function SignupForm({
         className="w-full bg-accent hover:bg-accent-dark active:scale-[0.98] text-charcoal font-bold py-3.5 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
       >
         {loading && <Spinner />}
-        {loading ? 'در حال ثبت‌نام...' : mobileApp ? 'ثبت درخواست همکاری' : wholesale ? 'ثبت‌نام و مشاهده قیمت همکاری' : 'ثبت‌نام و ورود'}
+        {loading ? 'در حال ثبت‌نام...' : mobileApp ? 'ثبت درخواست همکاری' : wholesale ? 'ثبت‌نام همکار' : 'ثبت‌نام و ورود'}
       </button>
     </form>
   );

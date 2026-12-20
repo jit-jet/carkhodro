@@ -12,7 +12,7 @@ test('pending applicants cannot purchase in either checkout', () => {
   assert.equal(canUseDashboardCart('WHOLESALE'), true);
 });
 
-test('only signed-in partners see wholesale prices, including pending applicants', () => {
+test('wholesale catalogue prices are public without granting invoice access', () => {
   const product = {
     wholesalePrice: 100_000, cashDiscountPct: 5, retailPriceDiffPct: 25,
     retailDiscountPct: 10, callForPriceRetail: false, callForPriceWholesale: false,
@@ -21,9 +21,11 @@ test('only signed-in partners see wholesale prices, including pending applicants
   assert.equal(applyRoleToProduct(product, 'WHOLESALE_PENDING').price, 100_000);
   assert.equal(applyRoleToProduct(product, 'RETAIL').wholesalePrice, 0);
   const guest = applyRoleToProduct(product, 'WHOLESALE_GUEST');
-  assert.equal(guest.requiresLogin, true);
-  assert.equal(guest.callForPrice, true);
-  for (const key of ['price', 'wholesalePrice', 'cashDiscountPct', 'retailPriceDiffPct', 'retailDiscountPct'] as const) {
+  assert.equal(guest.price, 100_000);
+  assert.equal(guest.callForPrice, false);
+  assert.equal(canUseDashboardCart(null), false);
+  assert.equal(applyRoleToProduct({ ...product, callForPriceWholesale: true }, 'WHOLESALE_GUEST').callForPrice, true);
+  for (const key of ['wholesalePrice', 'cashDiscountPct', 'retailPriceDiffPct', 'retailDiscountPct'] as const) {
     assert.equal(guest[key], 0);
   }
   assert.equal(guest.oldPrice, undefined);

@@ -1,10 +1,10 @@
 /**
  * Call-for-price helpers — hide price / block purchase per audience.
- * Retail (and guests / admin / support on storefront) follow `callForPriceRetail`.
- * Wholesale partners follow `callForPriceWholesale`.
+ * Retail visitors follow `callForPriceRetail`.
+ * Wholesale visitors follow `callForPriceWholesale`.
  */
 
-import { isWholesaleUser, type PricingRole } from '@/src/lib/user-role';
+import { usesWholesalePrices, type PricingRole } from '@/src/lib/user-role';
 
 export interface CallForPriceFlags {
   callForPriceRetail: boolean;
@@ -16,8 +16,7 @@ export function isCallForPriceForRole(
   flags: CallForPriceFlags,
   role: PricingRole,
 ): boolean {
-  if (role === 'WHOLESALE_GUEST') return true;
-  return role === 'WHOLESALE_PENDING' || isWholesaleUser(role)
+  return usesWholesalePrices(role)
     ? flags.callForPriceWholesale
     : flags.callForPriceRetail;
 }

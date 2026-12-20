@@ -1,4 +1,3 @@
-import { WHOLESALE_LOGIN_MESSAGE } from '@/src/lib/user-role';
 import { ProductImage } from '@/src/components/product/ProductImageWatermark';
 import type { ProductVM as Product } from '@/src/lib/serializers';
 import Link from 'next/link';
@@ -53,11 +52,11 @@ export default function RelatedProducts({ products }: Props) {
                 {p.name}
               </h3>
               <div>
-                {p.stock < 1 && !p.requiresLogin ? (
+                {p.stock < 1 ? (
                   <p className="text-sm font-bold text-gray-400 leading-none">ناموجود</p>
                 ) : p.callForPrice ? (
                   <p className="text-sm font-bold text-accent-dark leading-none">
-                    {p.requiresLogin ? WHOLESALE_LOGIN_MESSAGE : CALL_FOR_PRICE_LABEL}
+                    {CALL_FOR_PRICE_LABEL}
                   </p>
                 ) : (
                   <>

@@ -13,7 +13,7 @@
  */
 
 import type { Prisma } from '@/generated/prisma_client';
-import { isWholesaleUser, type PricingRole } from '@/src/lib/user-role';
+import { isWholesaleUser, usesWholesalePrices, type PricingRole } from '@/src/lib/user-role';
 
 const RETAIL_ROUNDING_STEP_TOMAN = 1_000;
 
@@ -84,8 +84,7 @@ export function resolveProductPrice(
   fields: ProductPriceFields,
   role: PricingRole,
 ): ResolvedPrice {
-  if (role === 'WHOLESALE_GUEST') return { basePrice: 0, discountPct: 0, finalPrice: 0 };
-  if (role === 'WHOLESALE_PENDING' || isWholesaleUser(role)) {
+  if (usesWholesalePrices(role)) {
     const basePrice = toNumber(fields.wholesalePrice);
     return {
       basePrice,

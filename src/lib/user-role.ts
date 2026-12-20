@@ -13,6 +13,10 @@ export function isWholesaleUser(role: PricingRole): boolean {
   return role === 'WHOLESALE';
 }
 
+export function usesWholesalePrices(role: PricingRole): boolean {
+  return role === 'WHOLESALE_GUEST' || role === 'WHOLESALE_PENDING' || isWholesaleUser(role);
+}
+
 export function isRetailUser(role: PricingRole): boolean {
   return role === null || role === 'RETAIL';
 }
@@ -38,7 +42,7 @@ export function canUseRetailCheckout(role: UserRole | undefined | null): boolean
 
 export const WHOLESALE_PENDING_MESSAGE = 'برای ثبت فاکتور، تأیید مدیریت لازم است.';
 
-export const WHOLESALE_LOGIN_MESSAGE = 'برای مشاهده قیمت همکاری وارد شوید';
+export const WHOLESALE_LOGIN_MESSAGE = 'برای استفاده از سبد خرید همکاری وارد شوید';
 
 /** Dashboard invoice cart — wholesale partners only. */
 export function canUseDashboardCart(role: UserRole | undefined | null): boolean {

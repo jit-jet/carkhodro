@@ -34,7 +34,6 @@ export type ProductWithRelations = Prisma.ProductGetPayload<{
 // ── View-model types (id is the DB cuid → string) ───────────────────────────
 
 export interface ProductVM {
-  requiresLogin?: boolean;
   id: string;
   name: string;
   partsBrandId: number;
@@ -460,7 +459,6 @@ export function applyRoleToProduct(vm: ProductVM, role: PricingRole): ProductVM 
   );
   return {
     ...vm,
-    requiresLogin: role === 'WHOLESALE_GUEST',
     ...(role !== 'WHOLESALE' || callForPrice ? { wholesalePrice: 0, cashDiscountPct: 0, retailPriceDiffPct: 0, retailDiscountPct: 0 } : {}),
     callForPrice,
     price: callForPrice ? 0 : resolved.finalPrice,
@@ -539,7 +537,6 @@ export function toProductVM(
     cashDiscount: isWholesaleUser(role) && Number(p.cashDiscountPct) > 0
       ? Number(p.cashDiscountPct)
       : undefined,
-    requiresLogin: role === 'WHOLESALE_GUEST',
     wholesalePrice: includePriceFields ? Number(p.wholesalePrice) : 0,
     cashDiscountPct: includePriceFields ? Number(p.cashDiscountPct) : 0,
     retailPriceDiffPct: includePriceFields ? Number(p.retailPriceDiffPct) : 0,

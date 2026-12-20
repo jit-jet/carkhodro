@@ -14,12 +14,12 @@ test('only known hosts select a storefront', () => {
   }
 });
 
-test('same SKU gets the domain price and guests cannot read partner rates', () => {
+test('same SKU gets the domain price regardless of login or account type', () => {
   const product = { wholesalePrice: 123456, retailPriceDiffPct: 25, retailDiscountPct: 10 };
-  for (const role of [null, 'RETAIL', 'WHOLESALE_PENDING', 'WHOLESALE'] as const) {
+  for (const role of [null, 'ADMIN', 'SUPPORT', 'RETAIL', 'WHOLESALE_PENDING', 'WHOLESALE'] as const) {
     assert.equal(resolveProductPrice(product, catalogueRole('RETAIL', role)).finalPrice, 139000);
     const wholesale = resolveProductPrice(product, catalogueRole('WHOLESALE', role));
-    assert.equal(wholesale.finalPrice, role?.startsWith('WHOLESALE') ? 123456 : 0);
+    assert.equal(wholesale.finalPrice, 123456);
   }
 });
 
