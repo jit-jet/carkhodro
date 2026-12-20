@@ -454,6 +454,7 @@ export async function getProductAdminById(id: string) {
         name: row.name,
         partsBrandId: row.partsBrandId,
         categoryId: row.categoryId,
+        markupSource:row.markupSource,
         carModelIds: row.compatibilities.map((c) => c.carModelId),
         wholesalePrice: Number(row.wholesalePrice),
         buyPrice: row.buyPrice != null ? Number(row.buyPrice) : null,

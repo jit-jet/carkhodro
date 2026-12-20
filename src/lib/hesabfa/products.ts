@@ -2,7 +2,8 @@
  * Two-way product sync between the local catalogue and Hesabfa items.
  */
 
-import { defaultRetailMarkup } from '@/src/lib/retail-pricing';
+import { resolveMarkup } from '@/src/lib/category-markup';
+import { markupDefaults } from '@/src/lib/retail-pricing';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { tags } from '@/actions/cache-tags';
@@ -246,29 +247,32 @@ export async function syncProductsFromHesabfa(items: HesabfaItem[]): Promise<Pro
 
   // 4) Bulk create for brand-new items.
   if (toCreate.length > 0) {
-    const [fallbackBrandId, retailPriceDiffPct] = await Promise.all([getFallbackBrandId(), defaultRetailMarkup()]);
+    const [fallbackBrandId, defaults] = await Promise.all([getFallbackBrandId(), markupDefaults()]);
 
     for (let i = 0; i < toCreate.length; i += CREATE_CHUNK) {
       const chunk = toCreate.slice(i, i + CREATE_CHUNK);
       await prisma.product.createMany({
-        data: chunk.map((item) => ({
-          sku: item.code,
-          name: item.name,
-          hesabfaCode: item.code,
-          hesabfaId: item.hesabfaId ?? null,
-          categoryId: resolveCategoryId(item.nodeFamily, categoryMap, fallbackCategoryId),
-          partsBrandId: fallbackBrandId,
-          retailPriceDiffPct,
-          wholesalePrice: item.wholesalePrice,
-          buyPrice: item.buyPrice,
-          stock: item.stock,
-          lastSyncedAt: now,
-          isActive: item.active === true,
-          isOffer: false,
-          mainImage: null,
-          description: item.description,
-          origin: null,
-        })),
+        data: chunk.map((item) => {
+          const categoryId = resolveCategoryId(item.nodeFamily, categoryMap, fallbackCategoryId);
+          return {
+            sku: item.code,
+            name: item.name,
+            hesabfaCode: item.code,
+            hesabfaId: item.hesabfaId ?? null,
+            categoryId,
+            partsBrandId: fallbackBrandId,
+            ...resolveMarkup(defaults,categoryId),
+            wholesalePrice: item.wholesalePrice,
+            buyPrice: item.buyPrice,
+            stock: item.stock,
+            lastSyncedAt: now,
+            isActive: item.active === true,
+            isOffer: false,
+            mainImage: null,
+            description: item.description,
+            origin: null,
+          };
+        }),
         skipDuplicates: true,
       });
     }

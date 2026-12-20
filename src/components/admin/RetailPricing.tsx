@@ -1,5 +1,6 @@
 'use client';
 
+import CategoryDefaults, {type CategoryRule} from './CategoryDefaults';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { applyMarkup, previewMarkup, saveDefaultMarkup, type MarkupPreview } from '@/actions/admin-retail-pricing';
@@ -15,7 +16,7 @@ const scopes = {
   product: 'یک محصول',
 };
 const fa = (n: number) => n.toLocaleString('fa-IR');
-type Options = Record<'category' | 'brand' | 'car', { id: number; name: string }[]>;
+type Options = {category:CategoryRule[]} & Record<'brand' | 'car', { id: number; name: string }[]>;
 
 export default function RetailPricing({ initial, options }: { initial: number; options: Options }) {
   const router = useRouter();
@@ -92,17 +93,22 @@ export default function RetailPricing({ initial, options }: { initial: number; o
         {message('new')}
       </form>
     </Card>
+    <CategoryDefaults general={saved} rows={options.category} choose={(id,value)=>{
+      reset();setScope({kind:'category',value:String(id),automaticOnly:true});setPct(String(value));
+      document.getElementById('existing-markup')?.scrollIntoView({behavior:'smooth'});
+    }}/>
+    <div id="existing-markup" className="scroll-mt-24"/>
     <Card>
       <CardHeader title="تغییر محصولات موجود" description="برای تغییر یک کالا، نام یا کد آن را جست‌وجو کنید و در پیش‌نمایش «فقط این کالا» را بزنید." />
       <fieldset disabled={pending} className="min-w-0 space-y-4 p-5">
         <form className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-4" onSubmit={e => { e.preventDefault(); if (valid) inspect(scope); }}>
           <label className="grid gap-2 text-sm font-semibold">محدوده تغییر
-            <Select value={kind} onChange={e => { reset(); setScope({ kind: e.target.value as MarkupScope['kind'], value: '' }); }}>
+            <Select value={kind} onChange={e => { reset(); setScope({ kind: e.target.value as MarkupScope['kind'], value: '', ...(e.target.value==='category'?{automaticOnly:true}:{}) }); }}>
               {Object.entries(scopes).map(([key, title]) => key === 'product' && kind !== key ? null : <option key={key} value={key}>{title}</option>)}
             </Select>
           </label>
           {list ? <label className="grid gap-2 text-sm font-semibold">{scopes[kind]}
-            <Select value={scope.value} onChange={e => { reset(); setScope({ kind, value: e.target.value }); }}>
+            <Select value={scope.value} onChange={e => { reset(); setScope({ kind, value: e.target.value, ...(kind==='category'?{automaticOnly:true}:{}) }); }}>
               <option value="">انتخاب کنید</option>
               {list.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
             </Select>
@@ -114,7 +120,13 @@ export default function RetailPricing({ initial, options }: { initial: number; o
           </label>
           <Button variant="secondary" disabled={!valid}>{pending ? 'در حال پردازش…' : 'پیش‌نمایش تغییرات'}</Button>
         </form>
-        <button type="button" className="text-sm font-semibold text-accent-dark underline" onClick={() => { reset(); setPct(String(saved)); }}>استفاده از پیش‌فرض فعلی ({fa(saved)}٪)</button>
+        {kind==='category'&& <div className="rounded-xl bg-amber-50 p-4 text-sm space-y-3">
+          <label className="flex gap-2 items-center"><input type="checkbox" checked={!scope.automaticOnly} onChange={e=>{reset();setScope({...scope,automaticOnly:!e.target.checked})}}/>شامل کالاهای قدیمی، دستی و گروهی هم بشود</label>
+          <p>{scope.automaticOnly?'فقط کالاهای دارای منبع عمومی یا دسته‌بندی انتخاب می‌شوند.':'هشدار! همه کالاهای این دسته، از جمله کالاهای قدیمی و دستی، در محدوده تغییر هستند.'} درصدهایی که گروهی تغییر کنند با جابه‌جایی دسته ثابت می‌مانند.</p>
+        </div>}
+        <button type="button" className="text-sm font-semibold text-accent-dark underline" onClick={() => {
+          reset();setPct(String((kind==='category'?options.category.find(c=>String(c.id)===scope.value)?.pct:null)??saved));
+        }}>استفاده از پیش‌فرض {kind==='category'?'این دسته':'عمومی'}</button>
         {parseMarkup(pct) === null && <FormError message="درصد بین ۰ و ۱۰۰ با حداکثر دو رقم اعشار وارد کنید." />}
         {message('existing')}
         {preview && (preview.total === 0 ? <p role="status">کالایی پیدا نشد.</p> : <>

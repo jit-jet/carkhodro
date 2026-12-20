@@ -76,7 +76,7 @@ export type CarModel = $Result.DefaultSelection<Prisma.$CarModelPayload>
 export type PartsBrand = $Result.DefaultSelection<Prisma.$PartsBrandPayload>
 /**
  * Model Category
- * Product category: موتور و قطعات, ترمز و تعلیق, برق و روشنایی, …
+ * 
  */
 export type Category = $Result.DefaultSelection<Prisma.$CategoryPayload>
 /**
@@ -406,6 +406,17 @@ export const FooterLinkGroup: {
 
 export type FooterLinkGroup = (typeof FooterLinkGroup)[keyof typeof FooterLinkGroup]
 
+
+export const MarkupSource: {
+  LEGACY: 'LEGACY',
+  GENERAL: 'GENERAL',
+  CATEGORY: 'CATEGORY',
+  MANUAL: 'MANUAL',
+  BULK: 'BULK'
+};
+
+export type MarkupSource = (typeof MarkupSource)[keyof typeof MarkupSource]
+
 }
 
 export type Storefront = $Enums.Storefront
@@ -463,6 +474,10 @@ export const DiscountTargetUserType: typeof $Enums.DiscountTargetUserType
 export type FooterLinkGroup = $Enums.FooterLinkGroup
 
 export const FooterLinkGroup: typeof $Enums.FooterLinkGroup
+
+export type MarkupSource = $Enums.MarkupSource
+
+export const MarkupSource: typeof $Enums.MarkupSource
 
 /**
  * ##  Prisma Client ʲˢ
@@ -19866,18 +19881,21 @@ export namespace Prisma {
   }
 
   export type CategoryAvgAggregateOutputType = {
+    defaultMarkup: Decimal | null
     id: number | null
     sortOrder: number | null
     productCount: number | null
   }
 
   export type CategorySumAggregateOutputType = {
+    defaultMarkup: Decimal | null
     id: number | null
     sortOrder: number | null
     productCount: number | null
   }
 
   export type CategoryMinAggregateOutputType = {
+    defaultMarkup: Decimal | null
     id: number | null
     key: string | null
     name: string | null
@@ -19892,6 +19910,7 @@ export namespace Prisma {
   }
 
   export type CategoryMaxAggregateOutputType = {
+    defaultMarkup: Decimal | null
     id: number | null
     key: string | null
     name: string | null
@@ -19906,6 +19925,7 @@ export namespace Prisma {
   }
 
   export type CategoryCountAggregateOutputType = {
+    defaultMarkup: number
     id: number
     key: number
     name: number
@@ -19922,18 +19942,21 @@ export namespace Prisma {
 
 
   export type CategoryAvgAggregateInputType = {
+    defaultMarkup?: true
     id?: true
     sortOrder?: true
     productCount?: true
   }
 
   export type CategorySumAggregateInputType = {
+    defaultMarkup?: true
     id?: true
     sortOrder?: true
     productCount?: true
   }
 
   export type CategoryMinAggregateInputType = {
+    defaultMarkup?: true
     id?: true
     key?: true
     name?: true
@@ -19948,6 +19971,7 @@ export namespace Prisma {
   }
 
   export type CategoryMaxAggregateInputType = {
+    defaultMarkup?: true
     id?: true
     key?: true
     name?: true
@@ -19962,6 +19986,7 @@ export namespace Prisma {
   }
 
   export type CategoryCountAggregateInputType = {
+    defaultMarkup?: true
     id?: true
     key?: true
     name?: true
@@ -20063,6 +20088,7 @@ export namespace Prisma {
   }
 
   export type CategoryGroupByOutputType = {
+    defaultMarkup: Decimal | null
     id: number
     key: string
     name: string
@@ -20096,6 +20122,7 @@ export namespace Prisma {
 
 
   export type CategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    defaultMarkup?: boolean
     id?: boolean
     key?: boolean
     name?: boolean
@@ -20112,6 +20139,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["category"]>
 
   export type CategorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    defaultMarkup?: boolean
     id?: boolean
     key?: boolean
     name?: boolean
@@ -20126,6 +20154,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["category"]>
 
   export type CategorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    defaultMarkup?: boolean
     id?: boolean
     key?: boolean
     name?: boolean
@@ -20140,6 +20169,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["category"]>
 
   export type CategorySelectScalar = {
+    defaultMarkup?: boolean
     id?: boolean
     key?: boolean
     name?: boolean
@@ -20153,7 +20183,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type CategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "key" | "name" | "image" | "metaTitle" | "metaDescription" | "sortOrder" | "productCount" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
+  export type CategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"defaultMarkup" | "id" | "key" | "name" | "image" | "metaTitle" | "metaDescription" | "sortOrder" | "productCount" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
   export type CategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | Category$productsArgs<ExtArgs>
     _count?: boolean | CategoryCountOutputTypeDefaultArgs<ExtArgs>
@@ -20167,6 +20197,7 @@ export namespace Prisma {
       products: Prisma.$ProductPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
+      defaultMarkup: Prisma.Decimal | null
       id: number
       /**
        * URL / filter slug, e.g. "engine", "brake"
@@ -20267,8 +20298,8 @@ export namespace Prisma {
      * // Get first 10 Categories
      * const categories = await prisma.category.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const categoryWithIdOnly = await prisma.category.findMany({ select: { id: true } })
+     * // Only select the `defaultMarkup`
+     * const categoryWithDefaultMarkupOnly = await prisma.category.findMany({ select: { defaultMarkup: true } })
      * 
      */
     findMany<T extends CategoryFindManyArgs>(args?: SelectSubset<T, CategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -20312,9 +20343,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Categories and only return the `id`
-     * const categoryWithIdOnly = await prisma.category.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many Categories and only return the `defaultMarkup`
+     * const categoryWithDefaultMarkupOnly = await prisma.category.createManyAndReturn({
+     *   select: { defaultMarkup: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -20403,9 +20434,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Categories and only return the `id`
-     * const categoryWithIdOnly = await prisma.category.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more Categories and only return the `defaultMarkup`
+     * const categoryWithDefaultMarkupOnly = await prisma.category.updateManyAndReturn({
+     *   select: { defaultMarkup: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -20608,6 +20639,7 @@ export namespace Prisma {
    * Fields of the Category model
    */
   interface CategoryFieldRefs {
+    readonly defaultMarkup: FieldRef<"Category", 'Decimal'>
     readonly id: FieldRef<"Category", 'Int'>
     readonly key: FieldRef<"Category", 'String'>
     readonly name: FieldRef<"Category", 'String'>
@@ -21111,6 +21143,7 @@ export namespace Prisma {
     wholesalePrice: bigint | null
     buyPrice: bigint | null
     cashDiscountPct: Decimal | null
+    markupSource: $Enums.MarkupSource | null
     retailPriceDiffPct: Decimal | null
     retailDiscountPct: Decimal | null
     isOffer: boolean | null
@@ -21148,6 +21181,7 @@ export namespace Prisma {
     wholesalePrice: bigint | null
     buyPrice: bigint | null
     cashDiscountPct: Decimal | null
+    markupSource: $Enums.MarkupSource | null
     retailPriceDiffPct: Decimal | null
     retailDiscountPct: Decimal | null
     isOffer: boolean | null
@@ -21185,6 +21219,7 @@ export namespace Prisma {
     wholesalePrice: number
     buyPrice: number
     cashDiscountPct: number
+    markupSource: number
     retailPriceDiffPct: number
     retailDiscountPct: number
     isOffer: number
@@ -21260,6 +21295,7 @@ export namespace Prisma {
     wholesalePrice?: true
     buyPrice?: true
     cashDiscountPct?: true
+    markupSource?: true
     retailPriceDiffPct?: true
     retailDiscountPct?: true
     isOffer?: true
@@ -21297,6 +21333,7 @@ export namespace Prisma {
     wholesalePrice?: true
     buyPrice?: true
     cashDiscountPct?: true
+    markupSource?: true
     retailPriceDiffPct?: true
     retailDiscountPct?: true
     isOffer?: true
@@ -21334,6 +21371,7 @@ export namespace Prisma {
     wholesalePrice?: true
     buyPrice?: true
     cashDiscountPct?: true
+    markupSource?: true
     retailPriceDiffPct?: true
     retailDiscountPct?: true
     isOffer?: true
@@ -21458,6 +21496,7 @@ export namespace Prisma {
     wholesalePrice: bigint
     buyPrice: bigint | null
     cashDiscountPct: Decimal
+    markupSource: $Enums.MarkupSource
     retailPriceDiffPct: Decimal
     retailDiscountPct: Decimal
     isOffer: boolean
@@ -21514,6 +21553,7 @@ export namespace Prisma {
     wholesalePrice?: boolean
     buyPrice?: boolean
     cashDiscountPct?: boolean
+    markupSource?: boolean
     retailPriceDiffPct?: boolean
     retailDiscountPct?: boolean
     isOffer?: boolean
@@ -21563,6 +21603,7 @@ export namespace Prisma {
     wholesalePrice?: boolean
     buyPrice?: boolean
     cashDiscountPct?: boolean
+    markupSource?: boolean
     retailPriceDiffPct?: boolean
     retailDiscountPct?: boolean
     isOffer?: boolean
@@ -21602,6 +21643,7 @@ export namespace Prisma {
     wholesalePrice?: boolean
     buyPrice?: boolean
     cashDiscountPct?: boolean
+    markupSource?: boolean
     retailPriceDiffPct?: boolean
     retailDiscountPct?: boolean
     isOffer?: boolean
@@ -21641,6 +21683,7 @@ export namespace Prisma {
     wholesalePrice?: boolean
     buyPrice?: boolean
     cashDiscountPct?: boolean
+    markupSource?: boolean
     retailPriceDiffPct?: boolean
     retailDiscountPct?: boolean
     isOffer?: boolean
@@ -21669,7 +21712,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "name" | "partsBrandId" | "categoryId" | "wholesalePrice" | "buyPrice" | "cashDiscountPct" | "retailPriceDiffPct" | "retailDiscountPct" | "isOffer" | "callForPriceRetail" | "callForPriceWholesale" | "hesabfaCode" | "hesabfaId" | "lastSyncedAt" | "stock" | "origin" | "packQuantity" | "cartonQuantity" | "unit" | "mainImage" | "description" | "metaTitle" | "metaDescription" | "imageAlt" | "searchText" | "viewCount" | "saleCount" | "ratingAvg" | "reviewCount" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "name" | "partsBrandId" | "categoryId" | "wholesalePrice" | "buyPrice" | "cashDiscountPct" | "markupSource" | "retailPriceDiffPct" | "retailDiscountPct" | "isOffer" | "callForPriceRetail" | "callForPriceWholesale" | "hesabfaCode" | "hesabfaId" | "lastSyncedAt" | "stock" | "origin" | "packQuantity" | "cartonQuantity" | "unit" | "mainImage" | "description" | "metaTitle" | "metaDescription" | "imageAlt" | "searchText" | "viewCount" | "saleCount" | "ratingAvg" | "reviewCount" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     partsBrand?: boolean | PartsBrandDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
@@ -21731,6 +21774,9 @@ export namespace Prisma {
       cashDiscountPct: Prisma.Decimal
       /**
        * Percentage added to wholesalePrice to derive the retail list price (1–100).
+       */
+      markupSource: $Enums.MarkupSource
+      /**
        * retailPrice = wholesalePrice × (1 + retailPriceDiffPct / 100)
        */
       retailPriceDiffPct: Prisma.Decimal
@@ -22240,6 +22286,7 @@ export namespace Prisma {
     readonly wholesalePrice: FieldRef<"Product", 'BigInt'>
     readonly buyPrice: FieldRef<"Product", 'BigInt'>
     readonly cashDiscountPct: FieldRef<"Product", 'Decimal'>
+    readonly markupSource: FieldRef<"Product", 'MarkupSource'>
     readonly retailPriceDiffPct: FieldRef<"Product", 'Decimal'>
     readonly retailDiscountPct: FieldRef<"Product", 'Decimal'>
     readonly isOffer: FieldRef<"Product", 'Boolean'>
@@ -60743,6 +60790,7 @@ export namespace Prisma {
 
 
   export const CategoryScalarFieldEnum: {
+    defaultMarkup: 'defaultMarkup',
     id: 'id',
     key: 'key',
     name: 'name',
@@ -60768,6 +60816,7 @@ export namespace Prisma {
     wholesalePrice: 'wholesalePrice',
     buyPrice: 'buyPrice',
     cashDiscountPct: 'cashDiscountPct',
+    markupSource: 'markupSource',
     retailPriceDiffPct: 'retailPriceDiffPct',
     retailDiscountPct: 'retailDiscountPct',
     isOffer: 'isOffer',
@@ -61474,6 +61523,20 @@ export namespace Prisma {
    * Reference to a field of type 'Decimal[]'
    */
   export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MarkupSource'
+   */
+  export type EnumMarkupSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarkupSource'>
+    
+
+
+  /**
+   * Reference to a field of type 'MarkupSource[]'
+   */
+  export type ListEnumMarkupSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarkupSource[]'>
     
 
 
@@ -62547,6 +62610,7 @@ export namespace Prisma {
     AND?: CategoryWhereInput | CategoryWhereInput[]
     OR?: CategoryWhereInput[]
     NOT?: CategoryWhereInput | CategoryWhereInput[]
+    defaultMarkup?: DecimalNullableFilter<"Category"> | Decimal | DecimalJsLike | number | string | null
     id?: IntFilter<"Category"> | number
     key?: StringFilter<"Category"> | string
     name?: StringFilter<"Category"> | string
@@ -62562,6 +62626,7 @@ export namespace Prisma {
   }
 
   export type CategoryOrderByWithRelationInput = {
+    defaultMarkup?: SortOrderInput | SortOrder
     id?: SortOrder
     key?: SortOrder
     name?: SortOrder
@@ -62582,6 +62647,7 @@ export namespace Prisma {
     AND?: CategoryWhereInput | CategoryWhereInput[]
     OR?: CategoryWhereInput[]
     NOT?: CategoryWhereInput | CategoryWhereInput[]
+    defaultMarkup?: DecimalNullableFilter<"Category"> | Decimal | DecimalJsLike | number | string | null
     name?: StringFilter<"Category"> | string
     image?: StringFilter<"Category"> | string
     metaTitle?: StringNullableFilter<"Category"> | string | null
@@ -62595,6 +62661,7 @@ export namespace Prisma {
   }, "id" | "key">
 
   export type CategoryOrderByWithAggregationInput = {
+    defaultMarkup?: SortOrderInput | SortOrder
     id?: SortOrder
     key?: SortOrder
     name?: SortOrder
@@ -62617,6 +62684,7 @@ export namespace Prisma {
     AND?: CategoryScalarWhereWithAggregatesInput | CategoryScalarWhereWithAggregatesInput[]
     OR?: CategoryScalarWhereWithAggregatesInput[]
     NOT?: CategoryScalarWhereWithAggregatesInput | CategoryScalarWhereWithAggregatesInput[]
+    defaultMarkup?: DecimalNullableWithAggregatesFilter<"Category"> | Decimal | DecimalJsLike | number | string | null
     id?: IntWithAggregatesFilter<"Category"> | number
     key?: StringWithAggregatesFilter<"Category"> | string
     name?: StringWithAggregatesFilter<"Category"> | string
@@ -62642,6 +62710,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFilter<"Product"> | bigint | number
     buyPrice?: BigIntNullableFilter<"Product"> | bigint | number | null
     cashDiscountPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFilter<"Product"> | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFilter<"Product"> | boolean
@@ -62690,6 +62759,7 @@ export namespace Prisma {
     wholesalePrice?: SortOrder
     buyPrice?: SortOrderInput | SortOrder
     cashDiscountPct?: SortOrder
+    markupSource?: SortOrder
     retailPriceDiffPct?: SortOrder
     retailDiscountPct?: SortOrder
     isOffer?: SortOrder
@@ -62743,6 +62813,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFilter<"Product"> | bigint | number
     buyPrice?: BigIntNullableFilter<"Product"> | bigint | number | null
     cashDiscountPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFilter<"Product"> | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFilter<"Product"> | boolean
@@ -62789,6 +62860,7 @@ export namespace Prisma {
     wholesalePrice?: SortOrder
     buyPrice?: SortOrderInput | SortOrder
     cashDiscountPct?: SortOrder
+    markupSource?: SortOrder
     retailPriceDiffPct?: SortOrder
     retailDiscountPct?: SortOrder
     isOffer?: SortOrder
@@ -62834,6 +62906,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntWithAggregatesFilter<"Product"> | bigint | number
     buyPrice?: BigIntNullableWithAggregatesFilter<"Product"> | bigint | number | null
     cashDiscountPct?: DecimalWithAggregatesFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceWithAggregatesFilter<"Product"> | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalWithAggregatesFilter<"Product"> | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalWithAggregatesFilter<"Product"> | Decimal | DecimalJsLike | number | string
     isOffer?: BoolWithAggregatesFilter<"Product"> | boolean
@@ -66401,6 +66474,7 @@ export namespace Prisma {
   }
 
   export type CategoryCreateInput = {
+    defaultMarkup?: Decimal | DecimalJsLike | number | string | null
     key: string
     name: string
     image?: string
@@ -66415,6 +66489,7 @@ export namespace Prisma {
   }
 
   export type CategoryUncheckedCreateInput = {
+    defaultMarkup?: Decimal | DecimalJsLike | number | string | null
     id?: number
     key: string
     name: string
@@ -66430,6 +66505,7 @@ export namespace Prisma {
   }
 
   export type CategoryUpdateInput = {
+    defaultMarkup?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     key?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     image?: StringFieldUpdateOperationsInput | string
@@ -66444,6 +66520,7 @@ export namespace Prisma {
   }
 
   export type CategoryUncheckedUpdateInput = {
+    defaultMarkup?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     id?: IntFieldUpdateOperationsInput | number
     key?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -66459,6 +66536,7 @@ export namespace Prisma {
   }
 
   export type CategoryCreateManyInput = {
+    defaultMarkup?: Decimal | DecimalJsLike | number | string | null
     id?: number
     key: string
     name: string
@@ -66473,6 +66551,7 @@ export namespace Prisma {
   }
 
   export type CategoryUpdateManyMutationInput = {
+    defaultMarkup?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     key?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     image?: StringFieldUpdateOperationsInput | string
@@ -66486,6 +66565,7 @@ export namespace Prisma {
   }
 
   export type CategoryUncheckedUpdateManyInput = {
+    defaultMarkup?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     id?: IntFieldUpdateOperationsInput | number
     key?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -66506,6 +66586,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -66554,6 +66635,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -66598,6 +66680,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -66646,6 +66729,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -66692,6 +66776,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -66727,6 +66812,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -66764,6 +66850,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -70564,7 +70651,19 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type CategoryCountOrderByAggregateInput = {
+    defaultMarkup?: SortOrder
     id?: SortOrder
     key?: SortOrder
     name?: SortOrder
@@ -70579,12 +70678,14 @@ export namespace Prisma {
   }
 
   export type CategoryAvgOrderByAggregateInput = {
+    defaultMarkup?: SortOrder
     id?: SortOrder
     sortOrder?: SortOrder
     productCount?: SortOrder
   }
 
   export type CategoryMaxOrderByAggregateInput = {
+    defaultMarkup?: SortOrder
     id?: SortOrder
     key?: SortOrder
     name?: SortOrder
@@ -70599,6 +70700,7 @@ export namespace Prisma {
   }
 
   export type CategoryMinOrderByAggregateInput = {
+    defaultMarkup?: SortOrder
     id?: SortOrder
     key?: SortOrder
     name?: SortOrder
@@ -70613,9 +70715,26 @@ export namespace Prisma {
   }
 
   export type CategorySumOrderByAggregateInput = {
+    defaultMarkup?: SortOrder
     id?: SortOrder
     sortOrder?: SortOrder
     productCount?: SortOrder
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type BigIntNullableFilter<$PrismaModel = never> = {
@@ -70638,6 +70757,13 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type EnumMarkupSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarkupSource | EnumMarkupSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarkupSourceFilter<$PrismaModel> | $Enums.MarkupSource
   }
 
   export type PartsBrandScalarRelationFilter = {
@@ -70699,6 +70825,7 @@ export namespace Prisma {
     wholesalePrice?: SortOrder
     buyPrice?: SortOrder
     cashDiscountPct?: SortOrder
+    markupSource?: SortOrder
     retailPriceDiffPct?: SortOrder
     retailDiscountPct?: SortOrder
     isOffer?: SortOrder
@@ -70754,6 +70881,7 @@ export namespace Prisma {
     wholesalePrice?: SortOrder
     buyPrice?: SortOrder
     cashDiscountPct?: SortOrder
+    markupSource?: SortOrder
     retailPriceDiffPct?: SortOrder
     retailDiscountPct?: SortOrder
     isOffer?: SortOrder
@@ -70791,6 +70919,7 @@ export namespace Prisma {
     wholesalePrice?: SortOrder
     buyPrice?: SortOrder
     cashDiscountPct?: SortOrder
+    markupSource?: SortOrder
     retailPriceDiffPct?: SortOrder
     retailDiscountPct?: SortOrder
     isOffer?: SortOrder
@@ -70867,6 +70996,16 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type EnumMarkupSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarkupSource | EnumMarkupSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarkupSourceWithAggregatesFilter<$PrismaModel> | $Enums.MarkupSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMarkupSourceFilter<$PrismaModel>
+    _max?: NestedEnumMarkupSourceFilter<$PrismaModel>
   }
 
   export type ProductScalarRelationFilter = {
@@ -72617,17 +72756,6 @@ export namespace Prisma {
     not?: NestedEnumDiscountTypeFilter<$PrismaModel> | $Enums.DiscountType
   }
 
-  export type DecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type EnumDiscountScopeTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.DiscountScopeType | EnumDiscountScopeTypeFieldRefInput<$PrismaModel>
     in?: $Enums.DiscountScopeType[] | ListEnumDiscountScopeTypeFieldRefInput<$PrismaModel>
@@ -72734,22 +72862,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDiscountTypeFilter<$PrismaModel>
     _max?: NestedEnumDiscountTypeFilter<$PrismaModel>
-  }
-
-  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type EnumDiscountScopeTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -73798,6 +73910,14 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
   }
 
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
   export type ProductUpdateManyWithoutCategoryNestedInput = {
     create?: XOR<ProductCreateWithoutCategoryInput, ProductUncheckedCreateWithoutCategoryInput> | ProductCreateWithoutCategoryInput[] | ProductUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
@@ -73978,6 +74098,10 @@ export namespace Prisma {
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
     divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type EnumMarkupSourceFieldUpdateOperationsInput = {
+    set?: $Enums.MarkupSource
   }
 
   export type PartsBrandUpdateOneRequiredWithoutProductsNestedInput = {
@@ -74982,14 +75106,6 @@ export namespace Prisma {
     set?: $Enums.DiscountType
   }
 
-  export type NullableDecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string | null
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
-  }
-
   export type EnumDiscountScopeTypeFieldUpdateOperationsInput = {
     set?: $Enums.DiscountScopeType
   }
@@ -75310,6 +75426,33 @@ export namespace Prisma {
     _max?: NestedEnumStorefrontFilter<$PrismaModel>
   }
 
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
   export type NestedBigIntNullableFilter<$PrismaModel = never> = {
     equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
     in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
@@ -75330,6 +75473,13 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedEnumMarkupSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarkupSource | EnumMarkupSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarkupSourceFilter<$PrismaModel> | $Enums.MarkupSource
   }
 
   export type NestedBigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -75362,6 +75512,16 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMarkupSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarkupSource | EnumMarkupSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarkupSource[] | ListEnumMarkupSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarkupSourceWithAggregatesFilter<$PrismaModel> | $Enums.MarkupSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMarkupSourceFilter<$PrismaModel>
+    _max?: NestedEnumMarkupSourceFilter<$PrismaModel>
   }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -75570,17 +75730,6 @@ export namespace Prisma {
     not?: NestedEnumDiscountTypeFilter<$PrismaModel> | $Enums.DiscountType
   }
 
-  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type NestedEnumDiscountScopeTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.DiscountScopeType | EnumDiscountScopeTypeFieldRefInput<$PrismaModel>
     in?: $Enums.DiscountScopeType[] | ListEnumDiscountScopeTypeFieldRefInput<$PrismaModel>
@@ -75603,22 +75752,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDiscountTypeFilter<$PrismaModel>
     _max?: NestedEnumDiscountTypeFilter<$PrismaModel>
-  }
-
-  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumDiscountScopeTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -77519,6 +77652,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -77565,6 +77699,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -77640,6 +77775,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFilter<"Product"> | bigint | number
     buyPrice?: BigIntNullableFilter<"Product"> | bigint | number | null
     cashDiscountPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFilter<"Product"> | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFilter<"Product"> | boolean
@@ -77675,6 +77811,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -77721,6 +77858,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -77813,6 +77951,7 @@ export namespace Prisma {
   }
 
   export type CategoryCreateWithoutProductsInput = {
+    defaultMarkup?: Decimal | DecimalJsLike | number | string | null
     key: string
     name: string
     image?: string
@@ -77826,6 +77965,7 @@ export namespace Prisma {
   }
 
   export type CategoryUncheckedCreateWithoutProductsInput = {
+    defaultMarkup?: Decimal | DecimalJsLike | number | string | null
     id?: number
     key: string
     name: string
@@ -78126,6 +78266,7 @@ export namespace Prisma {
   }
 
   export type CategoryUpdateWithoutProductsInput = {
+    defaultMarkup?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     key?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     image?: StringFieldUpdateOperationsInput | string
@@ -78139,6 +78280,7 @@ export namespace Prisma {
   }
 
   export type CategoryUncheckedUpdateWithoutProductsInput = {
+    defaultMarkup?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     id?: IntFieldUpdateOperationsInput | number
     key?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -78355,6 +78497,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -78402,6 +78545,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -78461,6 +78605,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -78508,6 +78653,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -78630,6 +78776,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -78677,6 +78824,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -78821,6 +78969,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -78868,6 +79017,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -78911,6 +79061,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -78958,6 +79109,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -79017,6 +79169,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -79064,6 +79217,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -79107,6 +79261,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -79154,6 +79309,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -79241,6 +79397,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -79288,6 +79445,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -79365,6 +79523,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -79412,6 +79571,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -79550,6 +79710,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -79597,6 +79758,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -79948,6 +80110,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -79995,6 +80158,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -80079,6 +80243,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -80126,6 +80291,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -80248,6 +80414,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -80295,6 +80462,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -80439,6 +80607,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -80486,6 +80655,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -80608,6 +80778,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -80655,6 +80826,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -80799,6 +80971,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -80846,6 +81019,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -82061,6 +82235,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -82108,6 +82283,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -82257,6 +82433,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -82304,6 +82481,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -84189,6 +84367,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -84224,6 +84403,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -84270,6 +84450,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -84315,6 +84496,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -84351,6 +84533,7 @@ export namespace Prisma {
     wholesalePrice: bigint | number
     buyPrice?: bigint | number | null
     cashDiscountPct?: Decimal | DecimalJsLike | number | string
+    markupSource?: $Enums.MarkupSource
     retailPriceDiffPct?: Decimal | DecimalJsLike | number | string
     retailDiscountPct?: Decimal | DecimalJsLike | number | string
     isOffer?: boolean
@@ -84386,6 +84569,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -84432,6 +84616,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean
@@ -84477,6 +84662,7 @@ export namespace Prisma {
     wholesalePrice?: BigIntFieldUpdateOperationsInput | bigint | number
     buyPrice?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     cashDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    markupSource?: EnumMarkupSourceFieldUpdateOperationsInput | $Enums.MarkupSource
     retailPriceDiffPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     retailDiscountPct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     isOffer?: BoolFieldUpdateOperationsInput | boolean

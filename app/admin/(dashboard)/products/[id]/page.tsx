@@ -1,3 +1,4 @@
+import { markupDefaults } from '@/src/lib/retail-pricing';
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -23,11 +24,12 @@ export default function EditProductPage({ params }: Props) {
 
 async function EditProductContent({ params }: Props) {
   const { id } = await params;
-  const [product, categories, partsBrands, carModels] = await Promise.all([
+  const [product, categories, partsBrands, carModels, defaults] = await Promise.all([
     getProductAdminById(id),
     getCategoriesAdmin(),
     getPartsBrandsAdmin(),
     getCarModelsAdmin(),
+    markupDefaults(),
   ]);
 
   if (!product) notFound();
@@ -35,7 +37,7 @@ async function EditProductContent({ params }: Props) {
   return (
     <div>
       <PageHeader title="ویرایش محصول" description={product.name} />
-      <ProductForm
+      <ProductForm defaults={defaults}
         initial={product}
         categories={categories}
         partsBrands={partsBrands}

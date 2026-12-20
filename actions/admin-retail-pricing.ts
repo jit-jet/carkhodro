@@ -27,14 +27,31 @@ export async function saveDefaultMarkup(input: string): Promise<ActionResult<num
   });
 }
 
+export async function saveCategoryDefaults(rows:{id:number;previous:number|null;input:string}[]):Promise<ActionResult> {
+  if(!await getCurrentAdmin()) return fail(denied);
+  return runMutation('saveCategoryDefaults',async()=>{
+    if(!Array.isArray(rows)||!rows.length||new Set(rows.map(r=>r.id)).size!==rows.length) return fail('انتخاب نامعتبر است.');
+    const updates=[];
+    for(const row of rows){
+      if(!Number.isSafeInteger(row.id)||row.id<=0||typeof row.input!=='string'||(row.previous!==null&&!Number.isFinite(row.previous)))return fail(invalid);
+      const value=parseMarkup(row.input);
+      if(row.input.trim() && value===null) return fail(invalid);
+      updates.push(prisma.category.update({where:{id:row.id,defaultMarkup:row.previous},data:{defaultMarkup:value},select:{id:true}}));
+    }
+    try { await prisma.$transaction(updates); }
+    catch {return fail('ذخیره انجام نشد. صفحه را تازه کنید و تنظیمات دسته‌ها را دوباره بررسی کنید.');}
+    return ok(undefined);
+  });
+}
+
 async function snapshot(db: Prisma.TransactionClient, where: Prisma.ProductWhereInput, pct: number) {
   const rows = await db.product.findMany({
     where, orderBy: { id: 'asc' },
-    select: { id: true, sku: true, name: true, wholesalePrice: true, retailPriceDiffPct: true, retailDiscountPct: true },
+    select: { id: true, markupSource:true, sku: true, name: true, wholesalePrice: true, retailPriceDiffPct: true, retailDiscountPct: true },
   });
   const changed = rows.filter(p => Number(p.retailPriceDiffPct) !== pct);
-  const hash = createHash('sha256').update(String(pct));
-  for (const p of rows) hash.update(JSON.stringify([p.id, p.name, p.sku, String(p.wholesalePrice), p.retailPriceDiffPct, p.retailDiscountPct]));
+  const hash = createHash('sha256').update(JSON.stringify([pct,where]));
+  for (const p of rows) hash.update(JSON.stringify([p.id,p.markupSource, p.name, p.sku, String(p.wholesalePrice), p.retailPriceDiffPct, p.retailDiscountPct]));
   return { rows, changed, token: hash.digest('hex') };
 }
 
@@ -76,7 +93,7 @@ export async function applyMarkup(scope: MarkupScope, input: string, token: stri
       if (ids.length) {
         const updated = await tx.product.updateMany({
           where: { ...where, retailPriceDiffPct: { not: pct } },
-          data: { retailPriceDiffPct: pct },
+          data: { retailPriceDiffPct: pct, markupSource:scope.kind==='product'?'MANUAL':'BULK' },
         });
         if (updated.count !== ids.length) throw new Error('Markup selection changed');
       }

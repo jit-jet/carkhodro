@@ -10,7 +10,9 @@
  * so they need their own pure-`use server` module.
  */
 
-import { defaultRetailMarkup } from '@/src/lib/retail-pricing';
+import { getCurrentAdmin } from '@/src/lib/admin-session';
+import { automatic, resolveMarkup } from '@/src/lib/category-markup';
+import { markupDefaults } from '@/src/lib/retail-pricing';
 import { updateTag } from 'next/cache';
 import type { Prisma } from '@/generated/prisma_client';
 import { prisma } from '@/src/lib/prisma';
@@ -121,9 +123,14 @@ async function assertCarModelsExist(carModelIds: number[] | undefined): Promise<
   return null;
 }
 
+function validManual(value:number) {
+  return Number.isFinite(value) && value>=0 && value<=999.99 && Math.round(value*100)/100===value;
+}
+
 export async function createProduct(
   input: ProductInput,
 ): Promise<ActionResult<{ id: string }>> {
+  if (!await getCurrentAdmin()) return fail('ابتدا وارد حساب مدیریت شوید.');
   return runMutation('createProduct', async () => {
     if (!input.name?.trim()) {
       return fail('نام محصول الزامی است.');
@@ -148,7 +155,8 @@ export async function createProduct(
     if (cashDiscountPct === null) {
       return fail('درصد تخفیف نقدی باید بین ۰ تا ۱۰۰ باشد.');
     }
-    const retailPriceDiffPct = input.retailPriceDiffPct ?? await defaultRetailMarkup();
+    if(input.retailPriceDiffPct!==undefined && !validManual(input.retailPriceDiffPct)) return fail('درصد اختصاصی معتبر نیست.');
+    const { retailPriceDiffPct, markupSource } = resolveMarkup(await markupDefaults(),input.categoryId,input.retailPriceDiffPct);
     const retailDiscountPct = input.retailDiscountPct ?? 0;
 
     let saved;
@@ -196,6 +204,7 @@ export async function createProduct(
         buyPrice,
         cashDiscountPct,
         retailPriceDiffPct,
+        markupSource,
         retailDiscountPct,
         isOffer: input.isOffer ?? false,
         callForPriceRetail: input.callForPriceRetail ?? false,
@@ -219,7 +228,7 @@ export async function createProduct(
         wholesalePrice,
         buyPrice,
         cashDiscountPct,
-        retailPriceDiffPct,
+        // A recycled Hesabfa code must not overwrite an existing markup.
         retailDiscountPct,
         isOffer: input.isOffer ?? false,
         callForPriceRetail: input.callForPriceRetail ?? false,
@@ -251,6 +260,7 @@ export async function updateProduct(
   id: string,
   input: Partial<ProductInput>,
 ): Promise<ActionResult<{ id: string }>> {
+  if (!await getCurrentAdmin()) return fail('ابتدا وارد حساب مدیریت شوید.');
   return runMutation('updateProduct', async () => {
     if (!(await isHesabfaConfigured())) {
       return fail(
@@ -298,10 +308,11 @@ export async function updateProduct(
     if (cashDiscountPct === null) {
       return fail('درصد تخفیف نقدی باید بین ۰ تا ۱۰۰ باشد.');
     }
-    const retailPriceDiffPct =
-      input.retailPriceDiffPct !== undefined
-        ? input.retailPriceDiffPct
-        : Number(existing.retailPriceDiffPct);
+    if(input.retailPriceDiffPct!==undefined && !validManual(input.retailPriceDiffPct)) return fail('درصد اختصاصی معتبر نیست.');
+    const retailPriceDiffPct = input.retailPriceDiffPct ??
+      (categoryId!==existing.categoryId && automatic(existing.markupSource)
+        ? resolveMarkup(await markupDefaults(),categoryId).retailPriceDiffPct
+        : Number(existing.retailPriceDiffPct));
     const retailDiscountPct =
       input.retailDiscountPct !== undefined
         ? input.retailDiscountPct
@@ -349,7 +360,7 @@ export async function updateProduct(
         wholesalePrice,
         buyPrice,
         cashDiscountPct,
-        retailPriceDiffPct,
+        ...(input.retailPriceDiffPct!==undefined ? {retailPriceDiffPct,markupSource:'MANUAL' as const} : {}),
         retailDiscountPct,
         ...(input.isOffer !== undefined ? { isOffer: input.isOffer } : {}),
         ...(input.callForPriceRetail !== undefined
@@ -495,6 +506,7 @@ export async function bulkUpdateProducts(
   target: BulkProductTarget,
   action: BulkProductOp,
 ): Promise<ActionResult<{ count: number }>> {
+  if (!await getCurrentAdmin()) return fail('ابتدا وارد حساب مدیریت شوید.');
   return runMutation('bulkUpdateProducts', async () => {
     const where =
       target.mode === 'ids'
@@ -584,7 +596,7 @@ export async function bulkUpdateProducts(
       case 'retailPriceDiff': {
         const value = clampPct(action.value, 0, 100);
         if (value === null) return fail('درصد اختلاف قیمت باید بین ۰ تا ۱۰۰ باشد.');
-        const result = await updateHesabfaProductFields({ retailPriceDiffPct: value });
+        const result = await updateHesabfaProductFields({ retailPriceDiffPct: value, markupSource:'BULK' });
         if (!result || result.count === 0) return fail('هیچ محصولی انتخاب نشده است.');
         touchProductTags(tagScope);
         return ok({ count: result.count });

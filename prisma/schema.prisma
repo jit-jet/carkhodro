@@ -374,7 +374,16 @@ model PartsBrand {
 }
 
 /// Product category: موتور و قطعات, ترمز و تعلیق, برق و روشنایی, …
+enum MarkupSource {
+  LEGACY
+  GENERAL
+  CATEGORY
+  MANUAL
+  BULK
+}
+
 model Category {
+  defaultMarkup Decimal? @map("default_markup") @db.Decimal(5, 2)
   id              Int      @id @default(autoincrement())
   /// URL / filter slug, e.g. "engine", "brake"
   key             String   @unique
@@ -415,6 +424,7 @@ model Product {
   /// Cash discount label shown to wholesale users (0–100); does not change prices.
   cashDiscountPct       Decimal @default(0) @map("cash_discount_pct") @db.Decimal(5, 2)
   /// Percentage added to wholesalePrice to derive the retail list price (1–100).
+  markupSource MarkupSource @default(LEGACY) @map("markup_source")
   /// retailPrice = wholesalePrice × (1 + retailPriceDiffPct / 100)
   retailPriceDiffPct    Decimal @default(25) @map("retail_price_diff_pct") @db.Decimal(5, 2)
   /// Percentage deducted from retailPrice for RETAIL users (0–100).

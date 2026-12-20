@@ -1,4 +1,6 @@
 "use client";
+import type { MarkupSource } from '@/generated/prisma_client';
+import { editorMarkup, sourceLabels, type Defaults } from '@/src/lib/category-markup';
 
 /**
  * Create/edit product form — implements the pricing logic from the spec:
@@ -35,6 +37,7 @@ import {
 } from "@/src/components/admin/AdminUI";
 
 export interface ProductFormInitial extends ProductInput {
+  markupSource?:MarkupSource;
   id?: string;
   isActive?: boolean;
   images?: string[];
@@ -50,11 +53,13 @@ function initialGallery(initial: ProductFormInitial): string[] {
 
 export default function ProductForm({
   initial,
+  defaults,
   categories,
   partsBrands,
   carModels,
 }: {
   initial: ProductFormInitial;
+  defaults: Defaults;
   categories: { id: number; name: string }[];
   partsBrands: { id: number; name: string }[];
   carModels: { id: number; name: string; brandName: string }[];
@@ -76,7 +81,12 @@ export default function ProductForm({
     initial.buyPrice != null && initial.buyPrice > 0 ? String(initial.buyPrice) : "",
   );
   const [cashDiscountPct, setCashDiscountPct] = useState(String(initial.cashDiscountPct ?? 0));
-  const [retailPriceDiffPct, setRetailPriceDiffPct] = useState(String(initial.retailPriceDiffPct ?? 25));
+  const [manual,setManual] = useState<string|null>(null);
+  const suggested = editorMarkup(defaults,categoryId,isEditing ? {
+    categoryId:initial.categoryId,markupSource:initial.markupSource??'LEGACY',
+    retailPriceDiffPct:initial.retailPriceDiffPct??defaults.general,
+  } : undefined);
+  const retailPriceDiffPct = manual ?? String(suggested.retailPriceDiffPct);
   const [retailDiscountPct, setRetailDiscountPct] = useState(String(initial.retailDiscountPct ?? 0));
   const [origin, setOrigin] = useState(initial.origin ?? "");
   const [unit, setUnit] = useState(initial.unit?.trim() || "عدد");
@@ -233,8 +243,7 @@ export default function ProductForm({
       wholesalePrice: Number(wholesalePrice),
       buyPrice: buyPrice.trim() === "" ? null : Number(buyPrice),
       cashDiscountPct: Number(cashDiscountPct),
-      retailPriceDiffPct: !isEditing && Number(retailPriceDiffPct) === initial.retailPriceDiffPct
-        ? undefined : Number(retailPriceDiffPct),
+      retailPriceDiffPct: manual===null ? undefined : Number(manual),
       retailDiscountPct: Number(retailDiscountPct),
       origin: origin || null,
       unit: unit.trim() || "عدد",
@@ -531,9 +540,17 @@ export default function ProductForm({
               max={999.99}
               step={0.01}
               value={retailPriceDiffPct}
-              onChange={(e) => setRetailPriceDiffPct(e.target.value)}
+              onChange={(e) => setManual(e.target.value)}
+              readOnly={manual===null}
               required
             />
+            <p className="text-xs text-gray-600 mt-2" role="status">منبع درصد سفارش تک‌فروشی • {manual!==null?'دستی':sourceLabels[suggested.markupSource]}
+              {manual===null && suggested.markupSource==='CATEGORY' && ' • '+categories.find(c=>c.id===categoryId)?.name}
+            </p>
+            <label className="flex items-center gap-2 text-sm mt-2">
+              <input type="checkbox" checked={manual!==null} onChange={e=>setManual(e.target.checked?retailPriceDiffPct:null)}/>
+              تعیین دستی درصد برای این محصول
+            </label>
           </div>
           <div>
             <Label>تخفیف نقدی همکار (٪)</Label>

@@ -248,6 +248,7 @@ exports.Prisma.PartsBrandScalarFieldEnum = {
 };
 
 exports.Prisma.CategoryScalarFieldEnum = {
+  defaultMarkup: 'defaultMarkup',
   id: 'id',
   key: 'key',
   name: 'name',
@@ -270,6 +271,7 @@ exports.Prisma.ProductScalarFieldEnum = {
   wholesalePrice: 'wholesalePrice',
   buyPrice: 'buyPrice',
   cashDiscountPct: 'cashDiscountPct',
+  markupSource: 'markupSource',
   retailPriceDiffPct: 'retailPriceDiffPct',
   retailDiscountPct: 'retailDiscountPct',
   isOffer: 'isOffer',
@@ -750,6 +752,14 @@ exports.UserRole = exports.$Enums.UserRole = {
 exports.Storefront = exports.$Enums.Storefront = {
   RETAIL: 'RETAIL',
   WHOLESALE: 'WHOLESALE'
+};
+
+exports.MarkupSource = exports.$Enums.MarkupSource = {
+  LEGACY: 'LEGACY',
+  GENERAL: 'GENERAL',
+  CATEGORY: 'CATEGORY',
+  MANUAL: 'MANUAL',
+  BULK: 'BULK'
 };
 
 exports.AdminActivityStatus = exports.$Enums.AdminActivityStatus = {
