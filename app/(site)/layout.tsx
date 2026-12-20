@@ -14,6 +14,9 @@ import SiteFooter from "@/src/components/layout/SiteFooter";
 import FooterFallback from "@/src/components/layout/FooterFallback";
 import SiteMobileNav from "@/src/components/layout/SiteMobileNav";
 import { getPublicSiteSettings } from '@/actions/site-settings';
+import { requestStore } from '@/src/lib/request-store';
+import { publicTheme } from '@/src/lib/store-theme-server';
+import { defaults, same, variables } from '@/src/lib/store-theme';
 import { ProductWatermarkProvider } from '@/src/components/product/ProductImageWatermark';
 
 export default async function SiteLayout({
@@ -21,10 +24,12 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getPublicSiteSettings();
+  const [settings, palette] = await Promise.all([getPublicSiteSettings(), requestStore().then(publicTheme)]);
+  const customized = !same(palette, defaults.WHOLESALE);
   return (
     <ProductWatermarkProvider settings={{ url: settings.productWatermarkUrl, position: settings.productWatermarkPosition }}>
-    <div className="min-h-screen flex flex-col flex-1">
+    <div className="min-h-screen flex flex-col flex-1" data-shop-theme={customized?'custom':'classic'}
+      style={customized ? {...variables(palette),color:palette.text,backgroundColor:palette.page} : undefined}>
       <Suspense fallback={<HeaderFallback />}>
         <SiteHeader />
       </Suspense>

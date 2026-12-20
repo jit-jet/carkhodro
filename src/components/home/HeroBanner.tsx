@@ -122,7 +122,7 @@ export default function HeroBanner({
 
   return (
     <section
-      className="relative overflow-hidden bg-gradient-to-bl from-[#2b2b2b] via-[#3f3f3f] to-[#1f1f1f] text-white"
+      className="shop-hero relative overflow-hidden bg-gradient-to-bl from-[#2b2b2b] via-[#3f3f3f] to-[#1f1f1f] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

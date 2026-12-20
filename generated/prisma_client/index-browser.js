@@ -527,6 +527,12 @@ exports.Prisma.SystemSettingScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.StoreThemeScalarFieldEnum = {
+  storeId: 'storeId',
+  revision: 'revision',
+  state: 'state'
+};
+
 exports.Prisma.RulesContentScalarFieldEnum = {
   id: 'id',
   updatedLabel: 'updatedLabel',
@@ -709,6 +715,10 @@ exports.Prisma.NullableJsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -850,6 +860,7 @@ exports.Prisma.ModelName = {
   AdminActivityLog: 'AdminActivityLog',
   RetailPricing: 'RetailPricing',
   SystemSetting: 'SystemSetting',
+  StoreTheme: 'StoreTheme',
   RulesContent: 'RulesContent',
   ReturnContent: 'ReturnContent',
   SocialLink: 'SocialLink',

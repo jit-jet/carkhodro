@@ -102,7 +102,7 @@ export default function ProductCard({ product, variant = 'slider' }: ProductCard
   return (
     <div
       className={[
-        'bg-white border border-gray-100 shadow-sm',
+        'shop-card bg-white border border-gray-100 shadow-sm',
         'hover:shadow-xl hover:-translate-y-1 transition-all duration-200',
         'overflow-hidden group flex flex-col',
         isPlp ? 'rounded-xl sm:rounded-2xl xl:rounded-xl' : 'rounded-2xl',
@@ -127,7 +127,7 @@ export default function ProductCard({ product, variant = 'slider' }: ProductCard
 
           {/* Price discount or display-only cash discount above the product. */}
           {!product.callForPrice && product.discount ? (
-            <span className={`absolute top-2 inset-e-2 bg-red-500 text-white font-bold py-0.5 rounded-full shadow ${isPlp ? 'text-[9px] px-1.5 sm:text-xs sm:px-2 xl:text-[10px] xl:px-1.5' : 'text-xs px-2'}`}>
+            <span className={`absolute top-2 inset-e-2 shop-discount bg-red-500 text-white font-bold py-0.5 rounded-full shadow ${isPlp ? 'text-[9px] px-1.5 sm:text-xs sm:px-2 xl:text-[10px] xl:px-1.5' : 'text-xs px-2'}`}>
               {product.discount}٪ تخفیف
             </span>
           ) : product.cashDiscount ? (
@@ -200,7 +200,7 @@ export default function ProductCard({ product, variant = 'slider' }: ProductCard
                   {formatPrice(product.oldPrice)}
                 </p>
               )}
-              <p className={`${isPlp ? 'text-xs leading-tight sm:text-base sm:leading-none xl:text-sm xl:leading-tight' : 'text-base leading-none'} font-bold text-accent-dark`}>
+              <p className={`${isPlp ? 'text-xs leading-tight sm:text-base sm:leading-none xl:text-sm xl:leading-tight' : 'text-base leading-none'} font-bold shop-price text-accent-dark`}>
                 {formatPrice(product.price)}
               </p>
             </div>

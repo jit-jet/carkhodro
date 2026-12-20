@@ -194,13 +194,13 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
                         {formatPrice(product.oldPrice)}
                       </span>
                       {product.discount && (
-                        <span className="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                        <span className="shop-discount bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                           {product.discount}٪ تخفیف
                         </span>
                       )}
                     </div>
                   )}
-                  <p className="text-xl sm:text-2xl font-bold text-accent-dark [overflow-wrap:anywhere]">
+                  <p className="text-xl sm:text-2xl font-bold shop-price text-accent-dark [overflow-wrap:anywhere]">
                     {formatPrice(product.price)}
                   </p>
                 </>

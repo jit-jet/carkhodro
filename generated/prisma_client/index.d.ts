@@ -186,6 +186,11 @@ export type RetailPricing = $Result.DefaultSelection<Prisma.$RetailPricingPayloa
  */
 export type SystemSetting = $Result.DefaultSelection<Prisma.$SystemSettingPayload>
 /**
+ * Model StoreTheme
+ * 
+ */
+export type StoreTheme = $Result.DefaultSelection<Prisma.$StoreThemePayload>
+/**
  * Model RulesContent
  * Terms & rules page content — singleton row (`id = 1`), admin-edited via TipTap.
  */
@@ -911,6 +916,16 @@ export class PrismaClient<
   get systemSetting(): Prisma.SystemSettingDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.storeTheme`: Exposes CRUD operations for the **StoreTheme** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StoreThemes
+    * const storeThemes = await prisma.storeTheme.findMany()
+    * ```
+    */
+  get storeTheme(): Prisma.StoreThemeDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.rulesContent`: Exposes CRUD operations for the **RulesContent** model.
     * Example usage:
     * ```ts
@@ -1519,6 +1534,7 @@ export namespace Prisma {
     AdminActivityLog: 'AdminActivityLog',
     RetailPricing: 'RetailPricing',
     SystemSetting: 'SystemSetting',
+    StoreTheme: 'StoreTheme',
     RulesContent: 'RulesContent',
     ReturnContent: 'ReturnContent',
     SocialLink: 'SocialLink',
@@ -1547,7 +1563,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "province" | "city" | "navLink" | "footerLink" | "user" | "otpSession" | "loginTransfer" | "session" | "address" | "carBrand" | "carModel" | "partsBrand" | "category" | "product" | "stockNotification" | "productVisit" | "mobileNavItem" | "productImage" | "productCompatibility" | "review" | "cart" | "cartItem" | "wishlistItem" | "compareItem" | "postCategory" | "post" | "faq" | "siteSetting" | "seoRedirect" | "staticPageSeo" | "adminActivityLog" | "retailPricing" | "systemSetting" | "rulesContent" | "returnContent" | "socialLink" | "heroBanner" | "smsCampaign" | "shippingOption" | "order" | "orderItem" | "supportMessage" | "orderSurvey" | "priceListRequest" | "productSuggestion" | "discountCode"
+      modelProps: "province" | "city" | "navLink" | "footerLink" | "user" | "otpSession" | "loginTransfer" | "session" | "address" | "carBrand" | "carModel" | "partsBrand" | "category" | "product" | "stockNotification" | "productVisit" | "mobileNavItem" | "productImage" | "productCompatibility" | "review" | "cart" | "cartItem" | "wishlistItem" | "compareItem" | "postCategory" | "post" | "faq" | "siteSetting" | "seoRedirect" | "staticPageSeo" | "adminActivityLog" | "retailPricing" | "systemSetting" | "storeTheme" | "rulesContent" | "returnContent" | "socialLink" | "heroBanner" | "smsCampaign" | "shippingOption" | "order" | "orderItem" | "supportMessage" | "orderSurvey" | "priceListRequest" | "productSuggestion" | "discountCode"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3993,6 +4009,80 @@ export namespace Prisma {
           }
         }
       }
+      StoreTheme: {
+        payload: Prisma.$StoreThemePayload<ExtArgs>
+        fields: Prisma.StoreThemeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StoreThemeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StoreThemeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>
+          }
+          findFirst: {
+            args: Prisma.StoreThemeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StoreThemeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>
+          }
+          findMany: {
+            args: Prisma.StoreThemeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>[]
+          }
+          create: {
+            args: Prisma.StoreThemeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>
+          }
+          createMany: {
+            args: Prisma.StoreThemeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StoreThemeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>[]
+          }
+          delete: {
+            args: Prisma.StoreThemeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>
+          }
+          update: {
+            args: Prisma.StoreThemeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>
+          }
+          deleteMany: {
+            args: Prisma.StoreThemeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StoreThemeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StoreThemeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>[]
+          }
+          upsert: {
+            args: Prisma.StoreThemeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StoreThemePayload>
+          }
+          aggregate: {
+            args: Prisma.StoreThemeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStoreTheme>
+          }
+          groupBy: {
+            args: Prisma.StoreThemeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StoreThemeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StoreThemeCountArgs<ExtArgs>
+            result: $Utils.Optional<StoreThemeCountAggregateOutputType> | number
+          }
+        }
+      }
       RulesContent: {
         payload: Prisma.$RulesContentPayload<ExtArgs>
         fields: Prisma.RulesContentFieldRefs
@@ -5111,6 +5201,7 @@ export namespace Prisma {
     adminActivityLog?: AdminActivityLogOmit
     retailPricing?: RetailPricingOmit
     systemSetting?: SystemSettingOmit
+    storeTheme?: StoreThemeOmit
     rulesContent?: RulesContentOmit
     returnContent?: ReturnContentOmit
     socialLink?: SocialLinkOmit
@@ -44242,6 +44333,1014 @@ export namespace Prisma {
 
 
   /**
+   * Model StoreTheme
+   */
+
+  export type AggregateStoreTheme = {
+    _count: StoreThemeCountAggregateOutputType | null
+    _avg: StoreThemeAvgAggregateOutputType | null
+    _sum: StoreThemeSumAggregateOutputType | null
+    _min: StoreThemeMinAggregateOutputType | null
+    _max: StoreThemeMaxAggregateOutputType | null
+  }
+
+  export type StoreThemeAvgAggregateOutputType = {
+    storeId: number | null
+    revision: number | null
+  }
+
+  export type StoreThemeSumAggregateOutputType = {
+    storeId: number | null
+    revision: number | null
+  }
+
+  export type StoreThemeMinAggregateOutputType = {
+    storeId: number | null
+    revision: number | null
+  }
+
+  export type StoreThemeMaxAggregateOutputType = {
+    storeId: number | null
+    revision: number | null
+  }
+
+  export type StoreThemeCountAggregateOutputType = {
+    storeId: number
+    revision: number
+    state: number
+    _all: number
+  }
+
+
+  export type StoreThemeAvgAggregateInputType = {
+    storeId?: true
+    revision?: true
+  }
+
+  export type StoreThemeSumAggregateInputType = {
+    storeId?: true
+    revision?: true
+  }
+
+  export type StoreThemeMinAggregateInputType = {
+    storeId?: true
+    revision?: true
+  }
+
+  export type StoreThemeMaxAggregateInputType = {
+    storeId?: true
+    revision?: true
+  }
+
+  export type StoreThemeCountAggregateInputType = {
+    storeId?: true
+    revision?: true
+    state?: true
+    _all?: true
+  }
+
+  export type StoreThemeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StoreTheme to aggregate.
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StoreThemes to fetch.
+     */
+    orderBy?: StoreThemeOrderByWithRelationInput | StoreThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StoreThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StoreThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StoreThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StoreThemes
+    **/
+    _count?: true | StoreThemeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StoreThemeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StoreThemeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StoreThemeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StoreThemeMaxAggregateInputType
+  }
+
+  export type GetStoreThemeAggregateType<T extends StoreThemeAggregateArgs> = {
+        [P in keyof T & keyof AggregateStoreTheme]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStoreTheme[P]>
+      : GetScalarType<T[P], AggregateStoreTheme[P]>
+  }
+
+
+
+
+  export type StoreThemeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StoreThemeWhereInput
+    orderBy?: StoreThemeOrderByWithAggregationInput | StoreThemeOrderByWithAggregationInput[]
+    by: StoreThemeScalarFieldEnum[] | StoreThemeScalarFieldEnum
+    having?: StoreThemeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StoreThemeCountAggregateInputType | true
+    _avg?: StoreThemeAvgAggregateInputType
+    _sum?: StoreThemeSumAggregateInputType
+    _min?: StoreThemeMinAggregateInputType
+    _max?: StoreThemeMaxAggregateInputType
+  }
+
+  export type StoreThemeGroupByOutputType = {
+    storeId: number
+    revision: number
+    state: JsonValue
+    _count: StoreThemeCountAggregateOutputType | null
+    _avg: StoreThemeAvgAggregateOutputType | null
+    _sum: StoreThemeSumAggregateOutputType | null
+    _min: StoreThemeMinAggregateOutputType | null
+    _max: StoreThemeMaxAggregateOutputType | null
+  }
+
+  type GetStoreThemeGroupByPayload<T extends StoreThemeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StoreThemeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StoreThemeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StoreThemeGroupByOutputType[P]>
+            : GetScalarType<T[P], StoreThemeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StoreThemeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storeId?: boolean
+    revision?: boolean
+    state?: boolean
+  }, ExtArgs["result"]["storeTheme"]>
+
+  export type StoreThemeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storeId?: boolean
+    revision?: boolean
+    state?: boolean
+  }, ExtArgs["result"]["storeTheme"]>
+
+  export type StoreThemeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    storeId?: boolean
+    revision?: boolean
+    state?: boolean
+  }, ExtArgs["result"]["storeTheme"]>
+
+  export type StoreThemeSelectScalar = {
+    storeId?: boolean
+    revision?: boolean
+    state?: boolean
+  }
+
+  export type StoreThemeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"storeId" | "revision" | "state", ExtArgs["result"]["storeTheme"]>
+
+  export type $StoreThemePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StoreTheme"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      storeId: number
+      revision: number
+      state: Prisma.JsonValue
+    }, ExtArgs["result"]["storeTheme"]>
+    composites: {}
+  }
+
+  type StoreThemeGetPayload<S extends boolean | null | undefined | StoreThemeDefaultArgs> = $Result.GetResult<Prisma.$StoreThemePayload, S>
+
+  type StoreThemeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StoreThemeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StoreThemeCountAggregateInputType | true
+    }
+
+  export interface StoreThemeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StoreTheme'], meta: { name: 'StoreTheme' } }
+    /**
+     * Find zero or one StoreTheme that matches the filter.
+     * @param {StoreThemeFindUniqueArgs} args - Arguments to find a StoreTheme
+     * @example
+     * // Get one StoreTheme
+     * const storeTheme = await prisma.storeTheme.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StoreThemeFindUniqueArgs>(args: SelectSubset<T, StoreThemeFindUniqueArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StoreTheme that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StoreThemeFindUniqueOrThrowArgs} args - Arguments to find a StoreTheme
+     * @example
+     * // Get one StoreTheme
+     * const storeTheme = await prisma.storeTheme.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StoreThemeFindUniqueOrThrowArgs>(args: SelectSubset<T, StoreThemeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StoreTheme that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeFindFirstArgs} args - Arguments to find a StoreTheme
+     * @example
+     * // Get one StoreTheme
+     * const storeTheme = await prisma.storeTheme.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StoreThemeFindFirstArgs>(args?: SelectSubset<T, StoreThemeFindFirstArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StoreTheme that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeFindFirstOrThrowArgs} args - Arguments to find a StoreTheme
+     * @example
+     * // Get one StoreTheme
+     * const storeTheme = await prisma.storeTheme.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StoreThemeFindFirstOrThrowArgs>(args?: SelectSubset<T, StoreThemeFindFirstOrThrowArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StoreThemes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StoreThemes
+     * const storeThemes = await prisma.storeTheme.findMany()
+     * 
+     * // Get first 10 StoreThemes
+     * const storeThemes = await prisma.storeTheme.findMany({ take: 10 })
+     * 
+     * // Only select the `storeId`
+     * const storeThemeWithStoreIdOnly = await prisma.storeTheme.findMany({ select: { storeId: true } })
+     * 
+     */
+    findMany<T extends StoreThemeFindManyArgs>(args?: SelectSubset<T, StoreThemeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StoreTheme.
+     * @param {StoreThemeCreateArgs} args - Arguments to create a StoreTheme.
+     * @example
+     * // Create one StoreTheme
+     * const StoreTheme = await prisma.storeTheme.create({
+     *   data: {
+     *     // ... data to create a StoreTheme
+     *   }
+     * })
+     * 
+     */
+    create<T extends StoreThemeCreateArgs>(args: SelectSubset<T, StoreThemeCreateArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StoreThemes.
+     * @param {StoreThemeCreateManyArgs} args - Arguments to create many StoreThemes.
+     * @example
+     * // Create many StoreThemes
+     * const storeTheme = await prisma.storeTheme.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StoreThemeCreateManyArgs>(args?: SelectSubset<T, StoreThemeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StoreThemes and returns the data saved in the database.
+     * @param {StoreThemeCreateManyAndReturnArgs} args - Arguments to create many StoreThemes.
+     * @example
+     * // Create many StoreThemes
+     * const storeTheme = await prisma.storeTheme.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StoreThemes and only return the `storeId`
+     * const storeThemeWithStoreIdOnly = await prisma.storeTheme.createManyAndReturn({
+     *   select: { storeId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StoreThemeCreateManyAndReturnArgs>(args?: SelectSubset<T, StoreThemeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StoreTheme.
+     * @param {StoreThemeDeleteArgs} args - Arguments to delete one StoreTheme.
+     * @example
+     * // Delete one StoreTheme
+     * const StoreTheme = await prisma.storeTheme.delete({
+     *   where: {
+     *     // ... filter to delete one StoreTheme
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StoreThemeDeleteArgs>(args: SelectSubset<T, StoreThemeDeleteArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StoreTheme.
+     * @param {StoreThemeUpdateArgs} args - Arguments to update one StoreTheme.
+     * @example
+     * // Update one StoreTheme
+     * const storeTheme = await prisma.storeTheme.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StoreThemeUpdateArgs>(args: SelectSubset<T, StoreThemeUpdateArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StoreThemes.
+     * @param {StoreThemeDeleteManyArgs} args - Arguments to filter StoreThemes to delete.
+     * @example
+     * // Delete a few StoreThemes
+     * const { count } = await prisma.storeTheme.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StoreThemeDeleteManyArgs>(args?: SelectSubset<T, StoreThemeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StoreThemes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StoreThemes
+     * const storeTheme = await prisma.storeTheme.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StoreThemeUpdateManyArgs>(args: SelectSubset<T, StoreThemeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StoreThemes and returns the data updated in the database.
+     * @param {StoreThemeUpdateManyAndReturnArgs} args - Arguments to update many StoreThemes.
+     * @example
+     * // Update many StoreThemes
+     * const storeTheme = await prisma.storeTheme.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StoreThemes and only return the `storeId`
+     * const storeThemeWithStoreIdOnly = await prisma.storeTheme.updateManyAndReturn({
+     *   select: { storeId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StoreThemeUpdateManyAndReturnArgs>(args: SelectSubset<T, StoreThemeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StoreTheme.
+     * @param {StoreThemeUpsertArgs} args - Arguments to update or create a StoreTheme.
+     * @example
+     * // Update or create a StoreTheme
+     * const storeTheme = await prisma.storeTheme.upsert({
+     *   create: {
+     *     // ... data to create a StoreTheme
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StoreTheme we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StoreThemeUpsertArgs>(args: SelectSubset<T, StoreThemeUpsertArgs<ExtArgs>>): Prisma__StoreThemeClient<$Result.GetResult<Prisma.$StoreThemePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StoreThemes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeCountArgs} args - Arguments to filter StoreThemes to count.
+     * @example
+     * // Count the number of StoreThemes
+     * const count = await prisma.storeTheme.count({
+     *   where: {
+     *     // ... the filter for the StoreThemes we want to count
+     *   }
+     * })
+    **/
+    count<T extends StoreThemeCountArgs>(
+      args?: Subset<T, StoreThemeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StoreThemeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StoreTheme.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StoreThemeAggregateArgs>(args: Subset<T, StoreThemeAggregateArgs>): Prisma.PrismaPromise<GetStoreThemeAggregateType<T>>
+
+    /**
+     * Group by StoreTheme.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StoreThemeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StoreThemeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StoreThemeGroupByArgs['orderBy'] }
+        : { orderBy?: StoreThemeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StoreThemeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStoreThemeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StoreTheme model
+   */
+  readonly fields: StoreThemeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StoreTheme.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StoreThemeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StoreTheme model
+   */
+  interface StoreThemeFieldRefs {
+    readonly storeId: FieldRef<"StoreTheme", 'Int'>
+    readonly revision: FieldRef<"StoreTheme", 'Int'>
+    readonly state: FieldRef<"StoreTheme", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StoreTheme findUnique
+   */
+  export type StoreThemeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * Filter, which StoreTheme to fetch.
+     */
+    where: StoreThemeWhereUniqueInput
+  }
+
+  /**
+   * StoreTheme findUniqueOrThrow
+   */
+  export type StoreThemeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * Filter, which StoreTheme to fetch.
+     */
+    where: StoreThemeWhereUniqueInput
+  }
+
+  /**
+   * StoreTheme findFirst
+   */
+  export type StoreThemeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * Filter, which StoreTheme to fetch.
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StoreThemes to fetch.
+     */
+    orderBy?: StoreThemeOrderByWithRelationInput | StoreThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StoreThemes.
+     */
+    cursor?: StoreThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StoreThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StoreThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StoreThemes.
+     */
+    distinct?: StoreThemeScalarFieldEnum | StoreThemeScalarFieldEnum[]
+  }
+
+  /**
+   * StoreTheme findFirstOrThrow
+   */
+  export type StoreThemeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * Filter, which StoreTheme to fetch.
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StoreThemes to fetch.
+     */
+    orderBy?: StoreThemeOrderByWithRelationInput | StoreThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StoreThemes.
+     */
+    cursor?: StoreThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StoreThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StoreThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StoreThemes.
+     */
+    distinct?: StoreThemeScalarFieldEnum | StoreThemeScalarFieldEnum[]
+  }
+
+  /**
+   * StoreTheme findMany
+   */
+  export type StoreThemeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * Filter, which StoreThemes to fetch.
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StoreThemes to fetch.
+     */
+    orderBy?: StoreThemeOrderByWithRelationInput | StoreThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StoreThemes.
+     */
+    cursor?: StoreThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StoreThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StoreThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StoreThemes.
+     */
+    distinct?: StoreThemeScalarFieldEnum | StoreThemeScalarFieldEnum[]
+  }
+
+  /**
+   * StoreTheme create
+   */
+  export type StoreThemeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * The data needed to create a StoreTheme.
+     */
+    data: XOR<StoreThemeCreateInput, StoreThemeUncheckedCreateInput>
+  }
+
+  /**
+   * StoreTheme createMany
+   */
+  export type StoreThemeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StoreThemes.
+     */
+    data: StoreThemeCreateManyInput | StoreThemeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StoreTheme createManyAndReturn
+   */
+  export type StoreThemeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * The data used to create many StoreThemes.
+     */
+    data: StoreThemeCreateManyInput | StoreThemeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StoreTheme update
+   */
+  export type StoreThemeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * The data needed to update a StoreTheme.
+     */
+    data: XOR<StoreThemeUpdateInput, StoreThemeUncheckedUpdateInput>
+    /**
+     * Choose, which StoreTheme to update.
+     */
+    where: StoreThemeWhereUniqueInput
+  }
+
+  /**
+   * StoreTheme updateMany
+   */
+  export type StoreThemeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StoreThemes.
+     */
+    data: XOR<StoreThemeUpdateManyMutationInput, StoreThemeUncheckedUpdateManyInput>
+    /**
+     * Filter which StoreThemes to update
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * Limit how many StoreThemes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StoreTheme updateManyAndReturn
+   */
+  export type StoreThemeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * The data used to update StoreThemes.
+     */
+    data: XOR<StoreThemeUpdateManyMutationInput, StoreThemeUncheckedUpdateManyInput>
+    /**
+     * Filter which StoreThemes to update
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * Limit how many StoreThemes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StoreTheme upsert
+   */
+  export type StoreThemeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * The filter to search for the StoreTheme to update in case it exists.
+     */
+    where: StoreThemeWhereUniqueInput
+    /**
+     * In case the StoreTheme found by the `where` argument doesn't exist, create a new StoreTheme with this data.
+     */
+    create: XOR<StoreThemeCreateInput, StoreThemeUncheckedCreateInput>
+    /**
+     * In case the StoreTheme was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StoreThemeUpdateInput, StoreThemeUncheckedUpdateInput>
+  }
+
+  /**
+   * StoreTheme delete
+   */
+  export type StoreThemeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+    /**
+     * Filter which StoreTheme to delete.
+     */
+    where: StoreThemeWhereUniqueInput
+  }
+
+  /**
+   * StoreTheme deleteMany
+   */
+  export type StoreThemeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StoreThemes to delete
+     */
+    where?: StoreThemeWhereInput
+    /**
+     * Limit how many StoreThemes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StoreTheme without action
+   */
+  export type StoreThemeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StoreTheme
+     */
+    select?: StoreThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StoreTheme
+     */
+    omit?: StoreThemeOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model RulesContent
    */
 
@@ -59986,6 +61085,15 @@ export namespace Prisma {
   export type SystemSettingScalarFieldEnum = (typeof SystemSettingScalarFieldEnum)[keyof typeof SystemSettingScalarFieldEnum]
 
 
+  export const StoreThemeScalarFieldEnum: {
+    storeId: 'storeId',
+    revision: 'revision',
+    state: 'state'
+  };
+
+  export type StoreThemeScalarFieldEnum = (typeof StoreThemeScalarFieldEnum)[keyof typeof StoreThemeScalarFieldEnum]
+
+
   export const RulesContentScalarFieldEnum: {
     id: 'id',
     updatedLabel: 'updatedLabel',
@@ -60211,6 +61319,13 @@ export namespace Prisma {
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -63206,6 +64321,50 @@ export namespace Prisma {
     updatedById?: StringNullableWithAggregatesFilter<"SystemSetting"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"SystemSetting"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SystemSetting"> | Date | string
+  }
+
+  export type StoreThemeWhereInput = {
+    AND?: StoreThemeWhereInput | StoreThemeWhereInput[]
+    OR?: StoreThemeWhereInput[]
+    NOT?: StoreThemeWhereInput | StoreThemeWhereInput[]
+    storeId?: IntFilter<"StoreTheme"> | number
+    revision?: IntFilter<"StoreTheme"> | number
+    state?: JsonFilter<"StoreTheme">
+  }
+
+  export type StoreThemeOrderByWithRelationInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+    state?: SortOrder
+  }
+
+  export type StoreThemeWhereUniqueInput = Prisma.AtLeast<{
+    storeId?: number
+    AND?: StoreThemeWhereInput | StoreThemeWhereInput[]
+    OR?: StoreThemeWhereInput[]
+    NOT?: StoreThemeWhereInput | StoreThemeWhereInput[]
+    revision?: IntFilter<"StoreTheme"> | number
+    state?: JsonFilter<"StoreTheme">
+  }, "storeId">
+
+  export type StoreThemeOrderByWithAggregationInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+    state?: SortOrder
+    _count?: StoreThemeCountOrderByAggregateInput
+    _avg?: StoreThemeAvgOrderByAggregateInput
+    _max?: StoreThemeMaxOrderByAggregateInput
+    _min?: StoreThemeMinOrderByAggregateInput
+    _sum?: StoreThemeSumOrderByAggregateInput
+  }
+
+  export type StoreThemeScalarWhereWithAggregatesInput = {
+    AND?: StoreThemeScalarWhereWithAggregatesInput | StoreThemeScalarWhereWithAggregatesInput[]
+    OR?: StoreThemeScalarWhereWithAggregatesInput[]
+    NOT?: StoreThemeScalarWhereWithAggregatesInput | StoreThemeScalarWhereWithAggregatesInput[]
+    storeId?: IntWithAggregatesFilter<"StoreTheme"> | number
+    revision?: IntWithAggregatesFilter<"StoreTheme"> | number
+    state?: JsonWithAggregatesFilter<"StoreTheme">
   }
 
   export type RulesContentWhereInput = {
@@ -67212,6 +68371,48 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type StoreThemeCreateInput = {
+    storeId: number
+    revision?: number
+    state: JsonNullValueInput | InputJsonValue
+  }
+
+  export type StoreThemeUncheckedCreateInput = {
+    storeId: number
+    revision?: number
+    state: JsonNullValueInput | InputJsonValue
+  }
+
+  export type StoreThemeUpdateInput = {
+    storeId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    state?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type StoreThemeUncheckedUpdateInput = {
+    storeId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    state?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type StoreThemeCreateManyInput = {
+    storeId: number
+    revision?: number
+    state: JsonNullValueInput | InputJsonValue
+  }
+
+  export type StoreThemeUpdateManyMutationInput = {
+    storeId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    state?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type StoreThemeUncheckedUpdateManyInput = {
+    storeId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    state?: JsonNullValueInput | InputJsonValue
+  }
+
   export type RulesContentCreateInput = {
     id?: number
     updatedLabel?: string | null
@@ -70599,6 +71800,81 @@ export namespace Prisma {
 
   export type SystemSettingSumOrderByAggregateInput = {
     id?: SortOrder
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type StoreThemeCountOrderByAggregateInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+    state?: SortOrder
+  }
+
+  export type StoreThemeAvgOrderByAggregateInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+  }
+
+  export type StoreThemeMaxOrderByAggregateInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+  }
+
+  export type StoreThemeMinOrderByAggregateInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+  }
+
+  export type StoreThemeSumOrderByAggregateInput = {
+    storeId?: SortOrder
+    revision?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type RulesContentCountOrderByAggregateInput = {
@@ -74126,6 +75402,29 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAdminActivityStatusFilter<$PrismaModel>
     _max?: NestedEnumAdminActivityStatusFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumSmsTargetRoleFilter<$PrismaModel = never> = {

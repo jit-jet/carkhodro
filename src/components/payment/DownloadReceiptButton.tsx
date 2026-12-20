@@ -9,6 +9,7 @@
  * "Save as PDF". No PDF library / extra dependency required.
  */
 
+import { on } from '@/src/lib/store-theme';
 import { useStoreBrand } from '@/src/components/StoreBrand';
 import type { OrderReceiptVM } from '@/src/lib/serializers';
 import { printDocument } from '@/src/lib/native/print';
@@ -23,6 +24,9 @@ function toman(n: number) {
 }
 
 function buildReceiptHtml(receipt: OrderReceiptVM, name: string): string {
+  const shop = document.querySelector('[data-shop-theme]');
+  const primary = shop && getComputedStyle(shop).getPropertyValue('--color-accent').trim();
+  const accent = primary && /^#[a-f0-9]{6}$/i.test(primary) ? primary : '#F4C232';
   const ref = receipt.id.slice(0, 8).toUpperCase();
 
   const rows = receipt.items
@@ -47,7 +51,7 @@ function buildReceiptHtml(receipt: OrderReceiptVM, name: string): string {
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#1f2937;padding:24px;font-size:12px}
-    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #F4C232}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid ${accent}}
     .header h1{font-size:18px;font-weight:bold}
     .meta{font-size:11px;color:#6b7280;text-align:left;line-height:1.7}
     .section{margin-bottom:16px}
@@ -56,7 +60,7 @@ function buildReceiptHtml(receipt: OrderReceiptVM, name: string): string {
     .grid span{color:#6b7280}
     .grid b{color:#1f2937;font-weight:600}
     table{width:100%;border-collapse:collapse;margin-top:6px}
-    thead tr{background:#F4C232}
+    thead tr{background:${accent};color:${on(accent)}}
     th,td{padding:7px 9px;text-align:right;border-bottom:1px solid #e5e7eb}
     th{font-weight:bold}
     .totals{margin-top:12px;margin-right:auto;width:280px;font-size:12px}

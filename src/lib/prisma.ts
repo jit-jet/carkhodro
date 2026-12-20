@@ -15,6 +15,7 @@ function createClient() {
 function supportsCurrentSchema(client: PrismaClient | undefined): boolean {
   if (!client) return false
   const delegates = client as unknown as {
+    storeTheme?: { findUnique?: unknown }
     retailPricing?: { findUnique?: unknown }
     loginTransfer?: { findUnique?: unknown }
     adminActivityLog?: { count?: unknown }
@@ -23,6 +24,7 @@ function supportsCurrentSchema(client: PrismaClient | undefined): boolean {
     mobileNavItem?: { findMany?: unknown }
   }
   return (
+    typeof delegates.storeTheme?.findUnique === 'function' &&
     typeof delegates.retailPricing?.findUnique === 'function' && typeof delegates.loginTransfer?.findUnique === 'function' &&
     typeof delegates.adminActivityLog?.count === 'function' &&
     typeof delegates.systemSetting?.findUnique === 'function' &&

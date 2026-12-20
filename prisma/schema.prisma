@@ -884,6 +884,14 @@ model SystemSetting {
   @@map("system_settings")
 }
 
+model StoreTheme {
+  storeId Int @id @map("store_id")
+  revision Int @default(0)
+  state Json
+
+  @@map("store_themes")
+}
+
 /// Terms & rules page content — singleton row (`id = 1`), admin-edited via TipTap.
 model RulesContent {
   id           Int      @id @default(1)
