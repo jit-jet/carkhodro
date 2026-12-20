@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
+  deleteUser,
   updateUser,
   type AdminUserUpdateInput,
 } from "@/actions/admin-users";
@@ -71,9 +72,32 @@ export default function UserForm({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [pending, startTransition] = useTransition();
+  const [deleting, startDelete] = useTransition();
+
+  function handleDelete() {
+    if (pending || deleting) return;
+    if (!window.confirm(
+      `کاربر «${initial.firstName} ${initial.lastName}» با شماره ${phoneNumber} به‌همراه تمام سفارش‌ها، آدرس‌ها، نظرات و اطلاعات وابسته از دیتابیس فروشگاه برای همیشه حذف شود؟ این عمل قابل بازگشت نیست.`,
+    )) return;
+
+    setError("");
+    setSuccess("");
+    startDelete(async () => {
+      const result = await deleteUser(initial.id);
+      if (!result.ok) {
+        setError(result.error);
+        notify({ variant: "error", title: "خطا", description: result.error });
+        return;
+      }
+      notify({ variant: "success", title: "حذف شد", description: "کاربر و اطلاعات وابسته از دیتابیس فروشگاه حذف شدند." });
+      router.replace("/admin/users");
+      router.refresh();
+    });
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (pending || deleting) return;
     setError("");
     setSuccess("");
 
@@ -257,13 +281,18 @@ export default function UserForm({
         </div>
       </Card>
 
-      <div className="flex items-center gap-3 sticky bottom-4 z-10 bg-white/90 backdrop-blur-sm border border-gray-200/80 rounded-2xl shadow-sm px-4 py-3 w-fit">
-        <Button type="submit" disabled={pending}>
+      <div className="flex flex-wrap items-center gap-3 sticky bottom-4 z-10 bg-white/90 backdrop-blur-sm border border-gray-200/80 rounded-2xl shadow-sm px-4 py-3 w-fit">
+        <Button type="submit" disabled={pending || deleting}>
           {pending ? "در حال ذخیره…" : "ذخیره تغییرات"}
         </Button>
-        <Button type="button" variant="ghost" onClick={() => router.push("/admin/users")}>
+        <Button type="button" variant="ghost" disabled={pending || deleting} onClick={() => router.push("/admin/users")}>
           بازگشت
         </Button>
+        {initial.role !== 'ADMIN' && initial.role !== 'SUPPORT' && (
+          <Button type="button" variant="danger" disabled={pending || deleting} onClick={handleDelete}>
+            {deleting ? "در حال حذف…" : "حذف کاربر"}
+          </Button>
+        )}
       </div>
     </form>
   );

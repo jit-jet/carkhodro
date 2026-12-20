@@ -23,6 +23,7 @@ import type { UserRole } from '@/generated/prisma_client';
 import { pushContactToHesabfa } from '@/src/lib/hesabfa/contacts';
 import { runHesabfaBackground } from '@/src/lib/hesabfa/sync';
 import { queueCustomerNotification } from '@/src/lib/customer-notification';
+import { deleteUserData } from '@/src/lib/delete-user-data';
 
 export interface AdminUserListItemVM {
   id: string;
@@ -313,6 +314,22 @@ export async function updateUser(
     if (target.role === 'WHOLESALE_PENDING' && input.role === 'RETAIL') {
       queueCustomerNotification('WHOLESALE_REJECTED', userId);
     }
+    revalidatePath('/admin', 'layout');
+    revalidatePath('/', 'layout');
+    return ok(undefined);
+  });
+}
+
+export async function deleteUser(userId: string): Promise<ActionResult> {
+  return runMutation('deleteUser', async () => {
+    const admin = await getCurrentAdmin();
+    if (!admin) return fail('دسترسی مجاز نیست.');
+
+    const result = await prisma.$transaction((tx) => deleteUserData(tx, userId));
+    if (result === 'not-found') return fail('کاربر پیدا نشد.');
+    if (result === 'protected') return fail('حساب مدیران و پشتیبانان از این بخش قابل حذف نیست.');
+    if (result === 'changed') return fail('اطلاعات کاربر هم‌زمان تغییر کرده است. صفحه را تازه‌سازی کنید.');
+
     revalidatePath('/admin', 'layout');
     revalidatePath('/', 'layout');
     return ok(undefined);
