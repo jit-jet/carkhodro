@@ -11,7 +11,7 @@
  * clear a stale cookie via `/api/auth/clear-session`.
  */
 
-import { storeForHost, storeOrigin } from '@/src/lib/storefront';
+import { storeForHost, storeOrigin, stores } from '@/src/lib/storefront';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
@@ -106,8 +106,17 @@ export async function proxy(request: NextRequest) {
       ? await prisma.product.findFirst({ where: { id: key, isActive: true }, select: { id: true } })
       : await prisma.post.findFirst({ where: { slug: key, isPublished: true }, select: { id: true } }));
     if (!match) {
-      return NextResponse.rewrite(new URL('/missing-catalog-entry', request.url), {
-        status: 404, headers: { 'X-Robots-Tag': 'noindex' },
+      // A rewrite to request.url can send HTTPS to the HTTP-only upstream behind Caddy.
+      const name = stores[store].name;
+      const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex"><title>صفحه پیدا نشد | ${name}</title>
+        <style>body{font:1rem/2 Tahoma,sans-serif;text-align:center;margin:15vh auto;padding:1rem;color:#203043}a{color:#075ca4;margin:0 1rem}</style>
+        </head><body><main><h1>صفحه پیدا نشد</h1><p>این صفحه در ${name} در دسترس نیست.</p>
+        <a href="/">صفحه اصلی</a><a href="/products">مشاهده محصولات</a></main></body></html>`;
+      return new NextResponse(request.method === 'HEAD' ? null : html, {
+        status: 404,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' },
       });
     }
   }
