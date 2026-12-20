@@ -146,6 +146,7 @@ export const config = {
     '/admin/:path*',
     '/login',
     '/signup',
-    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|storage/|icons/|fonts/).*)',
+    // The image optimizer reads these public assets internally without a storefront Host.
+    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|storage/|icons/|fonts/|tempt/|logo[.]png$|tranrse-car[.]png$).*)',
   ],
 };
