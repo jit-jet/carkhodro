@@ -2,6 +2,7 @@ export const ADMIN_ACTION_LABELS: Record<string, string> = {
   adminLogin: 'ورود مدیر', adminLogout: 'خروج مدیر',
   createProduct: 'ایجاد محصول', updateProduct: 'ویرایش محصول', deleteProduct: 'حذف محصول',
   permanentlyDeleteProduct: 'حذف دائمی محصول', reactivateProduct: 'فعال‌سازی مجدد محصول',
+  saveDefaultMarkup: 'تنظیم اختلاف قیمت محصولات جدید', applyMarkup: 'اعمال اختلاف قیمت تک و عمده',
   bulkUpdateProducts: 'ویرایش گروهی محصولات', uploadProductImage: 'بارگذاری تصویر محصول',
   updateOrderStatusAdmin: 'تغییر وضعیت سفارش', updateOrderAdmin: 'ویرایش سفارش',
   updateUser: 'ویرایش کاربر', setUserActive: 'تغییر وضعیت کاربر', updateUserRole: 'تغییر نقش کاربر',

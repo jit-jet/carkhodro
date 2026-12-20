@@ -10,6 +10,7 @@
  * so they need their own pure-`use server` module.
  */
 
+import { defaultRetailMarkup } from '@/src/lib/retail-pricing';
 import { updateTag } from 'next/cache';
 import type { Prisma } from '@/generated/prisma_client';
 import { prisma } from '@/src/lib/prisma';
@@ -147,7 +148,7 @@ export async function createProduct(
     if (cashDiscountPct === null) {
       return fail('درصد تخفیف نقدی باید بین ۰ تا ۱۰۰ باشد.');
     }
-    const retailPriceDiffPct = input.retailPriceDiffPct ?? 25;
+    const retailPriceDiffPct = input.retailPriceDiffPct ?? await defaultRetailMarkup();
     const retailDiscountPct = input.retailDiscountPct ?? 0;
 
     let saved;

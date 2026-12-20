@@ -2,6 +2,7 @@
  * Two-way product sync between the local catalogue and Hesabfa items.
  */
 
+import { defaultRetailMarkup } from '@/src/lib/retail-pricing';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { tags } from '@/actions/cache-tags';
@@ -245,7 +246,7 @@ export async function syncProductsFromHesabfa(items: HesabfaItem[]): Promise<Pro
 
   // 4) Bulk create for brand-new items.
   if (toCreate.length > 0) {
-    const fallbackBrandId = await getFallbackBrandId();
+    const [fallbackBrandId, retailPriceDiffPct] = await Promise.all([getFallbackBrandId(), defaultRetailMarkup()]);
 
     for (let i = 0; i < toCreate.length; i += CREATE_CHUNK) {
       const chunk = toCreate.slice(i, i + CREATE_CHUNK);
@@ -257,6 +258,7 @@ export async function syncProductsFromHesabfa(items: HesabfaItem[]): Promise<Pro
           hesabfaId: item.hesabfaId ?? null,
           categoryId: resolveCategoryId(item.nodeFamily, categoryMap, fallbackCategoryId),
           partsBrandId: fallbackBrandId,
+          retailPriceDiffPct,
           wholesalePrice: item.wholesalePrice,
           buyPrice: item.buyPrice,
           stock: item.stock,

@@ -1,3 +1,5 @@
+import { connection } from 'next/server';
+import { defaultRetailMarkup } from "@/src/lib/retail-pricing";
 import type { Metadata } from "next";
 import { getCategoriesAdmin } from "@/actions/categories";
 import { getPartsBrandsAdmin, getCarModelsAdmin } from "@/actions/brands";
@@ -7,10 +9,12 @@ import ProductForm from "@/src/components/admin/ProductForm";
 export const metadata: Metadata = { title: "محصول جدید | پنل مدیریت" };
 
 export default async function NewProductPage() {
-  const [categories, partsBrands, carModels] = await Promise.all([
+  await connection();
+  const [categories, partsBrands, carModels, retailPriceDiffPct] = await Promise.all([
     getCategoriesAdmin(),
     getPartsBrandsAdmin(),
     getCarModelsAdmin(),
+    defaultRetailMarkup(),
   ]);
 
   return (
@@ -26,7 +30,7 @@ export default async function NewProductPage() {
           wholesalePrice: 0,
           buyPrice: null,
           cashDiscountPct: 0,
-          retailPriceDiffPct: 25,
+          retailPriceDiffPct,
           retailDiscountPct: 0,
           origin: "",
           unit: "عدد",

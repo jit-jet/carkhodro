@@ -175,6 +175,11 @@ export type StaticPageSeo = $Result.DefaultSelection<Prisma.$StaticPageSeoPayloa
  */
 export type AdminActivityLog = $Result.DefaultSelection<Prisma.$AdminActivityLogPayload>
 /**
+ * Model RetailPricing
+ * 
+ */
+export type RetailPricing = $Result.DefaultSelection<Prisma.$RetailPricingPayload>
+/**
  * Model SystemSetting
  * Encrypted integration configuration. The application only ever decrypts
  * this singleton inside its server-only settings DAL.
@@ -886,6 +891,16 @@ export class PrismaClient<
   get adminActivityLog(): Prisma.AdminActivityLogDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.retailPricing`: Exposes CRUD operations for the **RetailPricing** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RetailPricings
+    * const retailPricings = await prisma.retailPricing.findMany()
+    * ```
+    */
+  get retailPricing(): Prisma.RetailPricingDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.systemSetting`: Exposes CRUD operations for the **SystemSetting** model.
     * Example usage:
     * ```ts
@@ -1502,6 +1517,7 @@ export namespace Prisma {
     SeoRedirect: 'SeoRedirect',
     StaticPageSeo: 'StaticPageSeo',
     AdminActivityLog: 'AdminActivityLog',
+    RetailPricing: 'RetailPricing',
     SystemSetting: 'SystemSetting',
     RulesContent: 'RulesContent',
     ReturnContent: 'ReturnContent',
@@ -1531,7 +1547,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "province" | "city" | "navLink" | "footerLink" | "user" | "otpSession" | "loginTransfer" | "session" | "address" | "carBrand" | "carModel" | "partsBrand" | "category" | "product" | "stockNotification" | "productVisit" | "mobileNavItem" | "productImage" | "productCompatibility" | "review" | "cart" | "cartItem" | "wishlistItem" | "compareItem" | "postCategory" | "post" | "faq" | "siteSetting" | "seoRedirect" | "staticPageSeo" | "adminActivityLog" | "systemSetting" | "rulesContent" | "returnContent" | "socialLink" | "heroBanner" | "smsCampaign" | "shippingOption" | "order" | "orderItem" | "supportMessage" | "orderSurvey" | "priceListRequest" | "productSuggestion" | "discountCode"
+      modelProps: "province" | "city" | "navLink" | "footerLink" | "user" | "otpSession" | "loginTransfer" | "session" | "address" | "carBrand" | "carModel" | "partsBrand" | "category" | "product" | "stockNotification" | "productVisit" | "mobileNavItem" | "productImage" | "productCompatibility" | "review" | "cart" | "cartItem" | "wishlistItem" | "compareItem" | "postCategory" | "post" | "faq" | "siteSetting" | "seoRedirect" | "staticPageSeo" | "adminActivityLog" | "retailPricing" | "systemSetting" | "rulesContent" | "returnContent" | "socialLink" | "heroBanner" | "smsCampaign" | "shippingOption" | "order" | "orderItem" | "supportMessage" | "orderSurvey" | "priceListRequest" | "productSuggestion" | "discountCode"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3829,6 +3845,80 @@ export namespace Prisma {
           }
         }
       }
+      RetailPricing: {
+        payload: Prisma.$RetailPricingPayload<ExtArgs>
+        fields: Prisma.RetailPricingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RetailPricingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RetailPricingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>
+          }
+          findFirst: {
+            args: Prisma.RetailPricingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RetailPricingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>
+          }
+          findMany: {
+            args: Prisma.RetailPricingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>[]
+          }
+          create: {
+            args: Prisma.RetailPricingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>
+          }
+          createMany: {
+            args: Prisma.RetailPricingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RetailPricingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>[]
+          }
+          delete: {
+            args: Prisma.RetailPricingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>
+          }
+          update: {
+            args: Prisma.RetailPricingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>
+          }
+          deleteMany: {
+            args: Prisma.RetailPricingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RetailPricingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RetailPricingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>[]
+          }
+          upsert: {
+            args: Prisma.RetailPricingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RetailPricingPayload>
+          }
+          aggregate: {
+            args: Prisma.RetailPricingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRetailPricing>
+          }
+          groupBy: {
+            args: Prisma.RetailPricingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RetailPricingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RetailPricingCountArgs<ExtArgs>
+            result: $Utils.Optional<RetailPricingCountAggregateOutputType> | number
+          }
+        }
+      }
       SystemSetting: {
         payload: Prisma.$SystemSettingPayload<ExtArgs>
         fields: Prisma.SystemSettingFieldRefs
@@ -5019,6 +5109,7 @@ export namespace Prisma {
     seoRedirect?: SeoRedirectOmit
     staticPageSeo?: StaticPageSeoOmit
     adminActivityLog?: AdminActivityLogOmit
+    retailPricing?: RetailPricingOmit
     systemSetting?: SystemSettingOmit
     rulesContent?: RulesContentOmit
     returnContent?: ReturnContentOmit
@@ -42118,6 +42209,1005 @@ export namespace Prisma {
 
 
   /**
+   * Model RetailPricing
+   */
+
+  export type AggregateRetailPricing = {
+    _count: RetailPricingCountAggregateOutputType | null
+    _avg: RetailPricingAvgAggregateOutputType | null
+    _sum: RetailPricingSumAggregateOutputType | null
+    _min: RetailPricingMinAggregateOutputType | null
+    _max: RetailPricingMaxAggregateOutputType | null
+  }
+
+  export type RetailPricingAvgAggregateOutputType = {
+    id: number | null
+    defaultMarkup: Decimal | null
+  }
+
+  export type RetailPricingSumAggregateOutputType = {
+    id: number | null
+    defaultMarkup: Decimal | null
+  }
+
+  export type RetailPricingMinAggregateOutputType = {
+    id: number | null
+    defaultMarkup: Decimal | null
+  }
+
+  export type RetailPricingMaxAggregateOutputType = {
+    id: number | null
+    defaultMarkup: Decimal | null
+  }
+
+  export type RetailPricingCountAggregateOutputType = {
+    id: number
+    defaultMarkup: number
+    _all: number
+  }
+
+
+  export type RetailPricingAvgAggregateInputType = {
+    id?: true
+    defaultMarkup?: true
+  }
+
+  export type RetailPricingSumAggregateInputType = {
+    id?: true
+    defaultMarkup?: true
+  }
+
+  export type RetailPricingMinAggregateInputType = {
+    id?: true
+    defaultMarkup?: true
+  }
+
+  export type RetailPricingMaxAggregateInputType = {
+    id?: true
+    defaultMarkup?: true
+  }
+
+  export type RetailPricingCountAggregateInputType = {
+    id?: true
+    defaultMarkup?: true
+    _all?: true
+  }
+
+  export type RetailPricingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPricing to aggregate.
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPricings to fetch.
+     */
+    orderBy?: RetailPricingOrderByWithRelationInput | RetailPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RetailPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RetailPricings
+    **/
+    _count?: true | RetailPricingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RetailPricingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RetailPricingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RetailPricingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RetailPricingMaxAggregateInputType
+  }
+
+  export type GetRetailPricingAggregateType<T extends RetailPricingAggregateArgs> = {
+        [P in keyof T & keyof AggregateRetailPricing]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRetailPricing[P]>
+      : GetScalarType<T[P], AggregateRetailPricing[P]>
+  }
+
+
+
+
+  export type RetailPricingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RetailPricingWhereInput
+    orderBy?: RetailPricingOrderByWithAggregationInput | RetailPricingOrderByWithAggregationInput[]
+    by: RetailPricingScalarFieldEnum[] | RetailPricingScalarFieldEnum
+    having?: RetailPricingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RetailPricingCountAggregateInputType | true
+    _avg?: RetailPricingAvgAggregateInputType
+    _sum?: RetailPricingSumAggregateInputType
+    _min?: RetailPricingMinAggregateInputType
+    _max?: RetailPricingMaxAggregateInputType
+  }
+
+  export type RetailPricingGroupByOutputType = {
+    id: number
+    defaultMarkup: Decimal
+    _count: RetailPricingCountAggregateOutputType | null
+    _avg: RetailPricingAvgAggregateOutputType | null
+    _sum: RetailPricingSumAggregateOutputType | null
+    _min: RetailPricingMinAggregateOutputType | null
+    _max: RetailPricingMaxAggregateOutputType | null
+  }
+
+  type GetRetailPricingGroupByPayload<T extends RetailPricingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RetailPricingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RetailPricingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RetailPricingGroupByOutputType[P]>
+            : GetScalarType<T[P], RetailPricingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RetailPricingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    defaultMarkup?: boolean
+  }, ExtArgs["result"]["retailPricing"]>
+
+  export type RetailPricingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    defaultMarkup?: boolean
+  }, ExtArgs["result"]["retailPricing"]>
+
+  export type RetailPricingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    defaultMarkup?: boolean
+  }, ExtArgs["result"]["retailPricing"]>
+
+  export type RetailPricingSelectScalar = {
+    id?: boolean
+    defaultMarkup?: boolean
+  }
+
+  export type RetailPricingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "defaultMarkup", ExtArgs["result"]["retailPricing"]>
+
+  export type $RetailPricingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RetailPricing"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      defaultMarkup: Prisma.Decimal
+    }, ExtArgs["result"]["retailPricing"]>
+    composites: {}
+  }
+
+  type RetailPricingGetPayload<S extends boolean | null | undefined | RetailPricingDefaultArgs> = $Result.GetResult<Prisma.$RetailPricingPayload, S>
+
+  type RetailPricingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RetailPricingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RetailPricingCountAggregateInputType | true
+    }
+
+  export interface RetailPricingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RetailPricing'], meta: { name: 'RetailPricing' } }
+    /**
+     * Find zero or one RetailPricing that matches the filter.
+     * @param {RetailPricingFindUniqueArgs} args - Arguments to find a RetailPricing
+     * @example
+     * // Get one RetailPricing
+     * const retailPricing = await prisma.retailPricing.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RetailPricingFindUniqueArgs>(args: SelectSubset<T, RetailPricingFindUniqueArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RetailPricing that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RetailPricingFindUniqueOrThrowArgs} args - Arguments to find a RetailPricing
+     * @example
+     * // Get one RetailPricing
+     * const retailPricing = await prisma.retailPricing.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RetailPricingFindUniqueOrThrowArgs>(args: SelectSubset<T, RetailPricingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPricing that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingFindFirstArgs} args - Arguments to find a RetailPricing
+     * @example
+     * // Get one RetailPricing
+     * const retailPricing = await prisma.retailPricing.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RetailPricingFindFirstArgs>(args?: SelectSubset<T, RetailPricingFindFirstArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RetailPricing that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingFindFirstOrThrowArgs} args - Arguments to find a RetailPricing
+     * @example
+     * // Get one RetailPricing
+     * const retailPricing = await prisma.retailPricing.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RetailPricingFindFirstOrThrowArgs>(args?: SelectSubset<T, RetailPricingFindFirstOrThrowArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RetailPricings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RetailPricings
+     * const retailPricings = await prisma.retailPricing.findMany()
+     * 
+     * // Get first 10 RetailPricings
+     * const retailPricings = await prisma.retailPricing.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const retailPricingWithIdOnly = await prisma.retailPricing.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RetailPricingFindManyArgs>(args?: SelectSubset<T, RetailPricingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RetailPricing.
+     * @param {RetailPricingCreateArgs} args - Arguments to create a RetailPricing.
+     * @example
+     * // Create one RetailPricing
+     * const RetailPricing = await prisma.retailPricing.create({
+     *   data: {
+     *     // ... data to create a RetailPricing
+     *   }
+     * })
+     * 
+     */
+    create<T extends RetailPricingCreateArgs>(args: SelectSubset<T, RetailPricingCreateArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RetailPricings.
+     * @param {RetailPricingCreateManyArgs} args - Arguments to create many RetailPricings.
+     * @example
+     * // Create many RetailPricings
+     * const retailPricing = await prisma.retailPricing.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RetailPricingCreateManyArgs>(args?: SelectSubset<T, RetailPricingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RetailPricings and returns the data saved in the database.
+     * @param {RetailPricingCreateManyAndReturnArgs} args - Arguments to create many RetailPricings.
+     * @example
+     * // Create many RetailPricings
+     * const retailPricing = await prisma.retailPricing.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RetailPricings and only return the `id`
+     * const retailPricingWithIdOnly = await prisma.retailPricing.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RetailPricingCreateManyAndReturnArgs>(args?: SelectSubset<T, RetailPricingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RetailPricing.
+     * @param {RetailPricingDeleteArgs} args - Arguments to delete one RetailPricing.
+     * @example
+     * // Delete one RetailPricing
+     * const RetailPricing = await prisma.retailPricing.delete({
+     *   where: {
+     *     // ... filter to delete one RetailPricing
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RetailPricingDeleteArgs>(args: SelectSubset<T, RetailPricingDeleteArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RetailPricing.
+     * @param {RetailPricingUpdateArgs} args - Arguments to update one RetailPricing.
+     * @example
+     * // Update one RetailPricing
+     * const retailPricing = await prisma.retailPricing.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RetailPricingUpdateArgs>(args: SelectSubset<T, RetailPricingUpdateArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RetailPricings.
+     * @param {RetailPricingDeleteManyArgs} args - Arguments to filter RetailPricings to delete.
+     * @example
+     * // Delete a few RetailPricings
+     * const { count } = await prisma.retailPricing.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RetailPricingDeleteManyArgs>(args?: SelectSubset<T, RetailPricingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPricings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RetailPricings
+     * const retailPricing = await prisma.retailPricing.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RetailPricingUpdateManyArgs>(args: SelectSubset<T, RetailPricingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RetailPricings and returns the data updated in the database.
+     * @param {RetailPricingUpdateManyAndReturnArgs} args - Arguments to update many RetailPricings.
+     * @example
+     * // Update many RetailPricings
+     * const retailPricing = await prisma.retailPricing.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RetailPricings and only return the `id`
+     * const retailPricingWithIdOnly = await prisma.retailPricing.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RetailPricingUpdateManyAndReturnArgs>(args: SelectSubset<T, RetailPricingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RetailPricing.
+     * @param {RetailPricingUpsertArgs} args - Arguments to update or create a RetailPricing.
+     * @example
+     * // Update or create a RetailPricing
+     * const retailPricing = await prisma.retailPricing.upsert({
+     *   create: {
+     *     // ... data to create a RetailPricing
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RetailPricing we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RetailPricingUpsertArgs>(args: SelectSubset<T, RetailPricingUpsertArgs<ExtArgs>>): Prisma__RetailPricingClient<$Result.GetResult<Prisma.$RetailPricingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RetailPricings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingCountArgs} args - Arguments to filter RetailPricings to count.
+     * @example
+     * // Count the number of RetailPricings
+     * const count = await prisma.retailPricing.count({
+     *   where: {
+     *     // ... the filter for the RetailPricings we want to count
+     *   }
+     * })
+    **/
+    count<T extends RetailPricingCountArgs>(
+      args?: Subset<T, RetailPricingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RetailPricingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RetailPricing.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RetailPricingAggregateArgs>(args: Subset<T, RetailPricingAggregateArgs>): Prisma.PrismaPromise<GetRetailPricingAggregateType<T>>
+
+    /**
+     * Group by RetailPricing.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RetailPricingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RetailPricingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RetailPricingGroupByArgs['orderBy'] }
+        : { orderBy?: RetailPricingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RetailPricingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRetailPricingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RetailPricing model
+   */
+  readonly fields: RetailPricingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RetailPricing.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RetailPricingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RetailPricing model
+   */
+  interface RetailPricingFieldRefs {
+    readonly id: FieldRef<"RetailPricing", 'Int'>
+    readonly defaultMarkup: FieldRef<"RetailPricing", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RetailPricing findUnique
+   */
+  export type RetailPricingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPricing to fetch.
+     */
+    where: RetailPricingWhereUniqueInput
+  }
+
+  /**
+   * RetailPricing findUniqueOrThrow
+   */
+  export type RetailPricingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPricing to fetch.
+     */
+    where: RetailPricingWhereUniqueInput
+  }
+
+  /**
+   * RetailPricing findFirst
+   */
+  export type RetailPricingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPricing to fetch.
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPricings to fetch.
+     */
+    orderBy?: RetailPricingOrderByWithRelationInput | RetailPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPricings.
+     */
+    cursor?: RetailPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPricings.
+     */
+    distinct?: RetailPricingScalarFieldEnum | RetailPricingScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPricing findFirstOrThrow
+   */
+  export type RetailPricingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPricing to fetch.
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPricings to fetch.
+     */
+    orderBy?: RetailPricingOrderByWithRelationInput | RetailPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RetailPricings.
+     */
+    cursor?: RetailPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPricings.
+     */
+    distinct?: RetailPricingScalarFieldEnum | RetailPricingScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPricing findMany
+   */
+  export type RetailPricingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * Filter, which RetailPricings to fetch.
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RetailPricings to fetch.
+     */
+    orderBy?: RetailPricingOrderByWithRelationInput | RetailPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RetailPricings.
+     */
+    cursor?: RetailPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RetailPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RetailPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RetailPricings.
+     */
+    distinct?: RetailPricingScalarFieldEnum | RetailPricingScalarFieldEnum[]
+  }
+
+  /**
+   * RetailPricing create
+   */
+  export type RetailPricingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * The data needed to create a RetailPricing.
+     */
+    data?: XOR<RetailPricingCreateInput, RetailPricingUncheckedCreateInput>
+  }
+
+  /**
+   * RetailPricing createMany
+   */
+  export type RetailPricingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RetailPricings.
+     */
+    data: RetailPricingCreateManyInput | RetailPricingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPricing createManyAndReturn
+   */
+  export type RetailPricingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * The data used to create many RetailPricings.
+     */
+    data: RetailPricingCreateManyInput | RetailPricingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RetailPricing update
+   */
+  export type RetailPricingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * The data needed to update a RetailPricing.
+     */
+    data: XOR<RetailPricingUpdateInput, RetailPricingUncheckedUpdateInput>
+    /**
+     * Choose, which RetailPricing to update.
+     */
+    where: RetailPricingWhereUniqueInput
+  }
+
+  /**
+   * RetailPricing updateMany
+   */
+  export type RetailPricingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RetailPricings.
+     */
+    data: XOR<RetailPricingUpdateManyMutationInput, RetailPricingUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPricings to update
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * Limit how many RetailPricings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPricing updateManyAndReturn
+   */
+  export type RetailPricingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * The data used to update RetailPricings.
+     */
+    data: XOR<RetailPricingUpdateManyMutationInput, RetailPricingUncheckedUpdateManyInput>
+    /**
+     * Filter which RetailPricings to update
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * Limit how many RetailPricings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPricing upsert
+   */
+  export type RetailPricingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * The filter to search for the RetailPricing to update in case it exists.
+     */
+    where: RetailPricingWhereUniqueInput
+    /**
+     * In case the RetailPricing found by the `where` argument doesn't exist, create a new RetailPricing with this data.
+     */
+    create: XOR<RetailPricingCreateInput, RetailPricingUncheckedCreateInput>
+    /**
+     * In case the RetailPricing was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RetailPricingUpdateInput, RetailPricingUncheckedUpdateInput>
+  }
+
+  /**
+   * RetailPricing delete
+   */
+  export type RetailPricingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+    /**
+     * Filter which RetailPricing to delete.
+     */
+    where: RetailPricingWhereUniqueInput
+  }
+
+  /**
+   * RetailPricing deleteMany
+   */
+  export type RetailPricingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RetailPricings to delete
+     */
+    where?: RetailPricingWhereInput
+    /**
+     * Limit how many RetailPricings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RetailPricing without action
+   */
+  export type RetailPricingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RetailPricing
+     */
+    select?: RetailPricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RetailPricing
+     */
+    omit?: RetailPricingOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model SystemSetting
    */
 
@@ -58877,6 +59967,14 @@ export namespace Prisma {
   export type AdminActivityLogScalarFieldEnum = (typeof AdminActivityLogScalarFieldEnum)[keyof typeof AdminActivityLogScalarFieldEnum]
 
 
+  export const RetailPricingScalarFieldEnum: {
+    id: 'id',
+    defaultMarkup: 'defaultMarkup'
+  };
+
+  export type RetailPricingScalarFieldEnum = (typeof RetailPricingScalarFieldEnum)[keyof typeof RetailPricingScalarFieldEnum]
+
+
   export const SystemSettingScalarFieldEnum: {
     id: 'id',
     encryptedConfig: 'encryptedConfig',
@@ -62015,6 +63113,45 @@ export namespace Prisma {
     userAgent?: StringNullableWithAggregatesFilter<"AdminActivityLog"> | string | null
     metadata?: JsonNullableWithAggregatesFilter<"AdminActivityLog">
     createdAt?: DateTimeWithAggregatesFilter<"AdminActivityLog"> | Date | string
+  }
+
+  export type RetailPricingWhereInput = {
+    AND?: RetailPricingWhereInput | RetailPricingWhereInput[]
+    OR?: RetailPricingWhereInput[]
+    NOT?: RetailPricingWhereInput | RetailPricingWhereInput[]
+    id?: IntFilter<"RetailPricing"> | number
+    defaultMarkup?: DecimalFilter<"RetailPricing"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingOrderByWithRelationInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
+  }
+
+  export type RetailPricingWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RetailPricingWhereInput | RetailPricingWhereInput[]
+    OR?: RetailPricingWhereInput[]
+    NOT?: RetailPricingWhereInput | RetailPricingWhereInput[]
+    defaultMarkup?: DecimalFilter<"RetailPricing"> | Decimal | DecimalJsLike | number | string
+  }, "id">
+
+  export type RetailPricingOrderByWithAggregationInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
+    _count?: RetailPricingCountOrderByAggregateInput
+    _avg?: RetailPricingAvgOrderByAggregateInput
+    _max?: RetailPricingMaxOrderByAggregateInput
+    _min?: RetailPricingMinOrderByAggregateInput
+    _sum?: RetailPricingSumOrderByAggregateInput
+  }
+
+  export type RetailPricingScalarWhereWithAggregatesInput = {
+    AND?: RetailPricingScalarWhereWithAggregatesInput | RetailPricingScalarWhereWithAggregatesInput[]
+    OR?: RetailPricingScalarWhereWithAggregatesInput[]
+    NOT?: RetailPricingScalarWhereWithAggregatesInput | RetailPricingScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RetailPricing"> | number
+    defaultMarkup?: DecimalWithAggregatesFilter<"RetailPricing"> | Decimal | DecimalJsLike | number | string
   }
 
   export type SystemSettingWhereInput = {
@@ -65984,6 +67121,41 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RetailPricingCreateInput = {
+    id?: number
+    defaultMarkup?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingUncheckedCreateInput = {
+    id?: number
+    defaultMarkup?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    defaultMarkup?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    defaultMarkup?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingCreateManyInput = {
+    id?: number
+    defaultMarkup?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    defaultMarkup?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type RetailPricingUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    defaultMarkup?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
   export type SystemSettingCreateInput = {
     id?: number
     encryptedConfig: string
@@ -69370,6 +70542,31 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAdminActivityStatusFilter<$PrismaModel>
     _max?: NestedEnumAdminActivityStatusFilter<$PrismaModel>
+  }
+
+  export type RetailPricingCountOrderByAggregateInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
+  }
+
+  export type RetailPricingAvgOrderByAggregateInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
+  }
+
+  export type RetailPricingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
+  }
+
+  export type RetailPricingMinOrderByAggregateInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
+  }
+
+  export type RetailPricingSumOrderByAggregateInput = {
+    id?: SortOrder
+    defaultMarkup?: SortOrder
   }
 
   export type SystemSettingCountOrderByAggregateInput = {

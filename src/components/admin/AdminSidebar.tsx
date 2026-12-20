@@ -65,6 +65,7 @@ const NAV_SECTIONS: NavSection[] = [
     icon: "sales",
     items: [
       { href: "/admin/products", label: "محصولات و قیمت‌گذاری", icon: "box" },
+      { href: "/admin/retail-pricing", label: "اختلاف قیمت تک و عمده", icon: "discount" },
       { href: "/admin/categories", label: "دسته‌بندی‌ها", icon: "category" },
       { href: "/admin/brands", label: "برندها و خودروها", icon: "car" },
       { href: "/admin/orders", label: "سفارشات و فاکتورها", icon: "orders" },

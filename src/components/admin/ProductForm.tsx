@@ -233,7 +233,8 @@ export default function ProductForm({
       wholesalePrice: Number(wholesalePrice),
       buyPrice: buyPrice.trim() === "" ? null : Number(buyPrice),
       cashDiscountPct: Number(cashDiscountPct),
-      retailPriceDiffPct: Number(retailPriceDiffPct),
+      retailPriceDiffPct: !isEditing && Number(retailPriceDiffPct) === initial.retailPriceDiffPct
+        ? undefined : Number(retailPriceDiffPct),
       retailDiscountPct: Number(retailDiscountPct),
       origin: origin || null,
       unit: unit.trim() || "عدد",
@@ -527,7 +528,8 @@ export default function ProductForm({
             <Input
               type="number"
               min={0}
-              max={1000}
+              max={999.99}
+              step={0.01}
               value={retailPriceDiffPct}
               onChange={(e) => setRetailPriceDiffPct(e.target.value)}
               required

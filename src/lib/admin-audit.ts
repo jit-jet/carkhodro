@@ -22,7 +22,7 @@ export const AUDITED_ADMIN_ACTIONS = new Set([
   'createPostCategory', 'updatePostCategory', 'deletePostCategory',
   'createPost', 'updatePost', 'setPostPublished', 'deletePost',
   'createProduct', 'updateProduct', 'deleteProduct', 'permanentlyDeleteProduct',
-  'reactivateProduct', 'bulkUpdateProducts', 'uploadProductImage',
+  'saveDefaultMarkup', 'applyMarkup', 'reactivateProduct', 'bulkUpdateProducts', 'uploadProductImage',
   'updateRulesContent', 'updateReturnContent', 'updateSiteSettings',
   'createShippingOption', 'updateShippingOption', 'deleteShippingOption',
   'sendMarketingSms',

@@ -865,6 +865,13 @@ model AdminActivityLog {
   @@map("admin_activity_logs")
 }
 
+model RetailPricing {
+  id            Int     @id @default(1)
+  defaultMarkup Decimal @default(25) @map("default_markup") @db.Decimal(5, 2)
+
+  @@map("retail_pricing")
+}
+
 /// Encrypted integration configuration. The application only ever decrypts
 /// this singleton inside its server-only settings DAL.
 model SystemSetting {

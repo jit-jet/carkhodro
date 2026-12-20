@@ -514,6 +514,11 @@ exports.Prisma.AdminActivityLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.RetailPricingScalarFieldEnum = {
+  id: 'id',
+  defaultMarkup: 'defaultMarkup'
+};
+
 exports.Prisma.SystemSettingScalarFieldEnum = {
   id: 'id',
   encryptedConfig: 'encryptedConfig',
@@ -843,6 +848,7 @@ exports.Prisma.ModelName = {
   SeoRedirect: 'SeoRedirect',
   StaticPageSeo: 'StaticPageSeo',
   AdminActivityLog: 'AdminActivityLog',
+  RetailPricing: 'RetailPricing',
   SystemSetting: 'SystemSetting',
   RulesContent: 'RulesContent',
   ReturnContent: 'ReturnContent',
