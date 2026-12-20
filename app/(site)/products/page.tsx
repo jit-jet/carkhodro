@@ -47,9 +47,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const page = policy.page > 1 ? ' | صفحه ' + policy.page.toLocaleString('fa-IR') : '';
   const canonical = siteUrl(policy.path);
   // Imported brands can have their bare name copied into both SEO fields.
+  const repeatedBrand = !!entity && 'slug' in entity && entity.metaTitle?.trim() === entity.metaDescription?.trim()
+    && (entity.metaTitle?.trim().length ?? 0) < 40;
   const custom = (value?: string | null) => {
     const text = value?.trim();
-    return text && text.toLowerCase() !== entity?.name.trim().toLowerCase() ? text : undefined;
+    return text && !repeatedBrand && text.toLowerCase() !== entity?.name.trim().toLowerCase() ? text : undefined;
   };
   const label = entity ? brandText(custom(entity.metaTitle) || 'قطعات ' + entity.name, siteName) + ' | ' + siteName : (base.title as { absolute: string }).absolute;
   const title = label + page;
