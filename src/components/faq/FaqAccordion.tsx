@@ -15,7 +15,7 @@ export default function FaqAccordion({ faqs }: { faqs: FaqVM[] }) {
 
         return (
           <div key={faq.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-            <h3>
+            <h2>
               <button
                 id={btnId}
                 aria-expanded={isOpen}
@@ -32,7 +32,7 @@ export default function FaqAccordion({ faqs }: { faqs: FaqVM[] }) {
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-            </h3>
+            </h2>
             <div
               id={panelId}
               role="region"

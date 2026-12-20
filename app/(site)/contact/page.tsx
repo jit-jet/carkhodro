@@ -104,7 +104,7 @@ async function ContactContent() {
                 {item.icon}
               </span>
               <div className="min-w-0 pt-0.5">
-                <h3 className="mb-1.5 font-bold text-charcoal">{item.title}</h3>
+                <h2 className="mb-1.5 font-bold text-charcoal">{item.title}</h2>
                 <div className="space-y-1">
                   {item.lines.map((line) =>
                     line.href ? (
