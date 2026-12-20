@@ -6,6 +6,7 @@ import { getCompareList } from '@/actions/lists';
 import CompareView from '@/src/components/compare/CompareView';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'مقایسه محصولات',
 };
 

@@ -1,4 +1,5 @@
-import { brandText } from '@/src/lib/storefront';
+import { productSeo } from '@/src/lib/catalog-seo';
+import { headers } from 'next/headers';
 import { requestSiteUrl } from '@/src/lib/request-store';
 import { requestStore } from '@/src/lib/request-store';
 import { Suspense } from 'react';
@@ -27,13 +28,12 @@ import Link from 'next/link';
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const siteUrl = await requestSiteUrl();
   const { id } = await params;
-  const product = await prisma.product.findFirst({ where: { id, isActive: true }, select: { name: true, description: true, metaTitle: true, metaDescription: true, mainImage: true, imageAlt: true } });
-  if (!product) return { title: 'محصول یافت نشد' };
+  const product = await prisma.product.findFirst({ where: { id, isActive: true }, select: { name: true, sku: true, category: { select: { name: true } }, description: true, metaTitle: true, metaDescription: true, mainImage: true, imageAlt: true } });
+  if (!product) return { title: 'محصول یافت نشد', robots: { index: false } };
   const { siteName } = await getPublicSiteSettings();
-  const title = brandText(product.metaTitle || product.name, siteName);
-  const description = brandText(product.metaDescription || plainText(product.description), siteName);
+  const { title, description } = productSeo(product, await requestStore(), siteName);
   const url = siteUrl(`/products/${id}`);
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: product.mainImage ? [{ url: product.mainImage, alt: product.imageAlt || product.name }] : undefined } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: product.mainImage && product.mainImage !== '/logo.png' ? [{ url: product.mainImage, alt: product.imageAlt || product.name }] : undefined } };
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -93,8 +93,9 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
   if (!rawProduct) notFound();
   const product = (await withViewerProduct(rawProduct))!;
 
-  // Fire-and-forget — do not block PDP render on the view counter.
-  void recordProductView(product.id);
+  // Automated crawls should not change most-viewed rankings.
+  const agent = (await headers()).get('user-agent') || '';
+  if (!/bot|crawler|spider|StorefrontAudit/i.test(agent)) void recordProductView(product.id);
 
   const [relatedProducts, comments, settings, user] = await Promise.all([
     withViewerPricing(await getRelatedProducts(product.id, product.categoryId)),
@@ -124,7 +125,7 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
     <div className="bg-silver-light min-h-screen overflow-x-clip" dir="rtl">
       {trackVisit && <ProductVisitTracker productId={product.id} />}
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Product', name: product.name, sku: product.sku, image: product.images, description: plainText(product.description), brand: { '@type': 'Brand', name: product.brand }, offers: product.callForPrice ? undefined : { '@type': 'Offer', url: siteUrl(`/products/${product.id}`), priceCurrency: 'IRR', price: product.price * 10, availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }, aggregateRating: product.reviewCount > 0 ? { '@type': 'AggregateRating', ratingValue: product.rating, reviewCount: product.reviewCount } : undefined, review: comments.map((review) => ({ '@type': 'Review', author: { '@type': 'Person', name: review.author }, reviewRating: { '@type': 'Rating', ratingValue: review.rating }, reviewBody: review.text })) },
+        { '@context': 'https://schema.org', '@type': 'Product', name: product.name, sku: product.sku, image: product.images.filter(url => !['/logo.png', settings.logoUrl].includes(url)).map(siteUrl), description: plainText(product.description) || product.name, brand: { '@type': 'Brand', name: product.brand }, offers: product.callForPrice || product.price <= 0 || product.stock < 1 ? undefined : { '@type': 'Offer', url: siteUrl(`/products/${product.id}`), priceCurrency: 'IRR', price: product.price * 10, availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }, aggregateRating: product.reviewCount > 0 && product.rating > 0 ? { '@type': 'AggregateRating', ratingValue: product.rating, reviewCount: product.reviewCount } : undefined, review: comments.map((review) => ({ '@type': 'Review', author: { '@type': 'Person', name: review.author }, reviewRating: { '@type': 'Rating', ratingValue: review.rating }, reviewBody: review.text })) },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'خانه', item: siteUrl('/') }, { '@type': 'ListItem', position: 2, name: 'محصولات', item: siteUrl('/products') }, { '@type': 'ListItem', position: 3, name: product.name, item: siteUrl(`/products/${product.id}`) }] },
       ]} />
 

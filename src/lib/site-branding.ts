@@ -47,6 +47,7 @@ export function buildRootMetadata(settings: PublicSiteSettingsVM, appUrl: string
     applicationName: siteName,
     openGraph: {
       type: 'website',
+      url: appUrl,
       locale: 'fa_IR',
       siteName,
       title,

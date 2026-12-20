@@ -6,7 +6,7 @@ import { getPublicReturnContent } from '@/actions/return-content';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return buildStaticPageMetadata('/return', { title: 'شرایط مرجوعی | کارخودرو', description: 'شرایط و ضوابط مرجوع کردن کالا در کارخودرو' });
+  return buildStaticPageMetadata('/return', { title: 'شرایط مرجوعی | کارخودرو', description: 'شرایط مرجوعی قطعات در کارخودرو، مراحل اعلام درخواست بازگشت کالا و نکاتی را که هنگام دریافت و بررسی سفارش باید در نظر بگیرید بخوانید.' });
 }
 
 export default async function ReturnPage() {

@@ -1,3 +1,5 @@
+import { parsePage } from '@/src/lib/product-browse';
+import { requestSiteUrl } from '@/src/lib/request-store';
 import { StoreName } from '@/src/components/StoreBrand';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,8 +11,18 @@ import type { PostVM } from '@/src/lib/serializers';
 import BlogSearch from '@/src/components/blog/BlogSearch';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
-export function generateMetadata(): Promise<Metadata> {
-  return buildStaticPageMetadata('/blog', { title: 'وبلاگ کارخودرو', description: 'راهنماها، نکات فنی و اخبار دنیای خودرو' });
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const params = await searchParams;
+  const page = parsePage(params.page);
+  const base = await buildStaticPageMetadata('/blog', { title: 'وبلاگ کارخودرو', description: 'راهنماها، نکات فنی و اخبار دنیای خودرو' });
+  const siteUrl = await requestSiteUrl();
+  const canonical = siteUrl(page > 1 ? '/blog?page=' + page : '/blog');
+  const filtered = !!(params.q || params.tag || params.category);
+  const empty = !filtered && !(await getPosts(page)).posts.length;
+  const title = (base.title as { absolute: string }).absolute + (page > 1 ? ' | صفحه ' + page.toLocaleString('fa-IR') : '');
+  return { ...base, title: { absolute: title }, alternates: { canonical },
+    openGraph: { ...base.openGraph, title, url: canonical },
+    ...(empty || filtered ? { robots: { index: false } } : {}) };
 }
 
 const TAG_COLORS: Record<string, string> = {
@@ -136,8 +148,8 @@ function Pagination({
     if (q) params.set('q', q);
     if (tag) params.set('tag', tag);
     if (category) params.set('category', category);
-    params.set('page', String(p));
-    return `/blog?${params.toString()}`;
+    if (p > 1) params.set('page', String(p));
+    return params.size ? '/blog?' + params : '/blog';
   }
 
   const pages: (number | '…')[] = [];
@@ -198,7 +210,7 @@ interface Props {
 
 async function BlogContent({ searchParams }: Props) {
   const { page = '1', q = '', tag = '', category = '' } = await searchParams;
-  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const pageNum = parsePage(page);
 
   const [{ posts, total, pages }, categories] = await Promise.all([
     getPosts(pageNum, q, tag, category),

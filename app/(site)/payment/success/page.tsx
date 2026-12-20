@@ -15,6 +15,7 @@ import type { Metadata } from 'next';
 import { getOrderConfirmation } from '@/actions/orders';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'پرداخت موفق',
 };
 

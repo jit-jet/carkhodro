@@ -156,6 +156,7 @@ function toggleValue(arr: string[], value: string): string[] {
 }
 
 interface Props {
+  heading: string;
   initialPage: ProductBrowsePage;
   browseInput: ProductBrowseInput;
   allBrands: { slug: string; name: string }[];
@@ -165,6 +166,7 @@ interface Props {
 }
 
 export default function ProductsBrowser({
+  heading,
   initialPage,
   browseInput,
   allBrands,
@@ -199,6 +201,7 @@ export default function ProductsBrowser({
 
   function buildUrl(updates: Record<string, string | string[] | null>): string {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     for (const [key, val] of Object.entries(updates)) {
       params.delete(key);
       if (Array.isArray(val) && val.length > 0) {
@@ -310,7 +313,7 @@ export default function ProductsBrowser({
     <div className="max-w-7xl mx-auto px-4 py-6">
       {/* Page heading + mobile filter toggle */}
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-charcoal">لیست محصولات</h1>
+        <h1 className="text-2xl font-bold text-charcoal">{heading}{browseInput.page > 1 ? ' | صفحه ' + formatNumberFa(browseInput.page) : ''}</h1>
         <button
           className="lg:hidden flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 text-sm font-medium text-charcoal hover:border-accent transition-colors"
           onClick={() => setSidebarOpen(o => !o)}
@@ -416,6 +419,12 @@ export default function ProductsBrowser({
                 ))}
               </div>
 
+              {(browseInput.page > 1 || hasMore) && (
+                <nav aria-label="صفحه‌بندی محصولات" className="mt-6 flex justify-center gap-6 text-sm font-bold">
+                  {browseInput.page > 1 && <a rel="prev" href={buildUrl({ page: browseInput.page === 2 ? null : String(browseInput.page - 1) })}>صفحه قبل</a>}
+                  {hasMore && <a rel="next" href={buildUrl({ page: String(nextPage) })}>صفحه بعد</a>}
+                </nav>
+              )}
               {hasMore ? (
                 <div
                   ref={sentinelRef}

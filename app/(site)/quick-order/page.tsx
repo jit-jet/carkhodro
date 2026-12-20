@@ -8,6 +8,7 @@ import QuickOrderTable from '@/src/components/quick-order/QuickOrderTable';
 import { ADMIN_DEFAULT_PER_PAGE } from '@/src/lib/admin-pagination';
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: 'خرید سریع',
   description: 'انتخاب و افزودن سریع قطعات خودرو به سبد خرید با نمایش جدولی محصولات',
 };

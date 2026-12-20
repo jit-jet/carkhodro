@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return buildStaticPageMetadata('/about', { title: 'درباره کارخودرو', description: 'درباره فروشگاه آنلاین قطعات یدکی کارخودرو' });
+  return buildStaticPageMetadata('/about', { title: 'درباره کارخودرو', description: 'با فروشگاه کارخودرو، شیوه عرضه قطعات یدکی، خدمات فروشگاه و راه‌های ارتباط با تیم پشتیبانی برای انتخاب و خرید قطعات آشنا شوید.' });
 }
 
 export default function AboutPage() {

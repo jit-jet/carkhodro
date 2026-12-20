@@ -72,3 +72,5 @@ function EmptyCart() {
     </div>
   );
 }
+
+export const metadata = { title: "سبد خرید", robots: { index: false, follow: false } };

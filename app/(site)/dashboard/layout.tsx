@@ -74,3 +74,5 @@ function WelcomeFallback() {
     </header>
   );
 }
+
+export const metadata = { title: "حساب کاربری", robots: { index: false, follow: false } };

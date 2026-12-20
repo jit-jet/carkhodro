@@ -42,7 +42,9 @@ async function readStoreSettings(store: Store): Promise<PublicSiteSettingsVM> {
     siteName,
     logoUrl: storeLogo(store, settings.logoUrl),
     metaTitle: brandText(settings.metaTitle || 'کارخودرو | فروشگاه قطعات یدکی خودرو', siteName),
-    metaDescription: brandText(settings.metaDescription, siteName),
+    metaDescription: brandText(settings.metaDescription || (store === 'RETAIL'
+      ? 'در اردینگ پارت قطعات یدکی خودرو را بر اساس مدل خودرو، برند و کد کالا پیدا کنید، قیمت تک‌فروشی را ببینید و سفارش خود را ثبت کنید.'
+      : 'در کارخودرو فهرست قطعات یدکی خودرو، مشخصات، موجودی و قیمت عمده را بررسی کنید و برای خرید همکاری سفارش دهید.'), siteName),
     copyrightText: brandText(settings.copyrightText || '© کارخودرو — تمامی حقوق محفوظ است.', siteName),
     aboutText: brandText(settings.aboutText, siteName),
     headerPromo1: brandText(settings.headerPromo1, siteName),

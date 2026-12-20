@@ -70,3 +70,5 @@ async function SignupGate({
     />
   );
 }
+
+export const metadata = { title: "ثبت‌نام", robots: { index: false, follow: false } };

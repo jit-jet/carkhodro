@@ -86,3 +86,5 @@ async function LoginGate({ searchParams }: Props) {
     />
   );
 }
+
+export const metadata = { title: "ورود", description: "ورود به حساب کاربری با شماره همراه و کد تأیید برای پیگیری سفارش‌ها", robots: { index: false, follow: false } };

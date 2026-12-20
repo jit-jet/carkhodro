@@ -12,8 +12,13 @@ import { getCarBrands, getCarModels, getPartsBrandsHome } from "@/actions/brands
 import { getHeroBanners, getHeroContent } from "@/actions/hero-banners";
 import { getPublicSiteSettings } from '@/actions/site-settings';
 import { brandText } from '@/src/lib/storefront';
-import { requestStore } from '@/src/lib/request-store';
+import { requestSiteUrl, requestStore } from '@/src/lib/request-store';
 import { isAndroidAppUserAgent } from "@/src/lib/native-app";
+
+export async function generateMetadata() {
+  const siteUrl = await requestSiteUrl();
+  return { alternates: { canonical: siteUrl('/') } };
+}
 
 async function WholesaleAndroidAppDownload() {
   if (isAndroidAppUserAgent((await headers()).get("user-agent"))) return null;

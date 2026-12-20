@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return buildStaticPageMetadata('/contact', { title: 'تماس با ما | کارخودرو', description: 'راه‌های ارتباط با فروشگاه کارخودرو' });
+  return buildStaticPageMetadata('/contact', { title: 'تماس با ما | کارخودرو', description: 'شماره تماس، نشانی و ساعت کاری فروشگاه کارخودرو را ببینید و برای پرسش درباره قطعات، خرید یا پیگیری سفارش با فروشگاه تماس بگیرید.' });
 }
 
 export default function ContactPage() {

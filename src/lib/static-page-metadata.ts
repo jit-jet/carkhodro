@@ -32,6 +32,7 @@ async function cachedMetadata(path: string, fallback: { title: string; descripti
       title,
       description,
       url: canonical,
+      siteName, locale: 'fa_IR', type: 'website',
       ...(image ? { images: [{ url: image }] } : {}),
     },
   };

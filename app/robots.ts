@@ -8,9 +8,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const settings = await getPublicSiteSettings();
   return {
     rules: settings.robotsIndex
-      ? { userAgent: '*', allow: '/', disallow: ['/admin/', '/api/', '/dashboard/', '/checkout/'] }
+      ? { userAgent: '*', allow: '/', disallow: ['/admin/', '/api/', '/dashboard/'] }
       : { userAgent: '*', disallow: '/' },
     sitemap: siteUrl('/sitemap.xml'),
-    host: siteUrl('/'),
   };
 }

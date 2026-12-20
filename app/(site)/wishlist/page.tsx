@@ -7,6 +7,7 @@ import { getWishlist } from '@/actions/lists';
 import WishlistGrid from '@/src/components/wishlist/WishlistGrid';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'علاقه‌مندی‌ها',
 };
 

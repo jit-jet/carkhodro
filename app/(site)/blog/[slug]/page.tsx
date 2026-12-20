@@ -49,7 +49,7 @@ export async function generateMetadata({
   const siteUrl = await requestSiteUrl();
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return { title: 'مقاله یافت نشد' };
+  if (!post) return { title: 'مقاله یافت نشد', robots: { index: false } };
 
   const title = post.metaTitle || post.title;
   const description = post.metaDescription || post.excerpt;
@@ -63,6 +63,7 @@ export async function generateMetadata({
     alternates: { canonical: siteUrl(`/blog/${slug}`) },
     keywords: post.metaKeywords || undefined,
     openGraph: {
+      url: siteUrl('/blog/' + encodeURIComponent(slug)),
       title: ogTitle,
       description: ogDescription,
       images: ogImage ? [{ url: ogImage }] : undefined,
@@ -89,7 +90,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <div className="bg-silver-light min-h-screen" dir="rtl">
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Article', headline: post.metaTitle || post.title, description: post.metaDescription || post.excerpt, image: post.coverImage, author: { '@type': 'Person', name: post.author }, datePublished: dates?.publishedAt.toISOString(), dateModified: dates?.updatedAt.toISOString(), mainEntityOfPage: siteUrl(`/blog/${post.slug}`) },
+        { '@context': 'https://schema.org', '@type': 'Article', headline: post.metaTitle || post.title, description: post.metaDescription || post.excerpt, image: post.coverImage ? siteUrl(post.coverImage) : undefined, author: { '@type': 'Person', name: post.author }, datePublished: dates?.publishedAt.toISOString(), dateModified: dates?.updatedAt.toISOString(), mainEntityOfPage: siteUrl(`/blog/${post.slug}`) },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'خانه', item: siteUrl('/') }, { '@type': 'ListItem', position: 2, name: 'وبلاگ', item: siteUrl('/blog') }, { '@type': 'ListItem', position: 3, name: post.title, item: siteUrl(`/blog/${post.slug}`) }] },
       ]} />
       {/* Breadcrumb */}

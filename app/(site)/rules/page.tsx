@@ -14,7 +14,7 @@ import { getPublicRulesContent } from '@/actions/rules';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return buildStaticPageMetadata('/rules', { title: 'قوانین و مقررات | کارخودرو', description: 'قوانین و شرایط استفاده از خدمات فروشگاه آنلاین کارخودرو' });
+  return buildStaticPageMetadata('/rules', { title: 'قوانین و مقررات | کارخودرو', description: 'قوانین خرید از فروشگاه کارخودرو، شرایط استفاده از حساب کاربری و ضوابط ثبت سفارش، پرداخت و دریافت قطعات خودرو را بررسی کنید.' });
 }
 
 export default async function RulesPage() {

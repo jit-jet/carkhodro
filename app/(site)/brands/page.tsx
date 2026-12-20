@@ -7,7 +7,7 @@ import BrandLogo from '@/src/components/ui/BrandLogo';
 export function generateMetadata(): Promise<Metadata> {
   return buildStaticPageMetadata('/brands', {
     title: 'برندهای قطعات خودرو | کارخودرو',
-    description: 'فهرست برندهای قطعات یدکی موجود در فروشگاه کارخودرو',
+    description: 'برندهای قطعات یدکی خودرو در کارخودرو را مرور کنید. با انتخاب هر برند، مدل‌های قطعات، مشخصات، قیمت و موجودی محصولات آن را ببینید.',
   });
 }
 

@@ -1,7 +1,8 @@
 import { brandText } from '@/src/lib/storefront';
 import { getPublicSiteSettings } from '@/actions/site-settings';
 import { requestSiteUrl } from '@/src/lib/request-store';
-import { Suspense } from 'react';
+import { catalogPolicy } from '@/src/lib/catalog-seo';
+import { cache, Suspense } from 'react';
 import Link from 'next/link';
 import ProductsBrowser from '@/src/components/plp/ProductsBrowser';
 import { getProductFilters } from '@/actions/products';
@@ -17,26 +18,42 @@ interface Props {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-async function taxonomySeo(params: Record<string, string | string[] | undefined>) {
-  const category = typeof params.category === 'string' ? await prisma.category.findUnique({ where: { key: params.category } }) : null;
-  const brand = !category && typeof params.brand === 'string' ? await prisma.partsBrand.findUnique({ where: { slug: params.brand } }) : null;
-  const model = !category && !brand && typeof params.car === 'string' ? await prisma.carModel.findFirst({ where: { name: params.car } }) : null;
-  return category || brand || model;
+const loadListing = cache(async (searchParams: Props['searchParams']) => {
+  const params = await searchParams;
+  const browseInput = productBrowseInputFromParams(params);
+  const policy = catalogPolicy(params);
+  const [entity, initialPage] = await Promise.all([
+    taxonomySeo(params), getProductBrowsePage(browseInput),
+  ]);
+  return { entity, initialPage, policy, browseInput };
+});
+
+async function taxonomySeo(params: Awaited<Props['searchParams']>) {
+  if (typeof params.category === 'string') return prisma.category.findFirst({ where: { key: params.category, isActive: true } });
+  if (typeof params.brand === 'string') return prisma.partsBrand.findFirst({ where: { slug: params.brand, isActive: true } });
+  if (typeof params.car === 'string') return prisma.carModel.findFirst({ where: { name: params.car, isActive: true, carBrand: { isActive: true } } });
+  return null;
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { entity, initialPage, policy } = await loadListing(searchParams);
   const siteUrl = await requestSiteUrl();
-  const params = await searchParams; const entity = await taxonomySeo(params);
-  if (!entity) {
-    return buildStaticPageMetadata('/products', { title: 'محصولات | کارخودرو', description: 'فهرست قطعات یدکی خودرو در فروشگاه کارخودرو' });
-  }
-  const { siteName } = await getPublicSiteSettings();
-  const title = brandText(entity.metaTitle || entity.name, siteName);
-  const description = entity.metaDescription ? brandText(entity.metaDescription, siteName) : undefined;
-  const query = new URLSearchParams();
-  for (const key of ['category', 'brand', 'car']) { const value = params[key]; if (typeof value === 'string') query.set(key, value); }
-  const canonical = siteUrl(`/products${query.size ? `?${query}` : ''}`);
-  return { title, description, alternates: { canonical }, openGraph: { title, description, url: canonical } };
+  const { siteName, robotsFollow } = await getPublicSiteSettings();
+  const excluded = policy.excluded || (policy.filtered && !entity) || !initialPage.items.length;
+  const base = await buildStaticPageMetadata('/products', {
+    title: 'محصولات | کارخودرو',
+    description: 'فهرست قطعات یدکی خودرو در فروشگاه کارخودرو را با فیلتر برند، دسته‌بندی و مدل خودرو بررسی کنید و مشخصات و قیمت قطعات را مقایسه کنید.',
+  });
+  const page = policy.page > 1 ? ' | صفحه ' + policy.page.toLocaleString('fa-IR') : '';
+  const canonical = siteUrl(policy.path);
+  const label = entity ? brandText(entity.metaTitle || 'قطعات ' + entity.name, siteName) + ' | ' + siteName : (base.title as { absolute: string }).absolute;
+  const title = label + page;
+  const description = (entity ? brandText(entity.metaDescription || 'مشخصات، قیمت و موجودی قطعات ' + entity.name + ' در ' + siteName + ' را بررسی کنید و با مقایسه کد کالا و مدل خودرو قطعه مناسب را پیدا کنید.', siteName) : base.description || '') + page;
+  return {
+    ...base, title: { absolute: title }, description,
+    ...(excluded ? { robots: { index: false, follow: robotsFollow } } : {}),
+    alternates: { canonical }, openGraph: { ...base.openGraph, title, description, url: canonical },
+  };
 }
 
 export default async function ProductsPage({ searchParams }: Props) {
@@ -82,17 +99,13 @@ async function FilteredBrowser({
   searchParams: Props['searchParams'];
 }) {
   const siteUrl = await requestSiteUrl();
-  const params = await searchParams;
-  const browseInput = productBrowseInputFromParams(params);
-  const [entity, initialPage] = await Promise.all([
-    taxonomySeo(params),
-    getProductBrowsePage(browseInput),
-  ]);
+  const { entity, initialPage, browseInput } = await loadListing(searchParams);
   return (
     <>
       {entity && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'خانه', item: siteUrl('/') }, { '@type': 'ListItem', position: 2, name: 'محصولات', item: siteUrl('/products') }, { '@type': 'ListItem', position: 3, name: entity.name }] }} />}
       <ProductsBrowser
         key={productBrowseKey(browseInput)}
+        heading={entity ? 'قطعات ' + entity.name : 'لیست محصولات'}
         initialPage={initialPage}
         browseInput={browseInput}
         allBrands={filters.brands}
@@ -113,7 +126,7 @@ function ProductsBrowserSkeleton() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-charcoal">لیست محصولات</h1>
+        <div aria-hidden="true" className="h-8 w-40 bg-gray-100 rounded" />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
         <div className="hidden lg:block h-96 rounded-2xl border border-gray-100 bg-white shadow-sm animate-pulse" />

@@ -97,6 +97,21 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // A streamed notFound() can otherwise return HTTP 200 for a missing detail page.
+  const detail = pathname.match(/^\/(products|blog)\/([^/]+)\/?$/);
+  if (detail && ['GET', 'HEAD'].includes(request.method) && !request.headers.has('rsc')) {
+    let key = '';
+    try { key = decodeURIComponent(detail[2]); } catch { /* malformed URL */ }
+    const match = key && (detail[1] === 'products'
+      ? await prisma.product.findFirst({ where: { id: key, isActive: true }, select: { id: true } })
+      : await prisma.post.findFirst({ where: { slug: key, isPublished: true }, select: { id: true } }));
+    if (!match) {
+      return NextResponse.rewrite(new URL('/missing-catalog-entry', request.url), {
+        status: 404, headers: { 'X-Robots-Tag': 'noindex' },
+      });
+    }
+  }
+
   if (pathname === ADMIN_LOGIN_PATH) {
     // Do NOT bounce to /admin based on cookie presence alone. A revoked or
     // deactivated admin still has the cookie; the login page validates the

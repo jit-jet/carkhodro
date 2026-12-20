@@ -57,9 +57,13 @@ export function resolveProductBrowseSort(
   return isSearching ? 'relevance' : 'newest';
 }
 
+export function parsePage(value: unknown): number {
+  return typeof value === 'string' && /^[1-9]\d{0,4}$/.test(value) && Number(value) <= 10000 ? Number(value) : 1;
+}
+
 export function productBrowseInputFromParams(
   params: SearchParamRecord,
-  page = 1,
+  page = parsePage(params.page),
 ): ProductBrowseInput {
   const query = typeof params.q === 'string' ? params.q.trim() : '';
   return {
@@ -78,7 +82,7 @@ export function productBrowseInputFromParams(
 }
 
 export function productBrowseKey(input: ProductBrowseInput): string {
-  return JSON.stringify({ ...input, page: 1 });
+  return JSON.stringify(input);
 }
 
 export function filterAndSortProductVMs(

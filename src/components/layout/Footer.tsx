@@ -129,10 +129,10 @@ export default function Footer({
 
           {/* Quick links */}
           <div>
-            <h3 className="font-bold text-base mb-4 flex items-center gap-2">
+            <h2 className="font-bold text-base mb-4 flex items-center gap-2">
               <span className="w-1 h-5 bg-accent rounded-full inline-block" />
               لینک‌های سریع
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={`${link.id}-${link.href}`}>
@@ -147,10 +147,10 @@ export default function Footer({
 
           {/* Contact */}
           <div>
-            <h3 className="font-bold text-base mb-4 flex items-center gap-2">
+            <h2 className="font-bold text-base mb-4 flex items-center gap-2">
               <span className="w-1 h-5 bg-accent rounded-full inline-block" />
               اطلاعات تماس
-            </h3>
+            </h2>
             <ul className="space-y-3">
               {phoneLines.length > 0 && (
                 <li className="flex items-start gap-3 text-sm text-gray-400">

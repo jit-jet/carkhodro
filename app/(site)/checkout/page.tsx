@@ -12,6 +12,7 @@ import { getCurrentUser } from '@/src/lib/session';
 import { canUseRetailCheckout } from '@/src/lib/user-role';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'تسویه حساب',
 };
 

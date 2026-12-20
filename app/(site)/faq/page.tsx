@@ -7,7 +7,7 @@ import FaqAccordion from '@/src/components/faq/FaqAccordion';
 import { buildStaticPageMetadata } from '@/src/lib/static-page-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return buildStaticPageMetadata('/faq', { title: 'سوالات متداول | کارخودرو', description: 'پاسخ سوالات رایج درباره خرید قطعه خودرو، ارسال و مرجوعی.' });
+  return buildStaticPageMetadata('/faq', { title: 'سوالات متداول | کارخودرو', description: 'پاسخ پرسش‌های متداول مشتریان کارخودرو درباره انتخاب و خرید قطعات خودرو، ثبت و پیگیری سفارش، روش‌های ارسال و مرجوعی کالا را بخوانید.' });
 }
 
 export default async function FaqPage() {

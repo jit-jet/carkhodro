@@ -49,7 +49,7 @@ async function StoreShell({ children }: { children: React.ReactNode }) {
     <StoreBrandProvider value={{ name: settings.siteName, logo: settings.logoUrl || '/logo.png' }}>
         <JsonLd data={[
           { '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName, url: siteUrl('/'), logo: settings.logoUrl ? siteUrl(settings.logoUrl) : undefined },
-          { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.siteName, url: siteUrl('/'), potentialAction: { '@type': 'SearchAction', target: `${siteUrl('/products')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.siteName, url: siteUrl('/') },
         ]} />
         <NativeUpdateGate>{children}</NativeUpdateGate>
         <NativeRuntime />
