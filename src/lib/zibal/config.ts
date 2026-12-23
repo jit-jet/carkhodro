@@ -1,4 +1,4 @@
-import { storeOrigin } from '@/src/lib/storefront';
+import { zibalCallbackUrl, zibalResultOrigin } from './urls';
 import { ZIBAL_GATEWAY_BASE } from './types';
 import { getSystemConfig } from '@/src/lib/system-settings';
 
@@ -9,15 +9,14 @@ export interface ZibalConfig {
   gatewayBase: string;
 }
 
-/** Read Zibal merchant + app URL from env. Defaults merchant to `zibal` for sandbox. */
+/** Read the merchant from the server's payment settings. */
 export async function getZibalConfig(): Promise<ZibalConfig> {
   const merchant = (await getSystemConfig()).zibalMerchant.trim();
   if (!merchant) throw new Error('Zibal is not configured.');
-  const appUrl = storeOrigin('RETAIL');
   return {
     merchant,
-    appUrl,
-    callbackUrl: `${appUrl}/api/payment/zibal/callback`,
+    appUrl: zibalResultOrigin,
+    callbackUrl: zibalCallbackUrl,
     gatewayBase: ZIBAL_GATEWAY_BASE,
   };
 }
