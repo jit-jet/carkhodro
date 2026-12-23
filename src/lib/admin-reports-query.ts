@@ -63,7 +63,24 @@ export function jalaliMonthLabel(year: number, month: number): string {
   return name ? `${name} ${year}` : `${year}/${month}`;
 }
 
-/** Inclusive Jalali month → half-open Gregorian `[start, end)` range (UTC). */
+const tehran = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+});
+
+function tehranParts(date: Date) {
+  return Object.fromEntries(tehran.formatToParts(date).map(p => [p.type, Number(p.value)]));
+}
+
+// jalaliPartsToDate returns the calendar date at UTC midnight. Translate that
+// wall time to the instant of midnight in Tehran, including historical offsets.
+function tehranMidnight(date: Date) {
+  const p = tehranParts(date);
+  const local = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  return new Date(date.getTime() - (local - date.getTime()));
+}
+
+/** Half-open interval from the first local midnight to the next month. */
 export function jalaliMonthRange(
   jy: number,
   jm: number,
@@ -79,16 +96,12 @@ export function jalaliMonthRange(
   }
   const end = jalaliPartsToDate(nextY, nextM, 1);
   if (!end) return null;
-  return { start, end };
+  return { start: tehranMidnight(start), end: tehranMidnight(end) };
 }
 
-export function currentJalaliYearMonth(): { year: number; month: number } {
-  const now = new Date();
-  const { jy, jm } = gregorianToJalali(
-    now.getFullYear(),
-    now.getMonth() + 1,
-    now.getDate(),
-  );
+export function currentJalaliYearMonth(now = new Date()): { year: number; month: number } {
+  const local = tehranParts(now);
+  const { jy, jm } = gregorianToJalali(local.year, local.month, local.day);
   return { year: jy, month: jm };
 }
 

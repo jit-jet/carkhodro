@@ -24,14 +24,9 @@ import type {
   ReportSortDir,
   ViewsSortBy,
 } from '@/src/lib/admin-reports-query';
-import type { Prisma, UserRole } from '@/generated/prisma_client';
-
-/** Cancelled / archived orders are excluded from sales totals. */
-const EXCLUDED_ORDER_STATUSES = [
-  'CANCELLED_BY_CUSTOMER',
-  'CANCELLED_BY_MANAGER',
-  'ARCHIVED',
-] as const;
+import type { Prisma, Storefront } from '@/generated/prisma_client';
+import { salesChannel, siteSalesWhere } from '@/src/lib/site-sales';
+import { getCurrentAdmin } from '@/src/lib/admin-session';
 
 const LOW_STOCK_THRESHOLD = 5;
 
@@ -56,6 +51,7 @@ export interface MonthlySalesReportVM {
   year: number;
   month: number;
   monthLabel: string;
+  unavailable?: boolean;
   retail: ChannelSalesStatsVM;
   wholesale: ChannelSalesStatsVM;
   total: ChannelSalesStatsVM;
@@ -67,17 +63,14 @@ const EMPTY_CHANNEL: ChannelSalesStatsVM = {
   totalSalesAmount: 0,
 };
 
-async function aggregateSalesForRole(
+async function aggregateSiteSales(
+  tx: Prisma.TransactionClient,
   start: Date,
   end: Date,
-  role: UserRole,
+  store: Storefront,
 ): Promise<ChannelSalesStatsVM> {
-  const result = await prisma.order.aggregate({
-    where: {
-      createdAt: { gte: start, lt: end },
-      status: { notIn: [...EXCLUDED_ORDER_STATUSES] },
-      user: { role },
-    },
+  const result = await tx.order.aggregate({
+    where: { ...siteSalesWhere(start, end), ...salesChannel(store) },
     _count: { _all: true },
     _sum: { totalAmount: true, subtotal: true },
   });
@@ -103,7 +96,9 @@ export async function getMonthlySalesReport(
   year: number,
   month: number,
 ): Promise<MonthlySalesReportVM> {
+  if (!await getCurrentAdmin()) throw new Error('Forbidden');
   const fallback: MonthlySalesReportVM = {
+    unavailable: true,
     year,
     month,
     monthLabel: jalaliMonthLabel(year, month),
@@ -118,10 +113,12 @@ export async function getMonthlySalesReport(
       const range = jalaliMonthRange(year, month);
       if (!range) return fallback;
 
-      const [retail, wholesale] = await Promise.all([
-        aggregateSalesForRole(range.start, range.end, 'RETAIL'),
-        aggregateSalesForRole(range.start, range.end, 'WHOLESALE'),
-      ]);
+      // Both channels must see the same orders even during a sync.
+      const [retail, wholesale] = await prisma.$transaction(async tx => {
+        const retail = await aggregateSiteSales(tx, range.start, range.end, 'RETAIL');
+        const wholesale = await aggregateSiteSales(tx, range.start, range.end, 'WHOLESALE');
+        return [retail, wholesale] as const;
+      }, { isolationLevel: 'RepeatableRead' });
 
       return {
         year,

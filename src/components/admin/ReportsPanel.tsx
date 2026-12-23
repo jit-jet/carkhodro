@@ -158,10 +158,20 @@ function SalesReport({
           </Select>
         </label>
         <p className="text-sm text-gray-500 mr-auto">
-          گزارش {sales.monthLabel} — سفارشات لغوشده و بایگانی‌شده لحاظ نمی‌شوند
+          سفارش‌های سایت در {sales.monthLabel} • به وقت تهران
         </p>
       </Toolbar>
 
+      {sales.unavailable ? (
+        <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
+          دریافت گزارش فروش امکان‌پذیر نیست. دوباره تلاش کنید.
+        </p>
+      ) : <>
+      <div className="rounded-xl bg-gray-50 p-4 text-sm leading-7 text-gray-700">
+        <p>فقط سفارش‌های ثبت‌شده در اردینگ پارت و کارخودرو، بر اساس تاریخ ثبت سفارش، محاسبه می‌شوند. سفارش‌های در انتظار تأیید یا پرداخت هم در جمع هستند.</p>
+        <p>فاکتورهایی که مستقیماً در حسابفا ثبت شده‌اند و سفارش‌های لغوشده، بایگانی‌شده، دارای پرداخت ناموفق یا وجه برگشت‌خورده حذف شده‌اند.</p>
+        <p>مبلغ سفارش شامل ارسال و مالیات، پس از کسر کد تخفیف است. مبلغ کالا پیش از کسر کد تخفیف و بدون ارسال و مالیات است. این ارقام نشان‌دهندهٔ وجه وصول‌شده نیستند.</p>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <ChannelCard title="جمع کل" tone="accent" stats={sales.total} />
         <ChannelCard title="تک‌فروش (خرده‌فروشی)" tone="default" stats={sales.retail} />
@@ -183,6 +193,7 @@ function SalesReport({
           <SalesRow label="عمده" stats={sales.wholesale} />
         </tbody>
       </TableShell>
+      </>}
     </div>
   );
 }
