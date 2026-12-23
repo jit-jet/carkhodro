@@ -42,7 +42,7 @@ export function canUseRetailCheckout(role: UserRole | undefined | null): boolean
 
 export const WHOLESALE_PENDING_MESSAGE = 'برای ثبت فاکتور، تأیید مدیریت لازم است.';
 
-export const WHOLESALE_LOGIN_MESSAGE = 'برای استفاده از سبد خرید همکاری وارد شوید';
+export const WHOLESALE_LOGIN_MESSAGE = 'برای افزودن محصول به سبد خرید ورود/ثب نام کنید.';
 
 /** Dashboard invoice cart — wholesale partners only. */
 export function canUseDashboardCart(role: UserRole | undefined | null): boolean {
