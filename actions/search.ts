@@ -29,11 +29,9 @@ const WORD_SIMILARITY_THRESHOLD = 0.3;
  * (name, sku, parts-brand, category and compatible car models).
  *
  * The query is normalized and split into tokens; a product matches if *any*
- * token is trigram-word-similar to its document. Matching stays broad, while
- * ordering first rewards matching more query tokens, then exact token matches.
- * Stock only breaks ties at that relevance level, so an out-of-stock product
- * matching the whole query stays ahead of an in-stock partial match. Within
- * each relevance/stock group, product names are ranked by:
+ * token is trigram-word-similar to its document. All in-stock matches precede
+ * unavailable ones, even before pagination. Within each group, rank by matched
+ * token count, then exact token count, then:
  *   • exact full name
  *   • exact word/phrase in the name (start before middle/end)
  *   • exact substring in the name (earlier before later)
@@ -103,22 +101,7 @@ export async function searchProducts(query: string, limit = 8): Promise<ProductV
         )
         SELECT c.id
         FROM candidates c
-        ORDER BY
-          c.matched_token_count DESC,
-          c.exact_token_count DESC,
-          (c.stock > 0) DESC,
-          CASE
-            WHEN c.normalized_name = ${normalized} THEN 4
-            WHEN left(c.normalized_name, length(${normalized}) + 1) = ${normalized} || ' ' THEN 3
-            WHEN strpos(' ' || c.normalized_name || ' ', ' ' || ${normalized} || ' ') > 0 THEN 2
-            WHEN strpos(c.normalized_name, ${normalized}) > 0 THEN 1
-            ELSE 0
-          END DESC,
-          nullif(strpos(c.normalized_name, ${normalized}), 0) ASC NULLS LAST,
-          (${nameFuzzyScore}) DESC,
-          (${documentFuzzyScore}) DESC,
-          c.sale_count DESC,
-          c.id ASC
+        ORDER BY ${browseOrder('relevance', normalized, nameFuzzyScore, documentFuzzyScore)}
         LIMIT ${take}
       `);
     });
@@ -166,9 +149,9 @@ function browseOrder(
       return Prisma.sql`(c.stock > 0) DESC, c.created_at DESC, c.id ASC`;
     case 'relevance':
       return Prisma.sql`
+        (c.stock > 0) DESC,
         c.matched_token_count DESC,
         c.exact_token_count DESC,
-        (c.stock > 0) DESC,
         CASE
           WHEN c.normalized_name = ${normalized} THEN 4
           WHEN left(c.normalized_name, length(${normalized}) + 1) = ${normalized} || ' ' THEN 3
