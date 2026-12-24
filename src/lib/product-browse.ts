@@ -108,12 +108,12 @@ export function filterAndSortProductVMs(
   }
   if (input.offerOnly) result = result.filter((product) => product.isOffer);
 
-  if (input.sort === 'relevance') return result;
-
   const stockFirst = (a: ProductVM, b: ProductVM) =>
     (b.stock > 0 ? 1 : 0) - (a.stock > 0 ? 1 : 0);
   const sorted = [...result];
   switch (input.sort) {
+    case 'relevance':
+      return sorted.sort(stockFirst);
     case 'newest':
       return sorted.sort((a, b) => stockFirst(a, b) || b.createdDate.localeCompare(a.createdDate));
     case 'oldest':

@@ -55,6 +55,20 @@ test('defaults relevance to newest outside search', () => {
   assert.equal(productBrowseInputFromParams({ q: 'پژو' }).sort, 'relevance');
 });
 
+test('search puts all available matches first without disturbing relevance within each group', () => {
+  const ranked = [
+    product('exact-unavailable', { stock: 0 }),
+    product('best-available', { stock: 1 }),
+    product('partial-unavailable', { stock: -1 }),
+    product('partial-available', { stock: 50 }),
+  ];
+  const result = filterAndSortProductVMs(ranked, productBrowseInputFromParams({ q: 'لنت ترمز' }));
+  assert.deepEqual(result.map((item) => item.id), [
+    'best-available', 'partial-available', 'exact-unavailable', 'partial-unavailable',
+  ]);
+  assert.equal(ranked[0].id, 'exact-unavailable');
+});
+
 test('filters every selected facet and keeps in-stock products first', () => {
   const input = productBrowseInputFromParams({
     brand: 'brand-a',
